@@ -20,6 +20,9 @@ export enum LeadSource {
   INBOUND_CALL = 'INBOUND_CALL',
   CRM = 'CRM',
   API = 'API',
+  FACEBOOK = 'FACEBOOK',
+  GOOGLE = 'GOOGLE',
+  MANUAL = 'MANUAL',
 }
 
 export interface AuthUser {

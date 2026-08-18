@@ -7,6 +7,7 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
+import { ApiKeysService } from '../api-keys/api-keys.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UserRole } from '../generated/prisma/client';
@@ -26,6 +27,12 @@ export interface AuthUser {
   lastName?: string | null;
 }
 
+export interface RegisterResult {
+  user: AuthUser;
+  tokens: AuthTokens;
+  apiKey: string;
+}
+
 interface TokenSubject {
   id: string;
   email: string;
@@ -39,9 +46,10 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
+    private readonly apiKeys: ApiKeysService,
   ) {}
 
-  async register(dto: RegisterDto): Promise<{ user: AuthUser; tokens: AuthTokens }> {
+  async register(dto: RegisterDto): Promise<RegisterResult> {
     const email = dto.email.toLowerCase();
 
     const existing = await this.prisma.user.findUnique({ where: { email } });
@@ -54,6 +62,8 @@ export class AuthService {
     const organization = await this.prisma.organization.create({
       data: { name: dto.organizationName },
     });
+
+    const { apiKey } = await this.apiKeys.issue(organization.id, 'default');
 
     const user = await this.prisma.user.create({
       data: {
@@ -74,7 +84,7 @@ export class AuthService {
     });
     await this.storeRefreshToken(user.id, tokens.refreshToken);
 
-    return { user: this.toAuthUser(user), tokens };
+    return { user: this.toAuthUser(user), tokens, apiKey };
   }
 
   async login(dto: LoginDto): Promise<{ user: AuthUser; tokens: AuthTokens }> {

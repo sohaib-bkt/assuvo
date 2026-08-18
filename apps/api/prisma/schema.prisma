@@ -32,11 +32,28 @@ enum LeadSource {
   INBOUND_CALL
   CRM
   API
+  FACEBOOK
+  GOOGLE
+  MANUAL
 }
 
 enum CustomerStatus {
   ACTIVE
   INACTIVE
+}
+
+model ApiKey {
+  id             String   @id @default(cuid())
+  name           String
+  keyHash        String   @unique
+  isActive       Boolean  @default(true)
+  lastUsedAt     DateTime?
+  organizationId String
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
 }
 
 model Organization {
@@ -46,6 +63,7 @@ model Organization {
   updatedAt DateTime @updatedAt
 
   users       User[]
+  apiKeys     ApiKey[]
   leads       Lead[]
   customers   Customer[]
 }
@@ -71,6 +89,7 @@ model Lead {
   externalId          String?
   source              LeadSource @default(WEBSITE)
   status              LeadStatus @default(NEW)
+  insuranceType       String?
   firstName           String?
   lastName            String?
   email               String?

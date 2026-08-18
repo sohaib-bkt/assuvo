@@ -7,7 +7,7 @@ import {
     UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { AuthService, AuthTokens, AuthUser } from './auth.service';
+import { AuthService, AuthTokens, AuthUser, RegisterResult } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshDto } from './dto/refresh.dto';
@@ -21,7 +21,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  async register(@Body() dto: RegisterDto): Promise<{ user: AuthUser; tokens: AuthTokens }> {
+  async register(@Body() dto: RegisterDto): Promise<RegisterResult> {
     return this.authService.register(dto);
   }
 

@@ -7,6 +7,9 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { LeadsModule } from './leads/leads.module';
 import { HealthModule } from './health/health.module';
+import { ApiKeysModule } from './api-keys/api-keys.module';
+import { PublicLeadsModule } from './public/leads/public-leads.module';
+import { JobsModule } from './jobs/jobs.module';
 
 @Module({
   imports: [
@@ -27,6 +30,9 @@ import { HealthModule } from './health/health.module';
     UsersModule,
     LeadsModule,
     HealthModule,
+    ApiKeysModule,
+    PublicLeadsModule,
+    JobsModule,
   ],
 })
 export class AppModule {}

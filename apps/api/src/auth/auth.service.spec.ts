@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { AuthService } from './auth.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { ApiKeysService } from '../api-keys/api-keys.service';
 import { UserRole } from '../generated/prisma/client';
 
 jest.mock('bcryptjs', () => ({
@@ -24,12 +25,17 @@ describe('AuthService', () => {
     $transaction: jest.fn(),
   };
 
+  const apiKeysService = {
+    issue: jest.fn().mockResolvedValue({ apiKey: 'sk_live_test', keyId: 'key-1' }),
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
     const moduleRef = await Test.createTestingModule({
       providers: [
         AuthService,
         { provide: PrismaService, useValue: prisma },
+        { provide: ApiKeysService, useValue: apiKeysService },
         {
           provide: JwtService,
           useValue: {
