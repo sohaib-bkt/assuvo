@@ -1,5 +1,6 @@
-// Prisma schema — Assuvo
-// Sprint 1 foundation: organizations, users, leads, customers
+// Prisma schema — Assuvo (v2)
+// Sprint 1: two roles (SUPER_ADMIN / COURTIER), strict multi-tenant (one org = one broker)
+// Sprint 2: lead capture webhook, outbound AI voice call, pricing grid, calls/transcripts
 
 generator client {
   provider = "prisma-client"
@@ -11,9 +12,8 @@ datasource db {
 }
 
 enum UserRole {
-  ADMIN
-  AGENT
-  BROKER
+  SUPER_ADMIN
+  COURTIER
 }
 
 enum LeadStatus {
@@ -37,9 +37,45 @@ enum LeadSource {
   MANUAL
 }
 
-enum CustomerStatus {
+enum ClientStatus {
   ACTIVE
   INACTIVE
+}
+
+enum ApplicationStatus {
+  IN_PROGRESS
+  DOCUMENTS_PENDING
+  DOCUMENTS_RECEIVED
+  AWAITING_VALIDATION
+  VALIDATED
+  PAID
+  CONTRACT_SENT
+  COMPLETED
+}
+
+enum CallDirection {
+  OUTBOUND
+  INBOUND
+}
+
+enum CallStatus {
+  INITIATED
+  RINGING
+  ANSWERED
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum CallMessageRole {
+  AGENT
+  CUSTOMER
+}
+
+enum DocumentStatus {
+  RECEIVED
+  VALIDATED
+  REJECTED
 }
 
 model ApiKey {
@@ -57,63 +93,173 @@ model ApiKey {
 }
 
 model Organization {
-  id        String   @id @default(cuid())
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id              String   @id @default(cuid())
+  name            String
+  isActive        Boolean  @default(true)
+  twilioNumber    String?
+  vapiAssistantId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
-  users       User[]
-  apiKeys     ApiKey[]
-  leads       Lead[]
-  customers   Customer[]
+  users         User[]
+  apiKeys       ApiKey[]
+  leads         Lead[]
+  clients       Client[]
+  applications  Application[]
+  calls         Call[]
+  documents     Document[]
+  pricingRules  PricingRule[]
 }
 
 model User {
-  id             String    @id @default(cuid())
-  email          String    @unique
+  id              String     @id @default(cuid())
+  email           String     @unique
   passwordHash    String
   refreshTokenHash String?
   firstName       String?
-  lastName       String?
-  role           UserRole  @default(ADMIN)
-  isActive       Boolean   @default(true)
-  organizationId String
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  lastName        String?
+  role            UserRole   @default(COURTIER)
+  isActive        Boolean    @default(true)
+  organizationId  String
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 }
 
 model Lead {
-  id                  String     @id @default(cuid())
-  externalId          String?
-  source              LeadSource @default(WEBSITE)
-  status              LeadStatus @default(NEW)
-  insuranceType       String?
-  firstName           String?
-  lastName            String?
-  email               String?
-  phone               String?
-  metadata            Json?
-  organizationId      String
-  createdAt           DateTime   @default(now())
-  updatedAt           DateTime   @updatedAt
+  id             String     @id @default(cuid())
+  externalId     String?
+  source         LeadSource @default(WEBSITE)
+  status         LeadStatus @default(NEW)
+  insuranceType  String?
+  firstName      String?
+  lastName       String?
+  email          String?
+  phone          String?
+  metadata       Json?
+  organizationId String
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  customer     Customer?
+  client       Client?
+  application  Application?
+  calls        Call[]
 
   @@unique([organizationId, externalId])
   @@index([organizationId, status])
 }
 
-model Customer {
+model Client {
+  id             String       @id @default(cuid())
+  status         ClientStatus @default(ACTIVE)
+  firstName      String?
+  lastName       String?
+  email          String?
+  phone          String?
+  leadId         String?      @unique
+  organizationId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  lead         Lead?        @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model Application {
+  id             String            @id @default(cuid())
+  status         ApplicationStatus @default(IN_PROGRESS)
+  notes          String?
+  leadId         String?           @unique
+  organizationId String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  lead         Lead?        @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  secureLinks  SecureLink[]
+  documents    Document[]
+  calls        Call[]
+}
+
+model SecureLink {
+  id            String     @id @default(cuid())
+  token         String     @unique
+  expiresAt     DateTime
+  usedAt        DateTime?
+  revokedAt     DateTime?
+  applicationId String
+  createdAt     DateTime   @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
+model Call {
+  id             String       @id @default(cuid())
+  direction      CallDirection @default(OUTBOUND)
+  status         CallStatus   @default(INITIATED)
+  vapiCallId     String?
+  phoneNumber    String?
+  transcript     Json?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  leadId         String
+  applicationId  String?
+  organizationId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  lead         Lead?        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  application  Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  messages     CallMessage[]
+
+  @@index([organizationId, status])
+  @@index([leadId])
+}
+
+model CallMessage {
+  id        String          @id @default(cuid())
+  role      CallMessageRole
+  content   String
+  callId    String
+  createdAt DateTime        @default(now())
+
+  call Call @relation(fields: [callId], references: [id], onDelete: Cascade)
+}
+
+model Document {
   id             String         @id @default(cuid())
-  status         CustomerStatus @default(ACTIVE)
-  leadId         String?        @unique
+  name           String
+  contentType    String
+  url            String
+  status         DocumentStatus @default(RECEIVED)
+  applicationId  String
   organizationId String
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
-  lead         Lead?        @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  application  Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
+model PricingRule {
+  id             String   @id @default(cuid())
+  insuranceType  String
+  priceCents     Int
+  currency       String   @default("EUR")
+  isActive       Boolean  @default(true)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, insuranceType])
+  @@index([organizationId])
 }

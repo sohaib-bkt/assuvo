@@ -1,0 +1,183 @@
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import {
+  VoiceCallProvider,
+  VoiceProviderNotConfiguredError,
+  VOICE_CALL_PROVIDER,
+} from './voice.provider';
+import { PrismaService } from '../prisma/prisma.service';
+import { CallMessageRole, CallStatus, LeadStatus } from '../generated/prisma/client';
+
+interface VapiEventPayload {
+  id?: string;
+  status?: string;
+  messages?: unknown[];
+  call?: { id?: string };
+}
+
+@Injectable()
+export class VoiceService {
+  private readonly logger = new Logger(VoiceService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly config: ConfigService,
+    @Inject(VOICE_CALL_PROVIDER) private readonly provider: VoiceCallProvider,
+  ) {}
+
+  async startOutboundCall(leadId: string, organizationId: string): Promise<void> {
+    const lead = await this.prisma.lead.findFirst({
+      where: { id: leadId, organizationId },
+      include: { organization: true },
+    });
+    if (!lead) {
+      this.logger.warn(`[voice] lead not found: ${leadId}`);
+      return;
+    }
+    if (!lead.phone) {
+      this.logger.warn(`[voice] lead ${leadId} has no phone, skipping call`);
+      await this.updateLeadStatus(leadId, LeadStatus.HUMAN_REVIEW);
+      return;
+    }
+
+    const assistantId =
+      lead.organization.vapiAssistantId?.trim() ||
+      this.config.get<string>('VAPI_ASSISTANT_ID') ||
+      '';
+    const callerNumber =
+      lead.organization.twilioNumber?.trim() ||
+      this.config.get<string>('DEFAULT_TWILIO_NUMBER') ||
+      null;
+
+    const call = await this.prisma.call.create({
+      data: {
+        direction: 'OUTBOUND',
+        status: CallStatus.INITIATED,
+        leadId,
+        organizationId,
+        phoneNumber: lead.phone,
+      },
+    });
+
+    try {
+      const { vapiCallId } = await this.provider.initiateCall({
+        phoneNumber: lead.phone,
+        callerNumber,
+        assistantId,
+        webhookUrl: `${this.config.get<string>('API_BASE_URL') ?? 'http://localhost:3001'}/api/webhooks/vapi`,
+        metadata: { leadId, organizationId, callId: call.id },
+      });
+
+      await this.prisma.call.update({
+        where: { id: call.id },
+        data: { status: CallStatus.RINGING, vapiCallId: vapiCallId || null, startedAt: new Date() },
+      });
+      await this.updateLeadStatus(leadId, LeadStatus.CONTACTED);
+      this.logger.log(`[voice] outbound call initiated for lead=${leadId} vapi=${vapiCallId || '-'}`);
+    } catch (error) {
+      if (error instanceof VoiceProviderNotConfiguredError) {
+        await this.prisma.call.update({
+          where: { id: call.id },
+          data: { status: CallStatus.SKIPPED },
+        });
+        this.logger.warn(
+          `[voice] no Vapi credentials configured, call skipped (lead=${leadId}). ` +
+            'Set VAPI_API_KEY (+ org twilioNumber/vapiAssistantId) to enable real calls.',
+        );
+        return;
+      }
+      await this.prisma.call.update({
+        where: { id: call.id },
+        data: { status: CallStatus.FAILED, endedAt: new Date() },
+      });
+      this.logger.error(`[voice] call failed for lead=${leadId}: ${(error as Error).message}`);
+    }
+  }
+
+  async handleVapiWebhook(payload: Record<string, unknown>): Promise<void> {
+    const payloadEvent = payload as VapiEventPayload;
+    const vapiCallId = payloadEvent.id ?? payloadEvent.call?.id;
+    if (!vapiCallId) {
+      this.logger.debug('[voice] vapi webhook without call id, ignoring');
+      return;
+    }
+
+    const call = await this.prisma.call.findFirst({
+      where: { vapiCallId },
+      include: { lead: true },
+    });
+    if (!call) {
+      this.logger.warn(`[voice] vapi webhook for unknown call: ${vapiCallId}`);
+      return;
+    }
+
+    const status = this.mapStatus(payloadEvent.status);
+
+    if (this.isTerminal(status)) {
+      const transcript = (payloadEvent.messages as unknown[])?.length
+        ? payloadEvent.messages
+        : undefined;
+      const data: Record<string, unknown> = {
+        status,
+        endedAt: this.isTerminal(status) ? new Date() : undefined,
+      };
+      if (transcript) {
+        data.transcript = transcript;
+        await this.storeMessages(call.id, transcript);
+      }
+      await this.prisma.call.update({ where: { id: call.id }, data });
+      if (status === CallStatus.COMPLETED && call.leadId) {
+        await this.updateLeadStatus(call.leadId, LeadStatus.QUALIFIED);
+      }
+      return;
+    }
+
+    await this.prisma.call.update({ where: { id: call.id }, data: { status } });
+  }
+
+  private mapStatus(raw?: string): CallStatus {
+    switch (raw) {
+      case 'ringing':
+        return CallStatus.RINGING;
+      case 'in-progress':
+      case 'forwarding':
+        return CallStatus.ANSWERED;
+      case 'completed':
+      case 'ended':
+        return CallStatus.COMPLETED;
+      case 'failed':
+      case 'canceled':
+        return CallStatus.FAILED;
+      default:
+        return CallStatus.RINGING;
+    }
+  }
+
+  private isTerminal(status: CallStatus): boolean {
+    return status === CallStatus.COMPLETED || status === CallStatus.FAILED;
+  }
+
+  private async storeMessages(callId: string, transcript: unknown[]): Promise<void> {
+    const messages = transcript
+      .filter((m): m is Record<string, unknown> => typeof m === 'object' && m !== null)
+      .filter((m) => typeof m.content === 'string' && m.content.trim().length > 0)
+      .map((m) => ({
+        callId,
+        role: String(m.role).toUpperCase().includes('CUSTOMER')
+          ? CallMessageRole.CUSTOMER
+          : CallMessageRole.AGENT,
+        content: m.content as string,
+      }));
+    if (messages.length === 0) {
+      return;
+    }
+    await this.prisma.callMessage.createMany({ data: messages });
+  }
+
+  private async updateLeadStatus(leadId: string, status: LeadStatus): Promise<void> {
+    await this.prisma.lead.update({
+      where: { id: leadId },
+      data: { status },
+    });
+  }
+}

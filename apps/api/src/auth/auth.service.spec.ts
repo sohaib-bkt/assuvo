@@ -72,14 +72,14 @@ describe('AuthService', () => {
   });
 
   describe('register', () => {
-    it('creates an organization + admin user and returns tokens', async () => {
+    it('creates a broker organization + COURTRIER user and returns tokens', async () => {
       prisma.user.findUnique.mockResolvedValue(null);
       prisma.organization.create.mockResolvedValue({ id: 'org-1', name: 'Acme' });
       prisma.user.create.mockResolvedValue({
         id: 'user-1',
         email: 'admin@acme.io',
         passwordHash: 'hashed',
-        role: UserRole.ADMIN,
+        role: UserRole.COURTIER,
         organizationId: 'org-1',
         firstName: null,
         lastName: null,
@@ -112,7 +112,7 @@ describe('AuthService', () => {
         id: 'user-1',
         email: 'admin@acme.io',
         passwordHash: 'hashed',
-        role: UserRole.ADMIN,
+        role: UserRole.COURTIER,
         organizationId: 'org-1',
         isActive: true,
         refreshTokenHash: null,

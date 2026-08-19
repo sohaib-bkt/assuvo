@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { createHash, randomBytes } from 'crypto';
 import * as bcrypt from 'bcryptjs';
@@ -7,12 +8,29 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
-async function ensureApiKey(organizationId: string): Promise<void> {
-  const existingKey = await prisma.apiKey.findFirst({
-    where: { organizationId },
-  });
+const PLATFORM_ORG_NAME = 'Assuvo SaaS';
+const PLATFORM_USER = { email: 'super@assuvo.local', password: 'superadmin1234' };
+const BROKERS = [
+  {
+    orgName: 'Demo Courtier',
+    user: { email: 'broker@assuvo.local', password: 'broker1234' },
+    twilioNumber: '+3312345678',
+    vapiAssistantId: '',
+    autoPriceCents: 89900,
+  },
+  {
+    orgName: 'Second Courtier',
+    user: { email: 'courtier2@assuvo.local', password: 'broker2345' },
+    twilioNumber: null,
+    vapiAssistantId: null,
+    autoPriceCents: 74900,
+  },
+];
+
+async function ensureApiKey(organizationId: string, name: string): Promise<void> {
+  const existingKey = await prisma.apiKey.findFirst({ where: { organizationId } });
   if (existingKey) {
-    console.log('Seed: organization API key already exists, skipping issuance.');
+    console.log(`Seed: API key for "${name}" already exists, skipping issuance.`);
     return;
   }
 
@@ -24,41 +42,95 @@ async function ensureApiKey(organizationId: string): Promise<void> {
       organizationId,
     },
   });
-  console.log('API key (save it now, not stored in plain text):');
+  console.log(`API key for "${name}" (save it now, not stored in plain text):`);
   console.log(apiKey);
 }
 
-async function main(): Promise<void> {
-  const email = 'admin@assuvo.local';
-  const existing = await prisma.user.findUnique({
-    where: { email },
-    include: { organization: true },
+async function ensurePlatformOrganization(): Promise<string> {
+  const platform = await prisma.organization.findFirst({
+    where: { name: PLATFORM_ORG_NAME },
   });
+  if (platform) {
+    return platform.id;
+  }
+  const created = await prisma.organization.create({ data: { name: PLATFORM_ORG_NAME } });
+  return created.id;
+}
 
+async function ensureUser(
+  organizationId: string,
+  email: string,
+  password: string,
+  role: UserRole,
+  firstName?: string,
+): Promise<void> {
+  const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    await ensureApiKey(existing.organizationId);
-    console.log('Seed: admin user already exists, skipping.');
+    console.log(`Seed: user ${email} already exists, skipping.`);
     return;
   }
-
-  const passwordHash = await bcrypt.hash('admin1234', 10);
-  const organization = await prisma.organization.create({
-    data: { name: 'Assuvo Demo' },
-  });
-
+  const passwordHash = await bcrypt.hash(password, 10);
   await prisma.user.create({
-    data: {
-      email,
-      passwordHash,
-      firstName: 'Admin',
-      lastName: 'Assuvo',
-      role: UserRole.ADMIN,
-      organizationId: organization.id,
-    },
+    data: { email, passwordHash, firstName, role, organizationId },
   });
+  console.log(`Seed: created user ${email} (${role}).`);
+}
 
-  await ensureApiKey(organization.id);
-  console.log('Seed: created organization + admin user.');
+async function ensurePricingRule(
+  organizationId: string,
+  insuranceType: string,
+  priceCents: number,
+): Promise<void> {
+  const existing = await prisma.pricingRule.findUnique({
+    where: { organizationId_insuranceType: { organizationId, insuranceType } },
+  });
+  if (existing) {
+    console.log(`Seed: pricing rule AUTO for ${organizationId} already exists, skipping.`);
+    return;
+  }
+  await prisma.pricingRule.create({
+    data: { organizationId, insuranceType, priceCents },
+  });
+  console.log(`Seed: created AUTO pricing rule (${priceCents / 100} €) for ${organizationId}.`);
+}
+
+async function main(): Promise<void> {
+  // 1. Plateform org + SUPER_ADMIN (Admin SaaS)
+  const platformOrgId = await ensurePlatformOrganization();
+  await ensureUser(
+    platformOrgId,
+    PLATFORM_USER.email,
+    PLATFORM_USER.password,
+    UserRole.SUPER_ADMIN,
+    'Super',
+  );
+  console.log('Seed: platform org + SUPER_ADMIN ready.');
+
+  // 2. Broker orgs + COURTIER users + API keys + pricing grids
+  for (const broker of BROKERS) {
+    let org = await prisma.organization.findFirst({
+      where: { name: broker.orgName, id: { not: platformOrgId } },
+    });
+    if (!org) {
+      org = await prisma.organization.create({
+        data: {
+          name: broker.orgName,
+          twilioNumber: broker.twilioNumber,
+          vapiAssistantId: broker.vapiAssistantId,
+        },
+      });
+      console.log(`Seed: created organization "${broker.orgName}".`);
+    }
+    await ensureUser(org.id, broker.user.email, broker.user.password, UserRole.COURTIER, 'Courtier');
+    await ensureApiKey(org.id, broker.orgName);
+    await ensurePricingRule(org.id, 'AUTO', broker.autoPriceCents);
+  }
+
+  console.log('\nSeed: done. Logins:');
+  console.log(`  SUPER_ADMIN  ${PLATFORM_USER.email} / ${PLATFORM_USER.password}`);
+  for (const broker of BROKERS) {
+    console.log(`  Courtier     ${broker.user.email} / ${broker.user.password}`);
+  }
 }
 
 main()

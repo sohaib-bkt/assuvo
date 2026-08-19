@@ -25,7 +25,7 @@ Response `200`:
 
 ```json
 {
-  "user": { "id": "...", "email": "admin@acme.io", "role": "ADMIN", "organizationId": "..." },
+  "user": { "id": "...", "email": "admin@acme.io", "role": "COURTIER", "organizationId": "..." },
   "tokens": { "accessToken": "...", "refreshToken": "..." }
 }
 ```
@@ -90,6 +90,6 @@ Returns `{ "status": "ok", "database": "up" }` — checks the DB connection.
 
 ## Enums
 
-- `UserRole`: `ADMIN` | `AGENT` | `BROKER`
+- `UserRole`: `SUPER_ADMIN` | `COURTIER`
 - `LeadStatus`: `NEW` | `CONTACTED` | `QUALIFIED` | `REJECTED` | `HUMAN_REVIEW`
 - `LeadSource`: `WEBSITE` | `ADVERTISING` | `FORM` | `WHATSAPP` | `INBOUND_CALL` | `CRM` | `API`

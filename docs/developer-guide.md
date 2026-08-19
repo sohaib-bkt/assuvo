@@ -197,6 +197,10 @@ src/
   users/             → GET /users/me (current user)
   leads/             → CRUD for leads, scoped to your organization
   health/            → GET /health (liveness check)
+  platform/          → Admin SaaS: list/create/suspend broker organizations (SUPER_ADMIN)
+  webhooks/          → public lead intake + Vapi call callbacks + agent quote tool
+  voice/             → outbound call orchestration and call/transcript storage
+  pricing/           → broker pricing grid served to the agent during calls
   common/            → shared decorators & guards (CurrentUser, JwtAuthGuard, RolesGuard)
 ```
 
@@ -299,12 +303,12 @@ super({ adapter });
 ### 6.3 The current data model
 
 ```
-Organization 1 ─── n User        (roles: ADMIN, AGENT, BROKER)
+Organization 1 ─── n User        (roles: SUPER_ADMIN, COURTIER) — one org = one broker
 Organization 1 ─── n Lead        (status: NEW → CONTACTED → QUALIFIED/REJECTED/HUMAN_REVIEW)
 Organization 1 ─── n Customer    (Customer may link to one Lead)
 ```
 
-`Application` (the core dossier object from the roadmap) arrives in Sprint 3.
+`Application` (the core dossier) links each lead to its calls, documents, secure link and payment. Added in Sprint 1.
 
 ### 6.4 Seed
 

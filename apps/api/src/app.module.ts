@@ -10,6 +10,10 @@ import { HealthModule } from './health/health.module';
 import { ApiKeysModule } from './api-keys/api-keys.module';
 import { PublicLeadsModule } from './public/leads/public-leads.module';
 import { JobsModule } from './jobs/jobs.module';
+import { PlatformModule } from './platform/platform.module';
+import { VoiceModule } from './voice/voice.module';
+import { PricingModule } from './pricing/pricing.module';
+import { WebhooksModule } from './webhooks/webhooks.module';
 
 @Module({
   imports: [
@@ -33,6 +37,10 @@ import { JobsModule } from './jobs/jobs.module';
     ApiKeysModule,
     PublicLeadsModule,
     JobsModule,
+    PlatformModule,
+    VoiceModule,
+    PricingModule,
+    WebhooksModule,
   ],
 })
 export class AppModule {}

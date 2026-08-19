@@ -50,7 +50,7 @@ API (NestJS on Railway)
 
 ## Data model (Sprint 1)
 
-- `Organization` 1‑n `User` (roles: ADMIN, AGENT, BROKER)
+- `Organization` 1‑n `User` (roles: SUPER_ADMIN, COURTIER) — one organization = one broker
 - `User` has access tokens (JWT access + refresh, hash stored for rotation)
 - `Lead` (status: NEW → CONTACTED → QUALIFIED / REJECTED / HUMAN_REVIEW), scoped to org
 - `Customer` — linked to an optional `leadId`, scoped to org

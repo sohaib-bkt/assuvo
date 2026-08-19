@@ -1,5 +1,5 @@
 import { plainToInstance } from 'class-transformer';
-import { IsEnum, IsNumber, IsString, Min, validateSync } from 'class-validator';
+import { IsEnum, IsNumber, IsOptional, IsString, Min, validateSync } from 'class-validator';
 
 enum Environment {
   Development = 'development',
@@ -35,6 +35,26 @@ class EnvironmentVariables {
 
   @IsString()
   WEB_URL: string = 'http://localhost:3000';
+
+  @IsOptional()
+  @IsString()
+  API_BASE_URL?: string;
+
+  @IsOptional()
+  @IsString()
+  VAPI_API_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  VAPI_ASSISTANT_ID?: string;
+
+  @IsOptional()
+  @IsString()
+  VAPI_WEBHOOK_SECRET?: string;
+
+  @IsOptional()
+  @IsString()
+  DEFAULT_TWILIO_NUMBER?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

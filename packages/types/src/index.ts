@@ -1,29 +1,24 @@
-export enum UserRole {
-  ADMIN = 'ADMIN',
-  AGENT = 'AGENT',
-  BROKER = 'BROKER',
-}
+export type UserRole = 'SUPER_ADMIN' | 'COURTIER';
 
-export enum LeadStatus {
-  NEW = 'NEW',
-  CONTACTED = 'CONTACTED',
-  QUALIFIED = 'QUALIFIED',
-  REJECTED = 'REJECTED',
-  HUMAN_REVIEW = 'HUMAN_REVIEW',
-}
+export type LeadStatus = 'NEW' | 'CONTACTED' | 'QUALIFIED' | 'REJECTED' | 'HUMAN_REVIEW';
 
-export enum LeadSource {
-  WEBSITE = 'WEBSITE',
-  ADVERTISING = 'ADVERTISING',
-  FORM = 'FORM',
-  WHATSAPP = 'WHATSAPP',
-  INBOUND_CALL = 'INBOUND_CALL',
-  CRM = 'CRM',
-  API = 'API',
-  FACEBOOK = 'FACEBOOK',
-  GOOGLE = 'GOOGLE',
-  MANUAL = 'MANUAL',
-}
+export type LeadSource =
+  | 'WEBSITE'
+  | 'ADVERTISING'
+  | 'FORM'
+  | 'WHATSAPP'
+  | 'INBOUND_CALL'
+  | 'CRM'
+  | 'API'
+  | 'FACEBOOK'
+  | 'GOOGLE'
+  | 'MANUAL';
+
+export type CallStatus = 'INITIATED' | 'RINGING' | 'ANSWERED' | 'COMPLETED' | 'FAILED' | 'SKIPPED';
+
+export type CallDirection = 'OUTBOUND' | 'INBOUND';
+
+export type CallMessageRole = 'AGENT' | 'CUSTOMER';
 
 export interface AuthUser {
   id: string;
@@ -49,11 +44,57 @@ export interface Organization {
   name: string;
 }
 
+export interface OrganizationAdmin extends Organization {
+  isActive: boolean;
+  twilioNumber: string | null;
+  vapiAssistantId: string | null;
+  createdAt: string;
+  updatedAt: string;
+  _count: {
+    users: number;
+    leads: number;
+    clients: number;
+    applications: number;
+  };
+  users: { id: string; email: string; role: UserRole; isActive: boolean }[];
+  pricingRules: { insuranceType: string; priceCents: number; isActive: boolean }[];
+}
+
+export interface CreateOrganizationResult {
+  organization: OrganizationAdmin;
+  apiKey: string;
+}
+
+export interface PricingRule {
+  id: string;
+  insuranceType: string;
+  priceCents: number;
+  currency: string;
+  isActive: boolean;
+  organizationId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Call {
+  id: string;
+  direction: CallDirection;
+  status: CallStatus;
+  vapiCallId: string | null;
+  phoneNumber: string | null;
+  leadId: string;
+  applicationId: string | null;
+  organizationId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Lead {
   id: string;
   externalId: string | null;
   source: LeadSource;
   status: LeadStatus;
+  insuranceType: string | null;
   firstName: string | null;
   lastName: string | null;
   email: string | null;

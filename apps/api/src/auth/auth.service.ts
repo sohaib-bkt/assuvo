@@ -71,7 +71,7 @@ export class AuthService {
         passwordHash,
         firstName: dto.firstName,
         lastName: dto.lastName,
-        role: dto.role ?? UserRole.ADMIN,
+        role: UserRole.COURTIER,
         organizationId: organization.id,
       },
     });
