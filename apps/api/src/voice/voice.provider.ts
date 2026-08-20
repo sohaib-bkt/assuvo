@@ -5,7 +5,6 @@ export interface InitiateCallInput {
   phoneNumber: string;
   callerNumber?: string | null;
   assistantId: string;
-  webhookUrl: string;
   metadata?: Record<string, unknown>;
 }
 
@@ -49,7 +48,6 @@ export class VapiVoiceProvider implements VoiceCallProvider {
         assistantId: input.assistantId,
         phoneNumberId: input.callerNumber,
         customer: { number: input.phoneNumber },
-        webhookUrl: input.webhookUrl,
         metadata: input.metadata,
       }),
     });

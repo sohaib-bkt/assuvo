@@ -64,7 +64,6 @@ export class VoiceService {
         phoneNumber: lead.phone,
         callerNumber,
         assistantId,
-        webhookUrl: `${this.config.get<string>('API_BASE_URL') ?? 'http://localhost:3001'}/api/webhooks/vapi`,
         metadata: { leadId, organizationId, callId: call.id },
       });
 

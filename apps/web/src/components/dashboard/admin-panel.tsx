@@ -162,8 +162,8 @@ function CreateOrganizationForm() {
             <Input id="broker-password" type="password" value={brokerPassword} onChange={(e) => setBrokerPassword(e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="twilio">Twilio number (E.164)</Label>
-            <Input id="twilio" placeholder="+3312345678" value={twilioNumber} onChange={(e) => setTwilioNumber(e.target.value)} />
+            <Label htmlFor="twilio">Vapi caller number ID</Label>
+            <Input id="twilio" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value={twilioNumber} onChange={(e) => setTwilioNumber(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="price">AUTO price / year (EUR)</Label>

@@ -60,6 +60,14 @@ export interface OrganizationAdmin extends Organization {
   pricingRules: { insuranceType: string; priceCents: number; isActive: boolean }[];
 }
 
+export interface OrganizationVoiceSettings {
+  id: string;
+  name: string;
+  isActive: boolean;
+  twilioNumber: string | null;
+  vapiAssistantId: string | null;
+}
+
 export interface CreateOrganizationResult {
   organization: OrganizationAdmin;
   apiKey: string;

@@ -12,6 +12,7 @@ import type {
   LeadStatus,
   Organization,
   OrganizationAdmin,
+  OrganizationVoiceSettings,
   PricingRule,
   UserRole,
 } from "@assuvo/types";
@@ -30,6 +31,7 @@ export type {
   LeadStatus,
   Organization,
   OrganizationAdmin,
+  OrganizationVoiceSettings,
   PricingRule,
   UserRole,
 };

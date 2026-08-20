@@ -6,7 +6,11 @@ import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const navItems = [{ href: "/dashboard", label: "Dashboard" }];
+const navItems = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/dashboard/pricing", label: "Pricing grid" },
+  { href: "/dashboard/settings", label: "Settings" },
+];
 
 export function Sidebar() {
   const { user, logout } = useAuth();
