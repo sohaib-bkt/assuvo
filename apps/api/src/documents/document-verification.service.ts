@@ -57,11 +57,12 @@ export class DocumentVerificationService {
         return;
       }
 
-      // 2. OCR / extraction.
+      // 2. OCR / extraction (originalName = real client filename, not the
+      // requirement label stored in `name`).
       const analysis = await this.ocrProvider.analyze({
         buffer,
         mimetype: document.contentType,
-        originalName: document.name,
+        originalName: document.originalName ?? document.name,
         requirementName: document.requirementName,
       } satisfies OcrAnalysisInput);
 

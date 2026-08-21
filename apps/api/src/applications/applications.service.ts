@@ -290,6 +290,7 @@ export class ApplicationsService {
     const document = await this.prisma.document.create({
       data: {
         name: requirementName ?? file.originalname,
+        originalName: file.originalname,
         contentType: file.mimetype || 'application/octet-stream',
         url: stored.url,
         requirementName: requirementName ?? null,

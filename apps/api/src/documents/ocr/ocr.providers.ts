@@ -130,8 +130,12 @@ export class HeuristicOcrProvider implements OcrProvider {
       warnings.push('Fichier très petit pour un document scanné.');
     }
 
-    const nameText = `${input.originalName} ${input.requirementName ?? ''}`;
-    const keywordRatio = scoreKeywords(nameText, input.requirementName);
+    // Filename signal: compare ONLY the real client filename to the expected
+    // document — never the requirement label, which would match itself.
+    const reqNorm = input.requirementName ? normalizeText(input.requirementName) : '';
+    const nameNorm = normalizeText(input.originalName);
+    const keywordRatio =
+      reqNorm && nameNorm.includes(reqNorm) ? 1 : scoreKeywords(nameNorm, input.requirementName);
     if (input.requirementName) {
       confidence += Math.round(keywordRatio * 25);
       if (keywordRatio === 0) {
@@ -151,12 +155,15 @@ export class HeuristicOcrProvider implements OcrProvider {
       "Analyse heuristique (OCR externe non configuré) : le contenu n'a pas été lu.",
     );
 
+    // Cap at 92: heuristic-only signals may cross the 90% pre-validation
+    // threshold when every check passes, but never reach the scores real
+    // OCR content analysis can produce.
     return {
       provider: this.name,
       rawText: null,
       fields: {},
       warnings,
-      confidence: Math.min(confidence, 89),
+      confidence: Math.min(confidence, 92),
     };
   }
 }
