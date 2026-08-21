@@ -94,6 +94,33 @@ async function ensurePricingRule(
   console.log(`Seed: created AUTO pricing rule (${priceCents / 100} €) for ${organizationId}.`);
 }
 
+const AUTO_DOCUMENT_REQUIREMENTS = [
+  { name: 'Carte grise', description: "Certificat d'immatriculation du véhicule à assurer." },
+  { name: 'Permis de conduire', description: 'Permis du conducteur principal (recto/verso).' },
+  { name: 'Relevé information', description: "Relevé d'informations délivré par votre assureur actuel." },
+  { name: 'Justificatif de domicile', description: 'Facture ou quittance de moins de 3 mois.' },
+];
+
+async function ensureDocumentRequirements(organizationId: string): Promise<void> {
+  for (const requirement of AUTO_DOCUMENT_REQUIREMENTS) {
+    const existing = await prisma.documentRequirement.findFirst({
+      where: { organizationId, insuranceType: 'AUTO', name: requirement.name },
+    });
+    if (existing) {
+      continue;
+    }
+    await prisma.documentRequirement.create({
+      data: {
+        organizationId,
+        insuranceType: 'AUTO',
+        name: requirement.name,
+        description: requirement.description,
+      },
+    });
+    console.log(`Seed: created document requirement "${requirement.name}" (AUTO).`);
+  }
+}
+
 async function main(): Promise<void> {
   // 1. Plateform org + SUPER_ADMIN (Admin SaaS)
   const platformOrgId = await ensurePlatformOrganization();
@@ -124,6 +151,7 @@ async function main(): Promise<void> {
     await ensureUser(org.id, broker.user.email, broker.user.password, UserRole.COURTIER, 'Courtier');
     await ensureApiKey(org.id, broker.orgName);
     await ensurePricingRule(org.id, 'AUTO', broker.autoPriceCents);
+    await ensureDocumentRequirements(org.id);
   }
 
   console.log('\nSeed: done. Logins:');

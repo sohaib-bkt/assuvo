@@ -35,3 +35,6 @@ Thumbs.db
 # Docker
 docker/data/
 infrastructure/docker-data/
+
+# Client document uploads (Sprint 3)
+apps/api/uploads/

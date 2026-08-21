@@ -1,6 +1,7 @@
-// Prisma schema — Assuvo (v2)
+// Prisma schema — Assuvo (v3)
 // Sprint 1: two roles (SUPER_ADMIN / COURTIER), strict multi-tenant (one org = one broker)
 // Sprint 2: lead capture webhook, outbound AI voice call, pricing grid, calls/transcripts
+// Sprint 3: secure client link + public page (required docs list per product)
 
 generator client {
   provider = "prisma-client"
@@ -109,6 +110,7 @@ model Organization {
   calls         Call[]
   documents     Document[]
   pricingRules  PricingRule[]
+  documentRequirements DocumentRequirement[]
 }
 
 model User {
@@ -171,6 +173,7 @@ model Application {
   id             String            @id @default(cuid())
   status         ApplicationStatus @default(IN_PROGRESS)
   notes          String?
+  formData       Json?
   leadId         String?           @unique
   organizationId String
   createdAt      DateTime          @default(now())
@@ -237,6 +240,7 @@ model Document {
   contentType    String
   url            String
   status         DocumentStatus @default(RECEIVED)
+  requirementName String?
   applicationId  String
   organizationId String
   createdAt      DateTime       @default(now())
@@ -262,4 +266,20 @@ model PricingRule {
 
   @@unique([organizationId, insuranceType])
   @@index([organizationId])
+}
+
+model DocumentRequirement {
+  id             String   @id @default(cuid())
+  insuranceType  String
+  name           String
+  description    String?
+  isActive       Boolean  @default(true)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, insuranceType, name])
+  @@index([organizationId, insuranceType])
 }

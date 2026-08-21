@@ -15,6 +15,9 @@ import { PlatformModule } from './platform/platform.module';
 import { VoiceModule } from './voice/voice.module';
 import { PricingModule } from './pricing/pricing.module';
 import { WebhooksModule } from './webhooks/webhooks.module';
+import { ApplicationsModule } from './applications/applications.module';
+import { PublicApplicationsModule } from './public/applications/public-applications.module';
+import { DocumentRequirementsModule } from './document-requirements/document-requirements.module';
 
 @Module({
   imports: [
@@ -43,6 +46,9 @@ import { WebhooksModule } from './webhooks/webhooks.module';
     VoiceModule,
     PricingModule,
     WebhooksModule,
+    ApplicationsModule,
+    PublicApplicationsModule,
+    DocumentRequirementsModule,
   ],
 })
 export class AppModule {}

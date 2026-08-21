@@ -55,6 +55,34 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   DEFAULT_TWILIO_NUMBER?: string;
+
+  @IsOptional()
+  @IsNumber()
+  SECURE_LINK_TTL_DAYS: number = 7;
+
+  @IsOptional()
+  @IsString()
+  UPLOAD_DIR?: string;
+
+  @IsOptional()
+  @IsString()
+  TWILIO_ACCOUNT_SID?: string;
+
+  @IsOptional()
+  @IsString()
+  TWILIO_AUTH_TOKEN?: string;
+
+  @IsOptional()
+  @IsString()
+  TWILIO_SMS_FROM?: string;
+
+  @IsOptional()
+  @IsString()
+  RESEND_API_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  RESEND_FROM?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {
