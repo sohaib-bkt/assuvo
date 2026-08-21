@@ -6,11 +6,22 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomBytes } from 'crypto';
+import { InjectQueue } from '@nestjs/bullmq';
+import { Queue } from 'bullmq';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { StorageService, StoredFile } from '../storage/storage.service';
-import { ApplicationStatus, DocumentStatus } from '../generated/prisma/client';
+import { AuditService } from '../audit/audit.service';
+import { PaymentsService } from '../payments/payments.service';
+import {
+  DOCUMENT_OCR_QUEUE,
+  DocumentOcrJob,
+} from '../documents/document-ocr.processor';
+import {
+  ApplicationStatus,
+  DocumentStatus,
+} from '../generated/prisma/client';
 
 const DOSSIER_INCLUDE = {
   lead: {
@@ -27,6 +38,45 @@ const DOSSIER_INCLUDE = {
     take: 1,
   },
 } satisfies Prisma.ApplicationInclude;
+
+const DETAIL_INCLUDE = {
+  lead: {
+    include: {
+      client: true,
+    },
+  },
+  organization: { select: { name: true } },
+  documents: {
+    orderBy: { createdAt: 'desc' as const },
+    include: {
+      extraction: true,
+      verification: true,
+    },
+  },
+  secureLinks: {
+    orderBy: { createdAt: 'desc' as const },
+  },
+  calls: {
+    orderBy: { createdAt: 'desc' as const },
+    include: {
+      messages: {
+        orderBy: { createdAt: 'asc' as const },
+      },
+    },
+  },
+} satisfies Prisma.ApplicationInclude;
+
+/** Statuses a broker may set manually from the dashboard. */
+const BROKER_SETTABLE_STATUSES: readonly ApplicationStatus[] = [
+  ApplicationStatus.DOCUMENTS_PENDING,
+  ApplicationStatus.DOCUMENTS_RECEIVED,
+  ApplicationStatus.AWAITING_VALIDATION,
+  ApplicationStatus.VALIDATED,
+  ApplicationStatus.PAID,
+  ApplicationStatus.CONTRACT_SENT,
+  ApplicationStatus.COMPLETED,
+] as const;
+
 
 type ApplicationWithRelations = Prisma.ApplicationGetPayload<{
   include: typeof DOSSIER_INCLUDE;
@@ -83,6 +133,8 @@ interface UploadedDocumentFile {
   buffer: Buffer;
 }
 
+type ContractUploadFile = UploadedDocumentFile;
+
 const MAX_DOCUMENT_SIZE_BYTES = 10 * 1024 * 1024;
 
 @Injectable()
@@ -94,6 +146,10 @@ export class ApplicationsService {
     private readonly config: ConfigService,
     private readonly notifications: NotificationsService,
     private readonly storage: StorageService,
+    private readonly audit: AuditService,
+    private readonly payments: PaymentsService,
+    @InjectQueue(DOCUMENT_OCR_QUEUE)
+    private readonly documentOcrQueue: Queue<DocumentOcrJob>,
   ) {}
 
   /**
@@ -244,6 +300,15 @@ export class ApplicationsService {
 
     await this.recomputeDocumentStatus(application.id, application.organizationId);
 
+    // Sprint 6: async antivirus -> OCR -> verification pipeline.
+    await this.documentOcrQueue
+      .add('analyze', { documentId: document.id })
+      .catch((error) => {
+        this.logger.error(
+          `Failed to enqueue document-ocr job for doc=${document.id}: ${(error as Error).message}`,
+        );
+      });
+
     return { documentId: document.id };
   }
 
@@ -366,5 +431,332 @@ export class ApplicationsService {
           : ApplicationStatus.DOCUMENTS_PENDING,
       },
     });
+  }
+
+  // ─── Broker dashboard (Sprint 4) ───────────────────────────────────────────
+
+  async listForOrganization(organizationId: string, status?: ApplicationStatus) {
+    const applications = await this.prisma.application.findMany({
+      where: { organizationId, ...(status ? { status } : {}) },
+      orderBy: { updatedAt: 'desc' },
+      include: {
+        lead: { include: { client: true } },
+        documents: { select: { status: true } },
+        calls: {
+          orderBy: { createdAt: 'desc' as const },
+          take: 1,
+          select: { status: true, createdAt: true },
+        },
+        secureLinks: {
+          orderBy: { createdAt: 'desc' as const },
+          take: 1,
+          select: { expiresAt: true, usedAt: true, revokedAt: true },
+        },
+      },
+    });
+
+    return applications.map((application) => ({
+      id: application.id,
+      status: application.status,
+      insuranceType: application.lead?.insuranceType ?? null,
+      clientName:
+        [application.lead?.client?.firstName ?? application.lead?.firstName, application.lead?.client?.lastName ?? application.lead?.lastName]
+          .filter(Boolean)
+          .join(' ') || null,
+      clientEmail: application.lead?.client?.email ?? application.lead?.email ?? null,
+      clientPhone: application.lead?.client?.phone ?? application.lead?.phone ?? null,
+      documentsTotal: application.documents.length,
+      documentsValidated: application.documents.filter((d) => d.status === DocumentStatus.VALIDATED).length,
+      documentsRejected: application.documents.filter((d) => d.status === DocumentStatus.REJECTED).length,
+      lastCallStatus: application.calls[0]?.status ?? null,
+      lastCallAt: application.calls[0]?.createdAt ?? null,
+      secureLinkExpiresAt: application.secureLinks[0]?.expiresAt ?? null,
+      secureLinkUsedAt: application.secureLinks[0]?.usedAt ?? null,
+      createdAt: application.createdAt,
+      updatedAt: application.updatedAt,
+    }));
+  }
+
+  async getDetailForOrganization(organizationId: string, id: string) {
+    const application = await this.prisma.application.findFirst({
+      where: { id, organizationId },
+      include: DETAIL_INCLUDE,
+    });
+    if (!application) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+    return application;
+  }
+
+  async updateStatus(
+    organizationId: string,
+    id: string,
+    status: ApplicationStatus,
+    userId?: string,
+  ) {
+    if (!BROKER_SETTABLE_STATUSES.includes(status)) {
+      throw new BadRequestException('STATUS_NOT_ALLOWED');
+    }
+    await this.assertOwned(organizationId, id);
+    const updated = await this.prisma.application.update({
+      where: { id },
+      data: { status },
+    });
+    await this.audit.log({
+      organizationId,
+      applicationId: id,
+      userId,
+      action: 'APPLICATION_STATUS_CHANGED',
+      entityType: 'Application',
+      entityId: id,
+      metadata: { status },
+    });
+    return updated;
+  }
+
+  async reviewDocument(
+    organizationId: string,
+    applicationId: string,
+    documentId: string,
+    decision: DocumentStatus,
+    userId?: string,
+  ) {
+    if (decision === DocumentStatus.RECEIVED) {
+      throw new BadRequestException('DECISION_MUST_BE_VALIDATED_OR_REJECTED');
+    }
+    const application = await this.prisma.application.findFirst({
+      where: { id: applicationId, organizationId },
+      select: { id: true, status: true, lead: { select: { insuranceType: true } } },
+    });
+    if (!application) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+
+    const document = await this.prisma.document.findFirst({
+      where: { id: documentId, applicationId: application.id, organizationId },
+    });
+    if (!document) {
+      throw new NotFoundException('DOCUMENT_NOT_FOUND');
+    }
+
+    const updatedDocument = await this.prisma.document.update({
+      where: { id: document.id },
+      data: { status: decision },
+    });
+
+    await this.audit.log({
+      organizationId,
+      applicationId: application.id,
+      userId,
+      action: 'DOCUMENT_REVIEWED',
+      entityType: 'Document',
+      entityId: document.id,
+      metadata: { decision, requirementName: document.requirementName },
+    });
+
+    await this.recomputeReviewStatus(application.id);
+
+    return updatedDocument;
+  }
+
+  /**
+   * Sprint 5 — broker triggers a Stripe Payment Link priced from the
+   * organization's pricing grid for this dossier's insurance type.
+   */
+  async createPaymentLink(organizationId: string, applicationId: string, userId?: string) {
+    const application = await this.prisma.application.findFirst({
+      where: { id: applicationId, organizationId },
+      include: {
+        lead: { select: { insuranceType: true, firstName: true, lastName: true } },
+        organization: { select: { name: true } },
+      },
+    });
+    if (!application) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+
+    if (application.status === ApplicationStatus.PAID || application.paidAt) {
+      throw new BadRequestException('ALREADY_PAID');
+    }
+
+    const insuranceType = application.lead?.insuranceType ?? 'AUTO';
+    const pricingRule = await this.prisma.pricingRule.findUnique({
+      where: { organizationId_insuranceType: { organizationId, insuranceType } },
+    });
+    if (!pricingRule || !pricingRule.isActive) {
+      throw new BadRequestException('NO_ACTIVE_PRICE_FOR_INSURANCE_TYPE');
+    }
+
+    const clientName =
+      [application.lead?.firstName, application.lead?.lastName].filter(Boolean).join(' ') ||
+      `Dossier ${application.id}`;
+
+    const link = await this.payments.createPaymentLink({
+      amountCents: pricingRule.priceCents,
+      currency: pricingRule.currency,
+      description: `Assurance ${insuranceType} — ${clientName}`,
+      metadata: {
+        applicationId: application.id,
+        organizationId,
+        insuranceType,
+      },
+    });
+
+    await this.prisma.application.update({
+      where: { id: application.id },
+      data: { paymentRef: link.ref },
+    });
+
+    await this.audit.log({
+      organizationId,
+      applicationId: application.id,
+      userId,
+      action: 'PAYMENT_LINK_CREATED',
+      entityType: 'Application',
+      entityId: application.id,
+      metadata: { url: link.url, ref: link.ref, amountCents: pricingRule.priceCents },
+    });
+
+    return { paymentUrl: link.url, paymentRef: link.ref };
+  }
+
+  /**
+   * Sprint 5 — broker uploads the final contract PDF and emails it to the
+   * client with the file attached; dossier moves to CONTRACT_SENT.
+   */
+  async uploadAndSendContract(
+    organizationId: string,
+    applicationId: string,
+    file: ContractUploadFile,
+    userId?: string,
+  ) {
+    if (!file?.buffer || file.size === 0) {
+      throw new BadRequestException('EMPTY_FILE');
+    }
+    const isPdf =
+      file.mimetype === 'application/pdf' ||
+      file.originalname.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      throw new BadRequestException('CONTRACT_MUST_BE_PDF');
+    }
+    if (file.size > MAX_DOCUMENT_SIZE_BYTES) {
+      throw new BadRequestException('FILE_TOO_LARGE');
+    }
+
+    const application = await this.prisma.application.findFirst({
+      where: { id: applicationId, organizationId },
+      include: {
+        lead: {
+          include: { client: true },
+        },
+        organization: { select: { name: true } },
+      },
+    });
+    if (!application) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+
+    const clientEmail = application.lead?.client?.email ?? application.lead?.email;
+    if (!clientEmail) {
+      throw new BadRequestException('CLIENT_EMAIL_MISSING');
+    }
+
+    const stored: StoredFile = await this.storage.save(file.buffer, file.originalname);
+
+    await this.audit.log({
+      organizationId,
+      applicationId: application.id,
+      userId,
+      action: 'CONTRACT_UPLOADED',
+      entityType: 'Contract',
+      entityId: stored.key,
+      metadata: { fileName: file.originalname, sizeBytes: file.size },
+    });
+
+    const delivery = await this.notifications.sendContractEmail({
+      to: clientEmail,
+      clientName:
+        application.lead?.client?.firstName ??
+        application.lead?.firstName ??
+          'Madame, Monsieur',
+      organizationName: application.organization.name,
+      fileName: file.originalname,
+      contentBase64: file.buffer.toString('base64'),
+    });
+
+    await this.audit.log({
+      organizationId,
+      applicationId: application.id,
+      userId,
+      action: 'CONTRACT_SENT',
+      entityType: 'Application',
+      entityId: application.id,
+      metadata: { emailDelivery: delivery, recipient: clientEmail },
+    });
+
+    await this.prisma.application.update({
+      where: { id: application.id },
+      data: { status: ApplicationStatus.CONTRACT_SENT },
+    });
+
+    return {
+      status: ApplicationStatus.CONTRACT_SENT,
+      contractUrl: stored.url,
+      emailDelivery: delivery,
+    };
+  }
+
+  listAuditForOrganization(organizationId: string, applicationId: string) {
+    return this.audit.listForApplication(organizationId, applicationId);
+  }
+
+  /**
+   * After a review action:
+   * - any rejected document sends the dossier back to DOCUMENTS_PENDING
+   *   so the client knows to re-upload;
+   * - all documents validated moves it to AWAITING_VALIDATION.
+   */
+  private async recomputeReviewStatus(applicationId: string): Promise<void> {
+    const application = await this.prisma.application.findUnique({
+      where: { id: applicationId },
+      include: { documents: { select: { status: true } } },
+    });
+    if (!application || application.documents.length === 0) {
+      return;
+    }
+    if (
+      application.status !== ApplicationStatus.DOCUMENTS_RECEIVED &&
+      application.status !== ApplicationStatus.AWAITING_VALIDATION &&
+      application.status !== ApplicationStatus.DOCUMENTS_PENDING
+    ) {
+      return;
+    }
+
+    const hasRejected = application.documents.some((d) => d.status === DocumentStatus.REJECTED);
+    const allValidated = application.documents.every((d) => d.status === DocumentStatus.VALIDATED);
+
+    let next: ApplicationStatus | null = null;
+    if (hasRejected) {
+      next = ApplicationStatus.DOCUMENTS_PENDING;
+    } else if (allValidated) {
+      next = ApplicationStatus.AWAITING_VALIDATION;
+    }
+
+    if (next && next !== application.status) {
+      await this.prisma.application.update({
+        where: { id: applicationId },
+        data: { status: next },
+      });
+    }
+  }
+
+  private async assertOwned(organizationId: string, id: string): Promise<void> {
+    const application = await this.prisma.application.findFirst({
+      where: { id, organizationId },
+      select: { id: true },
+    });
+    if (!application) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
   }
 }

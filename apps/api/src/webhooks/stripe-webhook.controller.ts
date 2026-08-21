@@ -1,0 +1,149 @@
+import { Controller, Headers, HttpCode, Logger, Post, RawBodyRequest, Req } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import type { Request } from 'express';
+import { createHmac, timingSafeEqual } from 'crypto';
+import { ConfigService } from '@nestjs/config';
+import { PrismaService } from '../prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { ApplicationStatus } from '../generated/prisma/client';
+
+interface StripeEvent {
+  id?: string;
+  type?: string;
+  data?: {
+    object?: {
+      id?: string;
+      amount_total?: number;
+      metadata?: Record<string, string>;
+    };
+  };
+}
+
+@ApiTags('webhooks')
+@Controller('webhooks')
+export class StripeWebhookController {
+  private readonly logger = new Logger(StripeWebhookController.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly config: ConfigService,
+    private readonly audit: AuditService,
+  ) {}
+
+  @Post('stripe')
+  @HttpCode(200)
+  async handleStripeEvent(
+    @Req() request: RawBodyRequest<Request>,
+    @Headers('stripe-signature') signatureHeader: string | undefined,
+  ): Promise<{ received: boolean }> {
+    const secret = this.config.get<string>('STRIPE_WEBHOOK_SECRET');
+
+    if (!secret) {
+      // Dev parity with the Vapi guard: without a configured secret we accept
+      // events but log loudly. Set STRIPE_WEBHOOK_SECRET before production.
+      this.logger.warn('[stripe-webhook] STRIPE_WEBHOOK_SECRET not set — accepting unverified event');
+    } else if (!this.verifySignature(signatureHeader, request.rawBody, secret)) {
+      this.logger.warn('[stripe-webhook] invalid Stripe signature, rejecting');
+      return { received: false };
+    }
+
+    let event: StripeEvent;
+    try {
+      event = JSON.parse((request.rawBody ?? Buffer.from('{}')).toString('utf8')) as StripeEvent;
+    } catch {
+      return { received: false };
+    }
+
+    if (event.type === 'checkout.session.completed') {
+      await this.handleCheckoutCompleted(event);
+    }
+
+    return { received: true };
+  }
+
+  private async handleCheckoutCompleted(event: StripeEvent): Promise<void> {
+    const session = event.data?.object;
+    const applicationId = session?.metadata?.applicationId;
+    if (!applicationId) {
+      this.logger.warn('[stripe-webhook] checkout completed without applicationId metadata');
+      return;
+    }
+
+    const application = await this.prisma.application.findUnique({
+      where: { id: applicationId },
+    });
+    if (!application) {
+      this.logger.warn(`[stripe-webhook] unknown application ${applicationId}`);
+      return;
+    }
+    if (application.status === ApplicationStatus.PAID || application.paidAt) {
+      this.logger.log(`[stripe-webhook] application ${applicationId} already paid, ignoring duplicate event`);
+      return;
+    }
+
+    await this.prisma.application.update({
+      where: { id: application.id },
+      data: {
+        status: ApplicationStatus.PAID,
+        paidAt: new Date(),
+        paymentRef: session?.id ?? application.paymentRef,
+      },
+    });
+
+    await this.audit.log({
+      organizationId: application.organizationId,
+      applicationId: application.id,
+      action: 'APPLICATION_PAID',
+      entityType: 'Application',
+      entityId: application.id,
+      metadata: {
+        stripeEventId: event.id,
+        sessionId: session?.id,
+        amountTotalCents: session?.amount_total,
+      },
+    });
+
+    this.logger.log(`[stripe-webhook] application ${applicationId} marked PAID`);
+  }
+
+  /**
+   * Manual implementation of Stripe's v1 signature scheme:
+   * header `t=<timestamp>,v1=<hmac_sha256(timestamp.payload)>`.
+   * Rejects events older than 5 minutes (replay protection).
+   */
+  private verifySignature(
+    header: string | undefined,
+    rawBody: Buffer | undefined,
+    secret: string,
+  ): boolean {
+    if (!header || !rawBody) {
+      return false;
+    }
+    const parts = header.split(',').reduce<Record<string, string>>((acc, part) => {
+      const [key, value] = part.split('=');
+      if (key && value) {
+        acc[key.trim()] = value.trim();
+      }
+      return acc;
+    }, {});
+
+    const timestamp = parts['t'];
+    const provided = parts['v1'];
+    if (!timestamp || !provided) {
+      return false;
+    }
+
+    const ageSeconds = Math.abs(Date.now() / 1000 - Number(timestamp));
+    if (!Number.isFinite(ageSeconds) || ageSeconds > 300) {
+      return false;
+    }
+
+    const expected = createHmac('sha256', secret)
+      .update(`${timestamp}.${rawBody.toString('utf8')}`)
+      .digest('hex');
+
+    const a = Buffer.from(expected, 'utf8');
+    const b = Buffer.from(provided, 'utf8');
+    return a.length === b.length && timingSafeEqual(a, b);
+  }
+}

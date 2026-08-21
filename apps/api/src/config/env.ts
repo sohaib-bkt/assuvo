@@ -83,6 +83,19 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   RESEND_FROM?: string;
+
+  @IsOptional()
+  @IsString()
+  STRIPE_SECRET_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  STRIPE_WEBHOOK_SECRET?: string;
+
+  /** Sprint 6 — real OCR when set; heuristic analysis otherwise. */
+  @IsOptional()
+  @IsString()
+  MISTRAL_API_KEY?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

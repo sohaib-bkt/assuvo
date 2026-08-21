@@ -111,3 +111,131 @@ export interface Lead {
   createdAt: string;
   updatedAt: string;
 }
+
+export type ApplicationStatus =
+  | 'IN_PROGRESS'
+  | 'DOCUMENTS_PENDING'
+  | 'DOCUMENTS_RECEIVED'
+  | 'AWAITING_VALIDATION'
+  | 'VALIDATED'
+  | 'PAID'
+  | 'CONTRACT_SENT'
+  | 'COMPLETED';
+
+export type DocumentStatus = 'RECEIVED' | 'VALIDATED' | 'REJECTED';
+
+export type OcrStatus = 'PENDING' | 'RUNNING' | 'DONE' | 'FAILED' | 'SKIPPED';
+
+export type VerificationStatus = 'PASSED' | 'FLAGGED' | 'FAILED';
+
+export interface DocumentExtraction {
+  id: string;
+  provider: string;
+  rawText: string | null;
+  fields: Record<string, unknown> | null;
+  warnings: string[] | null;
+  createdAt: string;
+}
+
+export interface DocumentVerification {
+  id: string;
+  status: VerificationStatus;
+  confidenceScore: number;
+  reasons: string[] | null;
+  autoValidated: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BrokerApplication {
+  id: string;
+  status: ApplicationStatus;
+  insuranceType: string | null;
+  clientName: string | null;
+  clientEmail: string | null;
+  clientPhone: string | null;
+  documentsTotal: number;
+  documentsValidated: number;
+  documentsRejected: number;
+  lastCallStatus: CallStatus | null;
+  lastCallAt: string | null;
+  secureLinkExpiresAt: string | null;
+  secureLinkUsedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BrokerDocument {
+  id: string;
+  name: string;
+  contentType: string;
+  url: string;
+  status: DocumentStatus;
+  requirementName: string | null;
+  ocrStatus: OcrStatus;
+  extraction: DocumentExtraction | null;
+  verification: DocumentVerification | null;
+  applicationId: string;
+  organizationId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BrokerCallMessage {
+  id: string;
+  role: CallMessageRole;
+  content: string;
+  callId: string;
+  createdAt: string;
+}
+
+export interface BrokerCall extends Call {
+  messages: BrokerCallMessage[];
+}
+
+export interface SecureLinkInfo {
+  id: string;
+  token: string;
+  expiresAt: string;
+  usedAt: string | null;
+  revokedAt: string | null;
+  applicationId: string;
+  createdAt: string;
+}
+
+export type AuditAction =
+  | 'PAYMENT_LINK_CREATED'
+  | 'APPLICATION_PAID'
+  | 'CONTRACT_UPLOADED'
+  | 'CONTRACT_SENT'
+  | 'APPLICATION_STATUS_CHANGED'
+  | 'DOCUMENT_REVIEWED';
+
+export interface AuditEntry {
+  id: string;
+  action: AuditAction;
+  entityType: string;
+  entityId: string;
+  userId: string | null;
+  metadata: Record<string, unknown> | null;
+  applicationId: string | null;
+  organizationId: string;
+  createdAt: string;
+}
+
+export interface BrokerApplicationDetail {
+  id: string;
+  status: ApplicationStatus;
+  notes: string | null;
+  formData: Record<string, unknown> | null;
+  paymentRef: string | null;
+  paidAt: string | null;
+  leadId: string | null;
+  lead: (Lead & { client: { id: string; firstName: string | null; lastName: string | null; email: string | null; phone: string | null } | null }) | null;
+  documents: BrokerDocument[];
+  calls: BrokerCall[];
+  secureLinks: SecureLinkInfo[];
+  organizationId: string;
+  createdAt: string;
+  updatedAt: string;
+}

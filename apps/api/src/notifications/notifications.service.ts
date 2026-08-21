@@ -46,6 +46,61 @@ export class NotificationsService {
     return `Bonjour ! Voici votre lien sécurisé Assuvo pour compléter votre dossier d'assurance (valable jusqu'au ${expiry}) : ${link}`;
   }
 
+  /**
+   * Sends the final insurance contract as a PDF attachment (Sprint 5).
+   * Returns 'skipped' when Resend is not configured so the broker can retry later.
+   */
+  async sendContractEmail(input: {
+    to: string;
+    clientName: string;
+    organizationName: string;
+    fileName: string;
+    contentBase64: string;
+  }): Promise<DeliveryStatus> {
+    const apiKey = this.config.get<string>('RESEND_API_KEY');
+    if (!apiKey) {
+      this.logger.warn('[notifications] Resend not configured, skipping contract email');
+      return 'skipped';
+    }
+
+    try {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: this.config.get<string>('RESEND_FROM') ?? 'Assuvo <onboarding@resend.dev>',
+          to: input.to,
+          subject: `Votre contrat d'assurance — ${input.organizationName}`,
+          text:
+            `Bonjour ${input.clientName},\n\n` +
+            `Vous trouverez en pièce jointe votre contrat d'assurance définitif.\n\n` +
+            `Bien cordialement,\n${input.organizationName}`,
+          attachments: [
+            {
+              filename: input.fileName,
+              content: input.contentBase64,
+            },
+          ],
+        }),
+      });
+
+      if (!response.ok) {
+        const detail = await response.text();
+        this.logger.error(`[notifications] contract email failed (${response.status}): ${detail.slice(0, 300)}`);
+        return 'failed';
+      }
+
+      this.logger.log(`[notifications] contract email sent to ${input.to}`);
+      return 'sent';
+    } catch (error) {
+      this.logger.error(`[notifications] contract email error: ${(error as Error).message}`);
+      return 'failed';
+    }
+  }
+
   private async sendSms(to: string, body: string): Promise<DeliveryStatus> {
     const sid = this.config.get<string>('TWILIO_ACCOUNT_SID');
     const token = this.config.get<string>('TWILIO_AUTH_TOKEN');

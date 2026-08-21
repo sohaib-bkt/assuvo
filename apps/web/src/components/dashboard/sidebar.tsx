@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/dashboard/applications", label: "Dossiers" },
   { href: "/dashboard/pricing", label: "Pricing grid" },
   { href: "/dashboard/settings", label: "Settings" },
 ];

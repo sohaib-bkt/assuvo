@@ -1,7 +1,9 @@
-// Prisma schema — Assuvo (v3)
+// Prisma schema — Assuvo (v5)
 // Sprint 1: two roles (SUPER_ADMIN / COURTIER), strict multi-tenant (one org = one broker)
 // Sprint 2: lead capture webhook, outbound AI voice call, pricing grid, calls/transcripts
 // Sprint 3: secure client link + public page (required docs list per product)
+// Sprint 5: Stripe payment link + contract delivery + audit_logs
+// Sprint 6: automatic document checks (security scan -> OCR extraction -> confidence score)
 
 generator client {
   provider = "prisma-client"
@@ -79,6 +81,20 @@ enum DocumentStatus {
   REJECTED
 }
 
+enum OcrStatus {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+  SKIPPED
+}
+
+enum VerificationStatus {
+  PASSED
+  FLAGGED
+  FAILED
+}
+
 model ApiKey {
   id             String   @id @default(cuid())
   name           String
@@ -111,6 +127,7 @@ model Organization {
   documents     Document[]
   pricingRules  PricingRule[]
   documentRequirements DocumentRequirement[]
+  auditLogs     AuditLog[]
 }
 
 model User {
@@ -174,6 +191,8 @@ model Application {
   status         ApplicationStatus @default(IN_PROGRESS)
   notes          String?
   formData       Json?
+  paymentRef     String?
+  paidAt         DateTime?
   leadId         String?           @unique
   organizationId String
   createdAt      DateTime          @default(now())
@@ -184,6 +203,7 @@ model Application {
   secureLinks  SecureLink[]
   documents    Document[]
   calls        Call[]
+  auditLogs    AuditLog[]
 }
 
 model SecureLink {
@@ -241,15 +261,43 @@ model Document {
   url            String
   status         DocumentStatus @default(RECEIVED)
   requirementName String?
+  ocrStatus      OcrStatus      @default(PENDING)
   applicationId  String
   organizationId String
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
-  application  Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  application  Application           @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  extraction   DocumentExtraction?
+  verification DocumentVerification?
 
   @@index([applicationId])
+}
+
+model DocumentExtraction {
+  id          String   @id @default(cuid())
+  provider    String
+  rawText     String?
+  fields      Json?
+  warnings    Json?
+  documentId  String   @unique
+  createdAt   DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+model DocumentVerification {
+  id              String            @id @default(cuid())
+  status          VerificationStatus
+  confidenceScore Int
+  reasons         Json?
+  autoValidated   Boolean           @default(false)
+  documentId      String            @unique
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 }
 
 model PricingRule {
@@ -282,4 +330,31 @@ model DocumentRequirement {
 
   @@unique([organizationId, insuranceType, name])
   @@index([organizationId, insuranceType])
+}
+
+enum AuditAction {
+  PAYMENT_LINK_CREATED
+  APPLICATION_PAID
+  CONTRACT_UPLOADED
+  CONTRACT_SENT
+  APPLICATION_STATUS_CHANGED
+  DOCUMENT_REVIEWED
+}
+
+model AuditLog {
+  id             String      @id @default(cuid())
+  action         AuditAction
+  entityType     String
+  entityId       String
+  userId         String?
+  metadata       Json?
+  applicationId  String?
+  organizationId String
+  createdAt      DateTime    @default(now())
+
+  application  Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, applicationId])
+  @@index([entityType, entityId])
 }
