@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageHeader } from "@/components/dashboard/page-header";
 
 const STATUS_FILTERS: Array<{ value: ApplicationStatus | ""; label: string }> = [
   { value: "", label: "Tous" },
@@ -138,28 +139,29 @@ export function ApplicationsPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight">Dossiers clients</h1>
-          <p className="text-sm text-muted-foreground">
-            Vérifiez les documents, consultez les appels et faites avancer vos dossiers.
-            {pendingReviewCount > 0
-              ? ` ${pendingReviewCount} dossier(s) attendent votre vérification.`
-              : ""}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {STATUS_FILTERS.map((filter) => (
-            <Button
-              key={filter.value || "all"}
-              size="sm"
-              variant={statusFilter === filter.value ? "default" : "outline"}
-              onClick={() => setStatusFilter(filter.value)}
-            >
-              {filter.label}
-            </Button>
-          ))}
-        </div>
+      <PageHeader
+        title="Dossiers clients"
+        description="Vérifiez les documents, consultez les appels et faites avancer vos dossiers."
+      >
+        {pendingReviewCount > 0 ? (
+          <Badge variant="destructive" className="h-6 px-2.5">
+            {pendingReviewCount} à vérifier
+          </Badge>
+        ) : null}
+      </PageHeader>
+
+      <div className="flex flex-wrap gap-2">
+        {STATUS_FILTERS.map((filter) => (
+          <Button
+            key={filter.value || "all"}
+            size="sm"
+            variant={statusFilter === filter.value ? "default" : "outline"}
+            className="rounded-full"
+            onClick={() => setStatusFilter(filter.value)}
+          >
+            {filter.label}
+          </Button>
+        ))}
       </div>
 
       {listQuery.isLoading ? (
@@ -169,7 +171,7 @@ export function ApplicationsPanel() {
           ))}
         </div>
       ) : applications.length === 0 ? (
-        <Card>
+        <Card className="card-shadow border-dashed border-border/80">
           <CardContent className="py-10 text-center text-sm text-muted-foreground">
             Aucun dossier pour le moment. Les dossiers apparaissent ici dès que
             l&apos;agent envoie un lien sécurisé à un prospect.
@@ -177,19 +179,25 @@ export function ApplicationsPanel() {
         </Card>
       ) : (
         <div className="space-y-2">
-          {applications.map((application) => (
+          {applications.map((application) => {
+            const selected = selectedId === application.id;
+            return (
             <button
               key={application.id}
               type="button"
               onClick={() =>
-                setSelectedId(selectedId === application.id ? null : application.id)
+                setSelectedId(selected ? null : application.id)
               }
-              className={`w-full rounded-lg border p-4 text-left transition-colors hover:bg-muted/50 ${
-                selectedId === application.id ? "border-primary bg-muted/50" : ""
+              aria-pressed={selected}
+              className={`card-shadow w-full rounded-xl border bg-card p-4 text-left transition-all hover:bg-muted/40 ${
+                selected
+                  ? "border-primary/50 ring-2 ring-primary/20"
+                  : "border-border/70"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
+                  <RowAvatar name={application.clientName} />
                   <span className="font-medium">
                     {application.clientName || "Client inconnu"}
                   </span>
@@ -221,7 +229,8 @@ export function ApplicationsPanel() {
                 </div>
               </div>
             </button>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -664,6 +673,16 @@ function ConsistencyCard({
   );
 }
 
+function RowAvatar({ name }: { name: string | null }) {
+  const parts = (name ?? "?").trim().split(/\s+/);
+  const text = (parts[0]?.[0] ?? "?") + (parts[1]?.[0] ?? "");
+  return (
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/15 to-primary/5 text-[11px] font-semibold text-primary ring-1 ring-primary/10">
+      {text.toUpperCase()}
+    </span>
+  );
+}
+
 function ScoreBadge({ score }: { score: number }) {
   const label = score >= 70 ? "Chaud" : score >= 40 ? "Tiède" : "Froid";
   const variant = score >= 70 ? "destructive" : score >= 40 ? "default" : "outline";
@@ -679,7 +698,7 @@ function CallSummaryCard({ calls }: { calls: BrokerCall[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Résumés d'appels (IA)</CardTitle>
+        <CardTitle>Résumés d’appels (IA)</CardTitle>
         <CardDescription>
           Synthèse automatique en français générée après chaque appel terminé.
         </CardDescription>

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { loginSchema } from "@assuvo/validation";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ export default function LoginPage() {
     event.preventDefault();
     const parsed = loginSchema.safeParse({ email, password });
     if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
+      toast.error(parsed.error.issues[0]?.message ?? "Entrée invalide");
       return;
     }
     setSubmitting(true);
@@ -31,7 +32,7 @@ export default function LoginPage() {
       router.push("/dashboard");
       router.refresh();
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Login failed";
+      const message = error instanceof Error ? error.message : "Échec de la connexion";
       toast.error(message);
     } finally {
       setSubmitting(false);
@@ -39,49 +40,60 @@ export default function LoginPage() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl">Sign in</CardTitle>
-        <CardDescription>Access the Assuvo dashboard.</CardDescription>
-      </CardHeader>
-      <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="you@example.com"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? "Signing in..." : "Sign in"}
-          </Button>
-          <p className="text-sm text-muted-foreground">
-            No account yet?{" "}
-            <Link href="/register" className="font-medium text-primary hover:underline">
-              Create an organization
-            </Link>
-          </p>
-        </CardFooter>
-      </form>
-    </Card>
+    <div>
+      <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-indigo-400 text-primary-foreground">
+          <ShieldCheck className="size-4.5" strokeWidth={2.2} />
+        </span>
+        <span className="text-base font-semibold tracking-tight">Assuvo</span>
+      </div>
+
+      <Card className="card-shadow border-border/70">
+        <CardHeader>
+          <CardTitle className="text-2xl">Connexion</CardTitle>
+          <CardDescription>
+            Accédez à votre espace de gestion des leads et dossiers.
+          </CardDescription>
+        </CardHeader>
+        <form onSubmit={handleSubmit}>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">E-mail</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="vous@exemple.com"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Mot de passe</Label>
+              <Input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
+          </CardContent>
+          <CardFooter className="flex flex-col gap-3">
+            <Button type="submit" className="w-full" disabled={submitting}>
+              {submitting ? "Connexion…" : "Se connecter"}
+            </Button>
+            <p className="text-sm text-muted-foreground">
+              Pas encore de compte ?{" "}
+              <Link href="/register" className="font-medium text-primary hover:underline">
+                Créer une organisation
+              </Link>
+            </p>
+          </CardFooter>
+        </form>
+      </Card>
+    </div>
   );
 }

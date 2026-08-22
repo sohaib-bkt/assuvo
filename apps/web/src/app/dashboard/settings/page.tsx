@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { VoiceSettingsPanel } from "@/components/dashboard/voice-settings-panel";
+import { PageHeader } from "@/components/dashboard/page-header";
 import { useAuth } from "@/lib/auth-context";
 
 export default function SettingsPage() {
@@ -25,12 +26,10 @@ export default function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">
-          Configure the number the AI agent calls your leads from.
-        </p>
-      </div>
+      <PageHeader
+        title="Paramètres"
+        description="Configurez le numéro depuis lequel l'agent IA appelle vos leads."
+      />
       <VoiceSettingsPanel />
     </div>
   );
