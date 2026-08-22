@@ -9,6 +9,7 @@ import type {
   AuditEntry,
   BrokerApplication,
   BrokerApplicationDetail,
+  BrokerCall,
   ConsistencyIssue,
   DocumentStatus,
   DocumentVerification,
@@ -195,6 +196,9 @@ export function ApplicationsPanel() {
                   <Badge variant={statusVariant(application.status)}>
                     {STATUS_LABELS[application.status]}
                   </Badge>
+                  {application.score != null ? (
+                    <ScoreBadge score={application.score} />
+                  ) : null}
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span>Assurance {application.insuranceType ?? "-"}</span>
@@ -467,6 +471,7 @@ function DossierDetail({
 
       <ConsistencyCard issues={detail.consistencyCheck?.issues ?? []} checkedCount={detail.consistencyCheck?.checkedCount ?? 0} />
       <FollowUpCard followUps={detail.followUps} />
+      <CallSummaryCard calls={detail.calls} />
 
       <AuditTrailCard applicationId={detail.id} />
     </div>
@@ -653,6 +658,52 @@ function ConsistencyCard({
           <p className="text-xs text-muted-foreground">
             {errors} incohérence(s) bloquante(s) — vérifiez avant validation finale.
           </p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function ScoreBadge({ score }: { score: number }) {
+  const label = score >= 70 ? "Chaud" : score >= 40 ? "Tiède" : "Froid";
+  const variant = score >= 70 ? "destructive" : score >= 40 ? "default" : "outline";
+  return (
+    <Badge variant={variant} className="text-[11px]">
+      {label} · {score}/100
+    </Badge>
+  );
+}
+
+function CallSummaryCard({ calls }: { calls: BrokerCall[] }) {
+  const withSummaries = calls.filter((call) => call.summary);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Résumés d'appels (IA)</CardTitle>
+        <CardDescription>
+          Synthèse automatique en français générée après chaque appel terminé.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {withSummaries.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Aucun résumé disponible pour le moment.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            {withSummaries.map((call) => (
+              <div key={call.id} className="rounded-md border p-3">
+                <p className="mb-2 text-xs text-muted-foreground">
+                  Appel du{" "}
+                  {new Date(call.startedAt ?? call.createdAt).toLocaleString("fr-FR")}
+                  {call.phoneNumber ? ` · ${call.phoneNumber}` : ""}
+                </p>
+                <pre className="whitespace-pre-wrap font-sans text-sm">
+                  {call.summary}
+                </pre>
+              </div>
+            ))}
+          </div>
         )}
       </CardContent>
     </Card>

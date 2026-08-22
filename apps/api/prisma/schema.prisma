@@ -171,6 +171,7 @@ model Lead {
   client       Client?
   application  Application?
   calls        Call[]
+  score        LeadScore?
 
   @@unique([organizationId, externalId])
   @@index([organizationId, status])
@@ -235,6 +236,7 @@ model Call {
   vapiCallId     String?
   phoneNumber    String?
   transcript     Json?
+  summary        String?
   startedAt      DateTime?
   endedAt        DateTime?
   leadId         String
@@ -333,6 +335,17 @@ model FollowUpLog {
   application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
 
   @@index([applicationId])
+}
+
+// Sprint 8 — behavior-based lead score (0..100), recomputed on key events.
+model LeadScore {
+  id         String   @id @default(cuid())
+  leadId     String   @unique
+  score      Int      @default(0)
+  factors    Json?
+  computedAt DateTime @default(now()) @updatedAt
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
 model PricingRule {

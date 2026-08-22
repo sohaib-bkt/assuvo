@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { VoiceService } from '../voice/voice.service';
 import { AuditService } from '../audit/audit.service';
+import { LeadScoreService } from '../scoring/lead-score.service';
 
 /** Sequenced reminder policy (Sprint 7): hours after last activity → channel. */
 export const FOLLOW_UP_STAGES = [
@@ -30,6 +31,7 @@ export class FollowUpService {
     private readonly notifications: NotificationsService,
     private readonly voice: VoiceService,
     private readonly audit: AuditService,
+    private readonly leadScore: LeadScoreService,
   ) {}
 
   async scan(): Promise<{ scanned: number; sent: number }> {
@@ -125,6 +127,10 @@ export class FollowUpService {
         metadata: { stage: nextStage.stage, channel: nextStage.channel, delivery: deliveryNote },
       })
       .catch(() => undefined);
+
+    if (application.lead?.id) {
+      await this.leadScore.computeForLead(application.lead.id).catch(() => undefined);
+    }
 
     this.logger.log(
       `[follow-up] app=${application.id} stage=${nextStage.stage} ${nextStage.channel} (${deliveryNote})`,

@@ -7,6 +7,8 @@ import {
 } from './voice.provider';
 import { PrismaService } from '../prisma/prisma.service';
 import { CallMessageRole, CallStatus, LeadStatus } from '../generated/prisma/client';
+import { LeadScoreService } from '../scoring/lead-score.service';
+import { CallSummaryService } from '../scoring/call-summary.service';
 
 interface VapiEventPayload {
   id?: string;
@@ -23,6 +25,8 @@ export class VoiceService {
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
     @Inject(VOICE_CALL_PROVIDER) private readonly provider: VoiceCallProvider,
+    private readonly leadScore: LeadScoreService,
+    private readonly callSummary: CallSummaryService,
   ) {}
 
   async startOutboundCall(leadId: string, organizationId: string): Promise<void> {
@@ -127,6 +131,8 @@ export class VoiceService {
       await this.prisma.call.update({ where: { id: call.id }, data });
       if (status === CallStatus.COMPLETED && call.leadId) {
         await this.updateLeadStatus(call.leadId, LeadStatus.QUALIFIED);
+        await this.leadScore.computeForLead(call.leadId).catch(() => undefined);
+        await this.callSummary.summarizeCall(call.id).catch(() => undefined);
       }
       return;
     }

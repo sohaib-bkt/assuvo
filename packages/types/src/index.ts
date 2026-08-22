@@ -93,6 +93,9 @@ export interface Call {
   leadId: string;
   applicationId: string | null;
   organizationId: string;
+  startedAt: string | null;
+  endedAt: string | null;
+  summary: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -187,6 +190,7 @@ export interface BrokerApplication {
   lastCallAt: string | null;
   secureLinkExpiresAt: string | null;
   secureLinkUsedAt: string | null;
+  score: number | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -263,6 +267,7 @@ export interface BrokerApplicationDetail {
   secureLinks: SecureLinkInfo[];
   consistencyCheck: ConsistencyCheck | null;
   followUps: FollowUpLog[];
+  score: number | null;
   organizationId: string;
   createdAt: string;
   updatedAt: string;

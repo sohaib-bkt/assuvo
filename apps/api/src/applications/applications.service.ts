@@ -14,6 +14,7 @@ import { NotificationsService } from '../notifications/notifications.service';
 import { StorageService, StoredFile } from '../storage/storage.service';
 import { AuditService } from '../audit/audit.service';
 import { PaymentsService } from '../payments/payments.service';
+import { LeadScoreService } from '../scoring/lead-score.service';
 import {
   DOCUMENT_OCR_QUEUE,
   DocumentOcrJob,
@@ -43,6 +44,7 @@ const DETAIL_INCLUDE = {
   lead: {
     include: {
       client: true,
+      score: true,
     },
   },
   organization: { select: { name: true } },
@@ -152,6 +154,7 @@ export class ApplicationsService {
     private readonly storage: StorageService,
     private readonly audit: AuditService,
     private readonly payments: PaymentsService,
+    private readonly leadScore: LeadScoreService,
     @InjectQueue(DOCUMENT_OCR_QUEUE)
     private readonly documentOcrQueue: Queue<DocumentOcrJob>,
   ) {}
@@ -404,6 +407,11 @@ export class ApplicationsService {
       return;
     }
 
+    // Always recompute lead score when documents change.
+    if (application.leadId) {
+      await this.leadScore.computeForLead(application.leadId).catch(() => undefined);
+    }
+
     // Only touch pre-validation states; never downgrade broker-validated ones.
     if (
       application.status !== ApplicationStatus.IN_PROGRESS &&
@@ -436,6 +444,9 @@ export class ApplicationsService {
           : ApplicationStatus.DOCUMENTS_PENDING,
       },
     });
+    if (application.leadId) {
+      await this.leadScore.computeForLead(application.leadId).catch(() => undefined);
+    }
   }
 
   // ─── Broker dashboard (Sprint 4) ───────────────────────────────────────────
@@ -443,9 +454,12 @@ export class ApplicationsService {
   async listForOrganization(organizationId: string, status?: ApplicationStatus) {
     const applications = await this.prisma.application.findMany({
       where: { organizationId, ...(status ? { status } : {}) },
-      orderBy: { updatedAt: 'desc' },
+      orderBy: [
+        { lead: { score: { score: 'desc' as const } } },
+        { updatedAt: 'desc' },
+      ],
       include: {
-        lead: { include: { client: true } },
+        lead: { include: { client: true, score: true } },
         documents: { select: { status: true } },
         calls: {
           orderBy: { createdAt: 'desc' as const },
@@ -477,6 +491,7 @@ export class ApplicationsService {
       lastCallAt: application.calls[0]?.createdAt ?? null,
       secureLinkExpiresAt: application.secureLinks[0]?.expiresAt ?? null,
       secureLinkUsedAt: application.secureLinks[0]?.usedAt ?? null,
+      score: application.lead?.score?.score ?? null,
       createdAt: application.createdAt,
       updatedAt: application.updatedAt,
     }));

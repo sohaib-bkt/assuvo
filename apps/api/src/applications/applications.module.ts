@@ -5,6 +5,7 @@ import { StorageModule } from '../storage/storage.module';
 import { AuditModule } from '../audit/audit.module';
 import { PaymentsModule } from '../payments/payments.module';
 import { DocumentsModule } from '../documents/documents.module';
+import { ScoringModule } from '../scoring/scoring.module';
 import { ApplicationsController } from './applications.controller';
 import { ApplicationsService } from './applications.service';
 
@@ -16,6 +17,7 @@ import { ApplicationsService } from './applications.service';
     AuditModule,
     PaymentsModule,
     DocumentsModule,
+    ScoringModule,
   ],
   controllers: [ApplicationsController],
   providers: [ApplicationsService],
