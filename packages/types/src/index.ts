@@ -147,6 +147,32 @@ export interface DocumentVerification {
   updatedAt: string;
 }
 
+export type FollowUpChannel = 'SMS' | 'EMAIL' | 'CALL';
+
+export interface ConsistencyIssue {
+  severity: 'ERROR' | 'WARNING' | 'INFO';
+  field: string;
+  message: string;
+}
+
+export interface ConsistencyCheck {
+  id: string;
+  applicationId: string;
+  issues: ConsistencyIssue[] | null;
+  checkedCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FollowUpLog {
+  id: string;
+  applicationId: string;
+  channel: FollowUpChannel;
+  stage: number;
+  message: string | null;
+  createdAt: string;
+}
+
 export interface BrokerApplication {
   id: string;
   status: ApplicationStatus;
@@ -235,6 +261,8 @@ export interface BrokerApplicationDetail {
   documents: BrokerDocument[];
   calls: BrokerCall[];
   secureLinks: SecureLinkInfo[];
+  consistencyCheck: ConsistencyCheck | null;
+  followUps: FollowUpLog[];
   organizationId: string;
   createdAt: string;
   updatedAt: string;

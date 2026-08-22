@@ -9,8 +9,10 @@ import type {
   AuditEntry,
   BrokerApplication,
   BrokerApplicationDetail,
+  ConsistencyIssue,
   DocumentStatus,
   DocumentVerification,
+  FollowUpChannel,
   OcrStatus,
 } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
@@ -463,6 +465,9 @@ function DossierDetail({
         </CardContent>
       </Card>
 
+      <ConsistencyCard issues={detail.consistencyCheck?.issues ?? []} checkedCount={detail.consistencyCheck?.checkedCount ?? 0} />
+      <FollowUpCard followUps={detail.followUps} />
+
       <AuditTrailCard applicationId={detail.id} />
     </div>
   );
@@ -586,6 +591,102 @@ function PaymentContractCard({ detail }: { detail: BrokerApplicationDetail }) {
             </Button>
           </div>
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+const ISSUE_SEVERITY_LABELS: Record<ConsistencyIssue["severity"], { label: string; className: string }> = {
+  ERROR: { label: "Incohérence", className: "bg-red-100 text-red-800" },
+  WARNING: { label: "Attention", className: "bg-amber-100 text-amber-800" },
+  INFO: { label: "Info", className: "bg-sky-100 text-sky-800" },
+};
+
+const CHANNEL_LABELS: Record<FollowUpChannel, string> = {
+  SMS: "SMS",
+  EMAIL: "Email",
+  CALL: "Appel IA",
+};
+
+function ConsistencyCard({
+  issues,
+  checkedCount,
+}: {
+  issues: ConsistencyIssue[];
+  checkedCount: number;
+}) {
+  const errors = issues.filter((issue) => issue.severity === "ERROR").length;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Cohérence documentaire</CardTitle>
+        <CardDescription>
+          Rapprochement automatique des champs extraits (Sprint 7).
+          {checkedCount > 0 ? ` ${checkedCount} document(s) analysé(s).` : ""}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        {checkedCount === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Aucune extraction disponible : le contrôle de cohérence démarre dès
+            qu&apos;un document est lu par l&apos;IA.
+          </p>
+        ) : issues.length === 0 ? (
+          <p className="text-sm font-medium text-emerald-600">
+            Aucune incohérence détectée entre les pièces.
+          </p>
+        ) : (
+          <ul className="space-y-2">
+            {issues.map((issue, index) => (
+              <li key={index} className="flex items-start gap-2 text-sm">
+                <span
+                  className={`shrink-0 rounded px-1.5 py-0.5 text-xs font-medium ${ISSUE_SEVERITY_LABELS[issue.severity].className}`}
+                >
+                  {ISSUE_SEVERITY_LABELS[issue.severity].label}
+                </span>
+                <span>{issue.message}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {errors > 0 && (
+          <p className="text-xs text-muted-foreground">
+            {errors} incohérence(s) bloquante(s) — vérifiez avant validation finale.
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function FollowUpCard({ followUps }: { followUps: Array<{ id: string; channel: FollowUpChannel; stage: number; message: string | null; createdAt: string }> }) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Relances automatiques</CardTitle>
+        <CardDescription>
+          Séquence J+1 SMS · J+2 email · J+4 appel IA tant que le dossier reste
+          incomplet.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {followUps.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Aucune relance envoyée.</p>
+        ) : (
+          <ul className="space-y-1.5">
+            {followUps.map((followUp) => (
+              <li key={followUp.id} className="text-sm">
+                <span className="font-medium">
+                  J+{followUp.stage} · {CHANNEL_LABELS[followUp.channel]}
+                </span>{" "}
+                <span className="text-muted-foreground">
+                  — {new Date(followUp.createdAt).toLocaleString("fr-FR")}
+                  {followUp.message ? ` (${followUp.message})` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </CardContent>
     </Card>
   );

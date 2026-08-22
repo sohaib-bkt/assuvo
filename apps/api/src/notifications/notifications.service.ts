@@ -101,6 +101,25 @@ export class NotificationsService {
     }
   }
 
+  /**
+   * Sprint 7 — sequenced reminder (SMS + email). Never throws: delivery
+   * problems are reported in the result and logged.
+   */
+  async sendReminder(input: {
+    phone?: string | null;
+    email?: string | null;
+    subject: string;
+    body: string;
+  }): Promise<{ sms: DeliveryStatus; email: DeliveryStatus }> {
+    const [sms, email] = await Promise.all([
+      input.phone ? this.sendSms(input.phone, input.body) : Promise.resolve<DeliveryStatus>('skipped'),
+      input.email
+        ? this.sendEmailTo(input.email, input.subject, input.body)
+        : Promise.resolve<DeliveryStatus>('skipped'),
+    ]);
+    return { sms, email };
+  }
+
   private async sendSms(to: string, body: string): Promise<DeliveryStatus> {
     const sid = this.config.get<string>('TWILIO_ACCOUNT_SID');
     const token = this.config.get<string>('TWILIO_AUTH_TOKEN');
@@ -137,6 +156,14 @@ export class NotificationsService {
   }
 
   private async sendEmail(to: string, message: string): Promise<DeliveryStatus> {
+    return this.sendEmailTo(to, 'Votre lien sécurisé Assuvo', message);
+  }
+
+  private async sendEmailTo(
+    to: string,
+    subject: string,
+    message: string,
+  ): Promise<DeliveryStatus> {
     const apiKey = this.config.get<string>('RESEND_API_KEY');
     if (!apiKey) {
       this.logger.warn('[notifications] Resend not configured, skipping email');
@@ -153,7 +180,7 @@ export class NotificationsService {
         body: JSON.stringify({
           from: this.config.get<string>('RESEND_FROM') ?? 'Assuvo <onboarding@resend.dev>',
           to,
-          subject: 'Votre lien sécurisé Assuvo',
+          subject,
           text: message,
         }),
       });

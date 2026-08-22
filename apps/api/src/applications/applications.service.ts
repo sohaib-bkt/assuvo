@@ -64,6 +64,10 @@ const DETAIL_INCLUDE = {
       },
     },
   },
+  consistencyCheck: true,
+  followUps: {
+    orderBy: { createdAt: 'desc' as const },
+  },
 } satisfies Prisma.ApplicationInclude;
 
 /** Statuses a broker may set manually from the dashboard. */

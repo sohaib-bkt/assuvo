@@ -18,6 +18,7 @@ import { WebhooksModule } from './webhooks/webhooks.module';
 import { ApplicationsModule } from './applications/applications.module';
 import { PublicApplicationsModule } from './public/applications/public-applications.module';
 import { DocumentRequirementsModule } from './document-requirements/document-requirements.module';
+import { FollowUpsModule } from './followups/followups.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { DocumentRequirementsModule } from './document-requirements/document-req
     ApplicationsModule,
     PublicApplicationsModule,
     DocumentRequirementsModule,
+    FollowUpsModule,
   ],
 })
 export class AppModule {}

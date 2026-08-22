@@ -95,6 +95,12 @@ enum VerificationStatus {
   FAILED
 }
 
+enum FollowUpChannel {
+  SMS
+  EMAIL
+  CALL
+}
+
 model ApiKey {
   id             String   @id @default(cuid())
   name           String
@@ -204,6 +210,8 @@ model Application {
   documents    Document[]
   calls        Call[]
   auditLogs    AuditLog[]
+  consistencyCheck ConsistencyCheck?
+  followUps    FollowUpLog[]
 }
 
 model SecureLink {
@@ -301,6 +309,32 @@ model DocumentVerification {
   document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 }
 
+// Sprint 7 — cross-check of OCR-extracted fields across a dossier.
+model ConsistencyCheck {
+  id            String   @id @default(cuid())
+  applicationId String   @unique
+  issues        Json?
+  checkedCount  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+
+// Sprint 7 — one row per sent reminder (sequenced SMS / email / AI call).
+model FollowUpLog {
+  id            String          @id @default(cuid())
+  applicationId String
+  channel       FollowUpChannel
+  stage         Int
+  message       String?
+  createdAt     DateTime        @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
 model PricingRule {
   id             String   @id @default(cuid())
   insuranceType  String
@@ -340,6 +374,8 @@ enum AuditAction {
   CONTRACT_SENT
   APPLICATION_STATUS_CHANGED
   DOCUMENT_REVIEWED
+  CONSISTENCY_CHECKED
+  FOLLOW_UP_SENT
 }
 
 model AuditLog {

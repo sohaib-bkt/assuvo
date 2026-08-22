@@ -5,6 +5,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { OCR_PROVIDER, OcrAnalysisInput, OcrProvider } from './ocr/ocr.provider';
 import { hasValidMagicBytes } from './ocr/ocr.providers';
+import { ConsistencyService } from './consistency.service';
 
 export const AUTO_VALIDATION_THRESHOLD = 90;
 
@@ -27,6 +28,7 @@ export class DocumentVerificationService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: StorageService,
+    private readonly consistency: ConsistencyService,
     @Inject(OCR_PROVIDER) private readonly ocrProvider: OcrProvider,
   ) {}
 
@@ -125,6 +127,13 @@ export class DocumentVerificationService {
       this.logger.log(
         `[document-verification] doc=${document.id} provider=${analysis.provider} score=${analysis.confidence}% auto=${autoValidated}`,
       );
+
+      // Sprint 7: re-run the dossier-wide cross-check after every extraction.
+      await this.consistency.check(document.applicationId).catch((error) => {
+        this.logger.error(
+          `[consistency] app=${document.applicationId} failed: ${(error as Error).message}`,
+        );
+      });
     } catch (error) {
       this.logger.error(
         `[document-verification] doc=${document.id} failed: ${(error as Error).message}`,

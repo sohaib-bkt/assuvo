@@ -96,6 +96,12 @@ export class MistralOcrProvider implements OcrProvider {
     if (immat) {
       fields.immatriculation = immat[0];
     }
+    const titulaire = text.match(
+      /[Tt]itulaire\s*[:-]?\s*([A-ZÀ-Ü][A-Za-zÀ-ÿ]+(?:\s+[A-ZÀ-Ü][A-Za-zÀ-ÿ'-]+){0,3})/,
+    );
+    if (titulaire) {
+      fields.titulaire = titulaire[1].trim();
+    }
     const dateMatch = normalized.match(/\b(\d{2}) (\d{2}) (\d{4})\b/);
     if (dateMatch) {
       fields.dateDetectee = `${dateMatch[1]}/${dateMatch[2]}/${dateMatch[3]}`;
