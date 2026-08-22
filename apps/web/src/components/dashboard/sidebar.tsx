@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Calculator,
   FolderOpen,
+  Gauge,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -19,6 +20,7 @@ const navSections = [
     items: [
       { href: "/dashboard", label: "Tableau de bord", icon: LayoutDashboard },
       { href: "/dashboard/applications", label: "Dossiers", icon: FolderOpen },
+      { href: "/dashboard/analytics", label: "Performance", icon: Gauge },
     ],
   },
   {

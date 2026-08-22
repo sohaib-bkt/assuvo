@@ -71,6 +71,9 @@ export type {
   UserRole,
   VerificationStatus,
 };
+export type {
+  RoiAnalytics,
+} from "@assuvo/types";
 export type Role = UserRole;
 
 export interface MeResponse {

@@ -272,3 +272,42 @@ export interface BrokerApplicationDetail {
   createdAt: string;
   updatedAt: string;
 }
+export interface RoiFunnelStage {
+  key: 'leads' | 'calls' | 'answered' | 'applications' | 'paid';
+  value: number;
+}
+
+export interface RoiProductRow {
+  insuranceType: string;
+  priceCents: number | null;
+  leads: number;
+  applications: number;
+  paid: number;
+  revenueCents: number;
+}
+
+export interface RoiAnalytics {
+  period: { from: string | null; to: string | null };
+  funnel: RoiFunnelStage[];
+  totals: {
+    leads: number;
+    callsPlaced: number;
+    callsAnswered: number;
+    callsCompleted: number;
+    avgCallSeconds: number;
+    applications: number;
+    applicationsValidated: number;
+    applicationsPaid: number;
+    documentsValidated: number;
+    followUpsSent: number;
+    revenueCents: number;
+  };
+  rates: {
+    answerRatePct: number;
+    leadToAppPct: number;
+    appToPaidPct: number;
+    leadToPaidPct: number;
+  };
+  leadsByStatus: Record<string, number>;
+  products: RoiProductRow[];
+}

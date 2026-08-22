@@ -19,6 +19,8 @@ import { ApplicationsModule } from './applications/applications.module';
 import { PublicApplicationsModule } from './public/applications/public-applications.module';
 import { DocumentRequirementsModule } from './document-requirements/document-requirements.module';
 import { FollowUpsModule } from './followups/followups.module';
+import { ScoringModule } from './scoring/scoring.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -51,6 +53,8 @@ import { FollowUpsModule } from './followups/followups.module';
     PublicApplicationsModule,
     DocumentRequirementsModule,
     FollowUpsModule,
+    ScoringModule,
+    AnalyticsModule,
   ],
 })
 export class AppModule {}
