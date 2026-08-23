@@ -73,6 +73,10 @@ export type {
 };
 export type {
   RoiAnalytics,
+  BrokerWebhookEndpoint,
+  BrokerWebhookDelivery,
+  WebhookEventType,
+  WebhookDeliveryStatus,
 } from "@assuvo/types";
 export type Role = UserRole;
 

@@ -15,6 +15,7 @@ import { PlatformModule } from './platform/platform.module';
 import { VoiceModule } from './voice/voice.module';
 import { PricingModule } from './pricing/pricing.module';
 import { WebhooksModule } from './webhooks/webhooks.module';
+import { OutboundWebhooksModule } from './webhooks/outbound-webhooks.module';
 import { ApplicationsModule } from './applications/applications.module';
 import { PublicApplicationsModule } from './public/applications/public-applications.module';
 import { DocumentRequirementsModule } from './document-requirements/document-requirements.module';
@@ -49,6 +50,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
     VoiceModule,
     PricingModule,
     WebhooksModule,
+    OutboundWebhooksModule,
     ApplicationsModule,
     PublicApplicationsModule,
     DocumentRequirementsModule,

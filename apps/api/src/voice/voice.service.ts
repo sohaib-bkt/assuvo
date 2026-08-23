@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CallMessageRole, CallStatus, LeadStatus } from '../generated/prisma/client';
 import { LeadScoreService } from '../scoring/lead-score.service';
 import { CallSummaryService } from '../scoring/call-summary.service';
+import { OutboundWebhookService } from '../webhooks/outbound-webhook.service';
 
 interface VapiEventPayload {
   id?: string;
@@ -27,6 +28,7 @@ export class VoiceService {
     @Inject(VOICE_CALL_PROVIDER) private readonly provider: VoiceCallProvider,
     private readonly leadScore: LeadScoreService,
     private readonly callSummary: CallSummaryService,
+    private readonly outboundWebhooks: OutboundWebhookService,
   ) {}
 
   async startOutboundCall(leadId: string, organizationId: string): Promise<void> {
@@ -133,6 +135,20 @@ export class VoiceService {
         await this.updateLeadStatus(call.leadId, LeadStatus.QUALIFIED);
         await this.leadScore.computeForLead(call.leadId).catch(() => undefined);
         await this.callSummary.summarizeCall(call.id).catch(() => undefined);
+        await this.outboundWebhooks
+          .emit(call.organizationId, 'call.completed', {
+            callId: call.id,
+            leadId: call.leadId,
+            applicationId: call.applicationId ?? null,
+            durationSeconds:
+              call.startedAt != null
+                ? Math.round(
+                    ((data.endedAt as Date).getTime() - call.startedAt.getTime()) /
+                      1000,
+                  )
+                : null,
+          })
+          .catch(() => undefined);
       }
       return;
     }

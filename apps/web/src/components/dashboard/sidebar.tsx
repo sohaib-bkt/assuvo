@@ -10,6 +10,7 @@ import {
   LogOut,
   Settings,
   ShieldCheck,
+  Webhook,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,7 @@ const navSections = [
     label: "Configuration",
     items: [
       { href: "/dashboard/pricing", label: "Grille tarifaire", icon: Calculator },
+      { href: "/dashboard/integrations", label: "Intégrations", icon: Webhook },
       { href: "/dashboard/settings", label: "Paramètres", icon: Settings },
     ],
   },

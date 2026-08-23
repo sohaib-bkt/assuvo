@@ -134,6 +134,7 @@ model Organization {
   pricingRules  PricingRule[]
   documentRequirements DocumentRequirement[]
   auditLogs     AuditLog[]
+  webhookEndpoints WebhookEndpoint[]
 }
 
 model User {
@@ -407,4 +408,45 @@ model AuditLog {
 
   @@index([organizationId, applicationId])
   @@index([entityType, entityId])
+}
+// Sprint 9 — outbound webhooks: broker-configurable endpoints receiving
+// signed platform events (lead.created, call.completed, application.*).
+enum WebhookDeliveryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model WebhookEndpoint {
+  id             String   @id @default(cuid())
+  url            String
+  secret         String
+  events         String[]
+  isActive       Boolean  @default(true)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  deliveries   WebhookDelivery[]
+
+  @@index([organizationId])
+}
+
+model WebhookDelivery {
+  id             String                 @id @default(cuid())
+  endpointId     String
+  event          String
+  payload        Json
+  status         WebhookDeliveryStatus  @default(PENDING)
+  attempts       Int                    @default(0)
+  responseStatus Int?
+  error          String?
+  deliveredAt    DateTime?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
 }

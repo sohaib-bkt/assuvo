@@ -13,6 +13,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { StorageService, StoredFile } from '../storage/storage.service';
 import { AuditService } from '../audit/audit.service';
+import { OutboundWebhookService } from '../webhooks/outbound-webhook.service';
 import { PaymentsService } from '../payments/payments.service';
 import { LeadScoreService } from '../scoring/lead-score.service';
 import {
@@ -155,6 +156,7 @@ export class ApplicationsService {
     private readonly audit: AuditService,
     private readonly payments: PaymentsService,
     private readonly leadScore: LeadScoreService,
+    private readonly outboundWebhooks: OutboundWebhookService,
     @InjectQueue(DOCUMENT_OCR_QUEUE)
     private readonly documentOcrQueue: Queue<DocumentOcrJob>,
   ) {}
@@ -531,6 +533,13 @@ export class ApplicationsService {
       entityId: id,
       metadata: { status },
     });
+    await this.outboundWebhooks
+      .emit(organizationId, 'application.status_changed', {
+        applicationId: id,
+        status,
+        leadId: updated.leadId,
+      })
+      .catch(() => undefined);
     return updated;
   }
 

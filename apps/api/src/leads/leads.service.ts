@@ -1,21 +1,34 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { OutboundWebhookService } from '../webhooks/outbound-webhook.service';
 import { CreateLeadDto } from './dto/create-lead.dto';
 import { UpdateLeadStatusDto } from './dto/update-lead-status.dto';
 import { LeadStatus } from '../generated/prisma/client';
 
 @Injectable()
 export class LeadsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly outboundWebhooks: OutboundWebhookService,
+  ) {}
 
   async create(organizationId: string, dto: CreateLeadDto) {
-    return this.prisma.lead.create({
+    const lead = await this.prisma.lead.create({
       data: {
         ...dto,
         source: dto.source,
         organizationId,
       },
     });
+    await this.outboundWebhooks.emit(organizationId, 'lead.created', {
+      leadId: lead.id,
+      status: lead.status,
+      insuranceType: lead.insuranceType,
+      source: lead.source,
+      email: lead.email,
+      phone: lead.phone,
+    });
+    return lead;
   }
 
   async findAll(organizationId: string, status?: LeadStatus) {

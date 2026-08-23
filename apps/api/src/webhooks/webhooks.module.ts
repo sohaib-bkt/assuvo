@@ -10,6 +10,7 @@ import { WebhooksController } from './webhooks.controller';
 import { StripeWebhookController } from './stripe-webhook.controller';
 import { WebhooksService } from './webhooks.service';
 import { VapiWebhookGuard } from './vapi-webhook.guard';
+import { OutboundWebhooksModule } from './outbound-webhooks.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { VapiWebhookGuard } from './vapi-webhook.guard';
     PricingModule,
     ApplicationsModule,
     AuditModule,
+    OutboundWebhooksModule,
     BullModule.registerQueue({ name: LEAD_CREATED_QUEUE }),
   ],
   controllers: [WebhooksController, StripeWebhookController],

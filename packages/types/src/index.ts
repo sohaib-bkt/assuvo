@@ -311,3 +311,39 @@ export interface RoiAnalytics {
   leadsByStatus: Record<string, number>;
   products: RoiProductRow[];
 }
+
+export const WEBHOOK_EVENT_TYPES = [
+  'lead.created',
+  'call.completed',
+  'application.status_changed',
+  'application.paid',
+] as const;
+
+export type WebhookEventType = (typeof WEBHOOK_EVENT_TYPES)[number];
+
+export type WebhookDeliveryStatus = 'PENDING' | 'SUCCESS' | 'FAILED';
+
+export interface BrokerWebhookDelivery {
+  id: string;
+  endpointId: string;
+  event: string;
+  status: WebhookDeliveryStatus;
+  attempts: number;
+  responseStatus: number | null;
+  error: string | null;
+  deliveredAt: string | null;
+  createdAt: string;
+}
+
+export interface BrokerWebhookEndpoint {
+  id: string;
+  url: string;
+  events: WebhookEventType[];
+  isActive: boolean;
+  secretPreview: string;
+  deliveries: Array<Pick<BrokerWebhookDelivery, 'id' | 'event' | 'status' | 'createdAt'>>;
+  _count: { deliveries: number };
+  organizationId: string;
+  createdAt: string;
+  updatedAt: string;
+}

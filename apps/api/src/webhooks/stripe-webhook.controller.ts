@@ -5,6 +5,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
+import { OutboundWebhookService } from './outbound-webhook.service';
 import { ApplicationStatus } from '../generated/prisma/client';
 
 interface StripeEvent {
@@ -28,6 +29,7 @@ export class StripeWebhookController {
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
     private readonly audit: AuditService,
+    private readonly outboundWebhooks: OutboundWebhookService,
   ) {}
 
   @Post('stripe')
@@ -104,6 +106,15 @@ export class StripeWebhookController {
     });
 
     this.logger.log(`[stripe-webhook] application ${applicationId} marked PAID`);
+
+    await this.outboundWebhooks
+      .emit(application.organizationId, 'application.paid', {
+        applicationId: application.id,
+        leadId: application.leadId,
+        stripeSessionId: session?.id ?? null,
+        amountTotalCents: session?.amount_total ?? null,
+      })
+      .catch(() => undefined);
   }
 
   /**
