@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bot,
   Calculator,
   FolderOpen,
   Gauge,
@@ -28,6 +29,7 @@ const navSections = [
     label: "Configuration",
     items: [
       { href: "/dashboard/pricing", label: "Grille tarifaire", icon: Calculator },
+      { href: "/dashboard/assistants", label: "Assistant IA", icon: Bot },
       { href: "/dashboard/integrations", label: "Intégrations", icon: Webhook },
       { href: "/dashboard/settings", label: "Paramètres", icon: Settings },
     ],

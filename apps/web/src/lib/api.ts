@@ -87,6 +87,10 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return (await response.json()) as T;
 }
 
+function getApiUrl(): string {
+  return process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api';
+}
+
 export const api = {
   get: <T>(path: string, options?: RequestOptions) => request<T>(path, { ...options }),
   post: <T>(path: string, body?: unknown, options?: RequestOptions) =>
@@ -96,3 +100,43 @@ export const api = {
   delete: <T>(path: string, options?: RequestOptions) =>
     request<T>(path, { ...options, method: 'DELETE' }),
 };
+
+export async function postForm<T>(
+  path: string,
+  formData: FormData,
+  options?: RequestOptions,
+): Promise<T> {
+  const tokens = typeof window !== 'undefined' ? getStoredTokens() : null;
+  const headers: Record<string, string> = {};
+  if (tokens?.accessToken) {
+    headers.Authorization = `Bearer ${tokens.accessToken}`;
+  }
+  const res = await fetch(`${getApiUrl()}${path}`, {
+    method: 'POST',
+    headers,
+    body: formData,
+    signal: options?.signal,
+  });
+
+  if (!res.ok) {
+    let message = `Request failed with status ${res.status}`;
+
+    try {
+      const data = await res.json();
+      if (typeof data?.message === 'string') {
+        message = data.message;
+      }
+      if (Array.isArray(data?.message)) {
+        message = data.message.join(', ');
+      }
+    } catch {
+      // ignore parse errors
+    }
+    throw new ApiError(res.status, message);
+  }
+
+  if (res.status === 204) {
+    return undefined as T;
+  }
+  return (await res.json()) as T;
+}

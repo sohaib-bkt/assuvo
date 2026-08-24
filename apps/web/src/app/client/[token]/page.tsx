@@ -68,6 +68,11 @@ export default function ClientDossierPage() {
   const [phone, setPhone] = useState("");
   const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
 
+  const getApiUrl = () =>
+    typeof window !== "undefined"
+      ? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api"
+      : "http://localhost:3001/api";
+
   useEffect(() => {
     if (!token) {
       return;
@@ -142,7 +147,7 @@ export default function ClientDossierPage() {
         body.append("file", file);
         body.append("requirementName", requirementName);
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api"}/public/applications/${token}/documents`,
+          `${getApiUrl()}/public/applications/${token}/documents`,
           { method: "POST", body },
         );
         if (!response.ok) {

@@ -5,6 +5,7 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
 import { OrganizationsService } from './organizations.service';
 import { UpdateOrganizationVoiceDto } from '../platform/dto/organization.dto';
+import { UpdateAssistantConfigDto } from './dto/assistant-config.dto';
 
 @ApiTags('organizations')
 @Controller('organizations')
@@ -15,6 +16,19 @@ export class OrganizationsController {
   @Get('me')
   me(@CurrentUser() user: AuthenticatedUser) {
     return this.organizationsService.getOwn(user.organizationId);
+  }
+
+  @Get('me/assistant-config')
+  getAssistantConfig(@CurrentUser() user: AuthenticatedUser) {
+    return this.organizationsService.getAssistantConfig(user.organizationId);
+  }
+
+  @Patch('me/assistant-config')
+  updateAssistantConfig(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: UpdateAssistantConfigDto,
+  ) {
+    return this.organizationsService.updateAssistantConfig(user.organizationId, dto);
   }
 
   @Patch('me/voice')
