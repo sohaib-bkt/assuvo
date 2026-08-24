@@ -221,6 +221,7 @@ export interface BrokerCallMessage {
 
 export interface BrokerCall extends Call {
   messages: BrokerCallMessage[];
+  quality: BrokerCallQuality | null;
 }
 
 export interface SecureLinkInfo {
@@ -309,6 +310,14 @@ export interface RoiAnalytics {
     leadToPaidPct: number;
   };
   leadsByStatus: Record<string, number>;
+  quality: {
+    scoredCalls: number;
+    avgScorePct: number;
+    needsReviewCalls: number;
+    positiveCount: number;
+    neutralCount: number;
+    negativeCount: number;
+  };
   products: RoiProductRow[];
 }
 
@@ -346,4 +355,22 @@ export interface BrokerWebhookEndpoint {
   organizationId: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface CallQualityCriterion {
+  key: string;
+  label: string;
+  passed: boolean;
+  weight: number;
+  reason: string | null;
+}
+
+export interface BrokerCallQuality {
+  id: string;
+  callId: string;
+  score: number;
+  sentiment: 'POSITIF' | 'NEUTRE' | 'NEGATIF';
+  criteria: CallQualityCriterion[];
+  needsReview: boolean;
+  createdAt: string;
 }

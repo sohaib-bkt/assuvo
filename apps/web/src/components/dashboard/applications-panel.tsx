@@ -10,12 +10,14 @@ import type {
   BrokerApplication,
   BrokerApplicationDetail,
   BrokerCall,
+  BrokerCallQuality,
   ConsistencyIssue,
   DocumentStatus,
   DocumentVerification,
   FollowUpChannel,
   OcrStatus,
 } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -444,11 +446,17 @@ function DossierDetail({
                     <Badge variant="outline">
                       {CALL_STATUS_LABELS[call.status] ?? call.status}
                     </Badge>
+                    {call.quality ? (
+                      <QualityBadge quality={call.quality} />
+                    ) : null}
                   </div>
                   <span className="text-xs text-muted-foreground">
                     {new Date(call.createdAt).toLocaleString("fr-FR")}
                   </span>
                 </div>
+                {call.quality ? (
+                  <QualityDetails quality={call.quality} />
+                ) : null}
                 {call.messages.length === 0 ? (
                   <p className="text-xs text-muted-foreground">
                     Aucune transcription disponible pour cet appel.
@@ -670,6 +678,72 @@ function ConsistencyCard({
         )}
       </CardContent>
     </Card>
+  );
+}
+
+const SENTIMENT_STYLES: Record<string, string> = {
+  POSITIF: "text-emerald-600 dark:text-emerald-400",
+  NEUTRE: "text-muted-foreground",
+  NEGATIF: "text-destructive",
+};
+
+const SENTIMENT_LABELS: Record<string, string> = {
+  POSITIF: "Sentiment positif",
+  NEUTRE: "Sentiment neutre",
+  NEGATIF: "Sentiment négatif",
+};
+
+function QualityBadge({ quality }: { quality: BrokerCallQuality }) {
+  const tone =
+    quality.score >= 70
+      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      : quality.score >= 50
+        ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+        : "bg-destructive/10 text-destructive";
+  return (
+    <span
+      className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", tone)}
+      title="Score qualité IA (respect du script)"
+    >
+      Qualité {quality.score}/100{quality.needsReview ? " · à revoir" : ""}
+    </span>
+  );
+}
+
+function QualityDetails({ quality }: { quality: BrokerCallQuality }) {
+  return (
+    <div className="mb-3 rounded-lg bg-muted/40 p-3">
+      <div className="mb-2 flex flex-wrap items-center gap-3">
+        <p className={cn("text-xs font-medium", SENTIMENT_STYLES[quality.sentiment])}>
+          {SENTIMENT_LABELS[quality.sentiment] ?? quality.sentiment}
+        </p>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
+          <div
+            className={cn(
+              "h-full rounded-full",
+              quality.score >= 70 ? "bg-emerald-500" : quality.score >= 50 ? "bg-amber-500" : "bg-destructive",
+            )}
+            style={{ width: `${quality.score}%` }}
+          />
+        </div>
+        <span className="text-xs font-semibold tabular-nums">{quality.score}%</span>
+      </div>
+      <ul className="space-y-1">
+        {quality.criteria.map((criterion) => (
+          <li key={criterion.key} className="flex items-start gap-1.5 text-xs">
+            <span className={cn("mt-0.5 shrink-0 font-bold", criterion.passed ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")}>
+              {criterion.passed ? "✓" : "✗"}
+            </span>
+            <span>
+              <span className="font-medium">{criterion.label}</span>
+              {criterion.reason ? (
+                <span className="text-muted-foreground"> — {criterion.reason}</span>
+              ) : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

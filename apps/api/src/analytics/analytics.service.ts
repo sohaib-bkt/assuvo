@@ -28,6 +28,14 @@ export interface RoiAnalytics {
     leadToPaidPct: number;
   };
   leadsByStatus: Record<string, number>;
+  quality: {
+    scoredCalls: number;
+    avgScorePct: number;
+    needsReviewCalls: number;
+    positiveCount: number;
+    neutralCount: number;
+    negativeCount: number;
+  };
   products: Array<{
     insuranceType: string;
     priceCents: number | null;
@@ -65,6 +73,7 @@ export class AnalyticsService {
       pricingRules,
       productLeadRows,
       productApplicationRows,
+      qualityRows,
     ] = await Promise.all([
       this.prisma.lead.count({ where: { organizationId, createdAt } }),
       this.prisma.lead.groupBy({
@@ -105,6 +114,10 @@ export class AnalyticsService {
       this.prisma.application.findMany({
         where: { organizationId, createdAt },
         select: { status: true, lead: { select: { insuranceType: true } } },
+      }),
+      this.prisma.callQuality.findMany({
+        where: { call: { organizationId, createdAt } },
+        select: { score: true, needsReview: true, sentiment: true },
       }),
     ]);
 
@@ -154,6 +167,13 @@ export class AnalyticsService {
       leadsByStatusRows.map((row) => [row.status, row._count._all]),
     );
 
+    const avgQuality =
+      qualityRows.length > 0
+        ? Math.round(
+            qualityRows.reduce((sum, q) => sum + q.score, 0) / qualityRows.length,
+          )
+        : 0;
+
     return {
       period: {
         from: range ? range.from.toISOString() : null,
@@ -186,6 +206,14 @@ export class AnalyticsService {
         leadToPaidPct: pct(applicationsPaid, totalLeads),
       },
       leadsByStatus,
+      quality: {
+        scoredCalls: qualityRows.length,
+        avgScorePct: avgQuality,
+        needsReviewCalls: qualityRows.filter((q) => q.needsReview).length,
+        positiveCount: qualityRows.filter((q) => q.sentiment === 'POSITIF').length,
+        neutralCount: qualityRows.filter((q) => q.sentiment === 'NEUTRE').length,
+        negativeCount: qualityRows.filter((q) => q.sentiment === 'NEGATIF').length,
+      },
       products,
     };
   }

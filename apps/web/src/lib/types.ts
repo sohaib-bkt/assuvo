@@ -77,6 +77,8 @@ export type {
   BrokerWebhookDelivery,
   WebhookEventType,
   WebhookDeliveryStatus,
+  BrokerCallQuality,
+  CallQualityCriterion,
 } from "@assuvo/types";
 export type Role = UserRole;
 

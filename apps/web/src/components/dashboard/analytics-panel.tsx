@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Clock,
   Euro,
+  Gauge,
   PhoneCall,
   TrendingUp,
 } from "lucide-react";
@@ -105,7 +106,7 @@ export function AnalyticsPanel() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
           label="Revenu encaissé (estimé)"
           value={formatEuros(data.totals.revenueCents)}
@@ -133,6 +134,17 @@ export function AnalyticsPanel() {
           hint={`${data.totals.followUpsSent} relance(s) envoyée(s)`}
           icon={Clock}
           tone="sky"
+        />
+        <StatCard
+          label="Score qualité IA"
+          value={data.quality.scoredCalls > 0 ? `${data.quality.avgScorePct}%` : "—"}
+          hint={
+            data.quality.needsReviewCalls > 0
+              ? `${data.quality.needsReviewCalls} appel(s) à revoir`
+              : `${data.quality.scoredCalls} appel(s) analysé(s)`
+          }
+          icon={Gauge}
+          tone="primary"
         />
       </div>
 

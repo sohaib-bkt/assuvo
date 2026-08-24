@@ -65,6 +65,7 @@ const DETAIL_INCLUDE = {
       messages: {
         orderBy: { createdAt: 'asc' as const },
       },
+      quality: true,
     },
   },
   consistencyCheck: true,

@@ -6,6 +6,7 @@ import { VOICE_CALL_PROVIDER, VoiceProviderNotConfiguredError } from './voice.pr
 import { CallStatus, LeadStatus } from '../generated/prisma/client';
 import { LeadScoreService } from '../scoring/lead-score.service';
 import { CallSummaryService } from '../scoring/call-summary.service';
+import { CallQualityService } from '../scoring/call-quality.service';
 import { OutboundWebhookService } from '../webhooks/outbound-webhook.service';
 
 describe('VoiceService', () => {
@@ -52,6 +53,7 @@ describe('VoiceService', () => {
         },
         { provide: LeadScoreService, useValue: { computeForLead: jest.fn().mockResolvedValue(undefined) } },
         { provide: CallSummaryService, useValue: { summarizeCall: jest.fn().mockResolvedValue(undefined) } },
+        { provide: CallQualityService, useValue: { analyzeCall: jest.fn().mockResolvedValue(undefined) } },
         {
           provide: OutboundWebhookService,
           useValue: { emit: jest.fn().mockResolvedValue(undefined) },
