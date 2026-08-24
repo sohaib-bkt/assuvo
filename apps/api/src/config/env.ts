@@ -96,6 +96,19 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   MISTRAL_API_KEY?: string;
+
+  /** Sprint 10 — Pinecone vector DB for RAG knowledge base. */
+  @IsOptional()
+  @IsString()
+  PINECONE_API_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  PINECONE_INDEX?: string;
+
+  @IsOptional()
+  @IsString()
+  PINECONE_HOST?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

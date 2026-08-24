@@ -22,6 +22,7 @@ import { DocumentRequirementsModule } from './document-requirements/document-req
 import { FollowUpsModule } from './followups/followups.module';
 import { ScoringModule } from './scoring/scoring.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { KnowledgeModule } from './knowledge/knowledge.module';
 
 @Module({
   imports: [
@@ -57,6 +58,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
     FollowUpsModule,
     ScoringModule,
     AnalyticsModule,
+    KnowledgeModule,
   ],
 })
 export class AppModule {}

@@ -1,0 +1,512 @@
+// Prisma schema — Assuvo (v5)
+// Sprint 1: two roles (SUPER_ADMIN / COURTIER), strict multi-tenant (one org = one broker)
+// Sprint 2: lead capture webhook, outbound AI voice call, pricing grid, calls/transcripts
+// Sprint 3: secure client link + public page (required docs list per product)
+// Sprint 5: Stripe payment link + contract delivery + audit_logs
+// Sprint 6: automatic document checks (security scan -> OCR extraction -> confidence score)
+
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../../src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  COURTIER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  REJECTED
+  HUMAN_REVIEW
+}
+
+enum LeadSource {
+  WEBSITE
+  ADVERTISING
+  FORM
+  WHATSAPP
+  INBOUND_CALL
+  CRM
+  API
+  FACEBOOK
+  GOOGLE
+  MANUAL
+}
+
+enum ClientStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ApplicationStatus {
+  IN_PROGRESS
+  DOCUMENTS_PENDING
+  DOCUMENTS_RECEIVED
+  AWAITING_VALIDATION
+  VALIDATED
+  PAID
+  CONTRACT_SENT
+  COMPLETED
+}
+
+enum CallDirection {
+  OUTBOUND
+  INBOUND
+}
+
+enum CallStatus {
+  INITIATED
+  RINGING
+  ANSWERED
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum CallMessageRole {
+  AGENT
+  CUSTOMER
+}
+
+enum DocumentStatus {
+  RECEIVED
+  VALIDATED
+  REJECTED
+}
+
+enum OcrStatus {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+  SKIPPED
+}
+
+enum VerificationStatus {
+  PASSED
+  FLAGGED
+  FAILED
+}
+
+enum FollowUpChannel {
+  SMS
+  EMAIL
+  CALL
+}
+
+model ApiKey {
+  id             String    @id @default(cuid())
+  name           String
+  keyHash        String    @unique
+  isActive       Boolean   @default(true)
+  lastUsedAt     DateTime?
+  organizationId String
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+model Organization {
+  id              String   @id @default(cuid())
+  name            String
+  isActive        Boolean  @default(true)
+  twilioNumber    String?
+  vapiAssistantId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  users                User[]
+  apiKeys              ApiKey[]
+  leads                Lead[]
+  clients              Client[]
+  applications         Application[]
+  calls                Call[]
+  documents            Document[]
+  pricingRules         PricingRule[]
+  documentRequirements DocumentRequirement[]
+  auditLogs            AuditLog[]
+  webhookEndpoints     WebhookEndpoint[]
+  knowledgeDocs        KnowledgeDoc[]
+}
+
+model User {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  passwordHash     String
+  refreshTokenHash String?
+  firstName        String?
+  lastName         String?
+  role             UserRole @default(COURTIER)
+  isActive         Boolean  @default(true)
+  organizationId   String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model Lead {
+  id             String     @id @default(cuid())
+  externalId     String?
+  source         LeadSource @default(WEBSITE)
+  status         LeadStatus @default(NEW)
+  insuranceType  String?
+  firstName      String?
+  lastName       String?
+  email          String?
+  phone          String?
+  metadata       Json?
+  organizationId String
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  client       Client?
+  application  Application?
+  calls        Call[]
+  score        LeadScore?
+
+  @@unique([organizationId, externalId])
+  @@index([organizationId, status])
+}
+
+model Client {
+  id             String       @id @default(cuid())
+  status         ClientStatus @default(ACTIVE)
+  firstName      String?
+  lastName       String?
+  email          String?
+  phone          String?
+  leadId         String?      @unique
+  organizationId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  lead         Lead?        @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model Application {
+  id             String            @id @default(cuid())
+  status         ApplicationStatus @default(IN_PROGRESS)
+  notes          String?
+  formData       Json?
+  paymentRef     String?
+  paidAt         DateTime?
+  leadId         String?           @unique
+  organizationId String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  lead             Lead?             @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  organization     Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  secureLinks      SecureLink[]
+  documents        Document[]
+  calls            Call[]
+  auditLogs        AuditLog[]
+  consistencyCheck ConsistencyCheck?
+  followUps        FollowUpLog[]
+}
+
+model SecureLink {
+  id            String    @id @default(cuid())
+  token         String    @unique
+  expiresAt     DateTime
+  usedAt        DateTime?
+  revokedAt     DateTime?
+  applicationId String
+  createdAt     DateTime  @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
+model Call {
+  id             String        @id @default(cuid())
+  direction      CallDirection @default(OUTBOUND)
+  status         CallStatus    @default(INITIATED)
+  vapiCallId     String?
+  phoneNumber    String?
+  transcript     Json?
+  summary        String?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  leadId         String
+  applicationId  String?
+  organizationId String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  lead         Lead?         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  application  Application?  @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  messages     CallMessage[]
+  quality      CallQuality?
+
+  @@index([organizationId, status])
+  @@index([leadId])
+}
+
+model CallMessage {
+  id        String          @id @default(cuid())
+  role      CallMessageRole
+  content   String
+  callId    String
+  createdAt DateTime        @default(now())
+
+  call Call @relation(fields: [callId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id              String         @id @default(cuid())
+  name            String
+  originalName    String?
+  contentType     String
+  url             String
+  status          DocumentStatus @default(RECEIVED)
+  requirementName String?
+  ocrStatus       OcrStatus      @default(PENDING)
+  applicationId   String
+  organizationId  String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  application  Application           @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  extraction   DocumentExtraction?
+  verification DocumentVerification?
+
+  @@index([applicationId])
+}
+
+model DocumentExtraction {
+  id         String   @id @default(cuid())
+  provider   String
+  rawText    String?
+  fields     Json?
+  warnings   Json?
+  documentId String   @unique
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+model DocumentVerification {
+  id              String             @id @default(cuid())
+  status          VerificationStatus
+  confidenceScore Int
+  reasons         Json?
+  autoValidated   Boolean            @default(false)
+  documentId      String             @unique
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+// Sprint 7 — cross-check of OCR-extracted fields across a dossier.
+model ConsistencyCheck {
+  id            String   @id @default(cuid())
+  applicationId String   @unique
+  issues        Json?
+  checkedCount  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+
+// Sprint 7 — one row per sent reminder (sequenced SMS / email / AI call).
+model FollowUpLog {
+  id            String          @id @default(cuid())
+  applicationId String
+  channel       FollowUpChannel
+  stage         Int
+  message       String?
+  createdAt     DateTime        @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
+// Sprint 8 — behavior-based lead score (0..100), recomputed on key events.
+model LeadScore {
+  id         String   @id @default(cuid())
+  leadId     String   @unique
+  score      Int      @default(0)
+  factors    Json?
+  computedAt DateTime @default(now()) @updatedAt
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model PricingRule {
+  id             String   @id @default(cuid())
+  insuranceType  String
+  priceCents     Int
+  currency       String   @default("EUR")
+  isActive       Boolean  @default(true)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, insuranceType])
+  @@index([organizationId])
+}
+
+model DocumentRequirement {
+  id             String   @id @default(cuid())
+  insuranceType  String
+  name           String
+  description    String?
+  isActive       Boolean  @default(true)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, insuranceType, name])
+  @@index([organizationId, insuranceType])
+}
+
+enum AuditAction {
+  PAYMENT_LINK_CREATED
+  APPLICATION_PAID
+  CONTRACT_UPLOADED
+  CONTRACT_SENT
+  APPLICATION_STATUS_CHANGED
+  DOCUMENT_REVIEWED
+  CONSISTENCY_CHECKED
+  FOLLOW_UP_SENT
+}
+
+model AuditLog {
+  id             String      @id @default(cuid())
+  action         AuditAction
+  entityType     String
+  entityId       String
+  userId         String?
+  metadata       Json?
+  applicationId  String?
+  organizationId String
+  createdAt      DateTime    @default(now())
+
+  application  Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, applicationId])
+  @@index([entityType, entityId])
+}
+
+// Sprint 9 — outbound webhooks: broker-configurable endpoints receiving
+// signed platform events (lead.created, call.completed, application.*).
+enum WebhookDeliveryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model WebhookEndpoint {
+  id             String   @id @default(cuid())
+  url            String
+  secret         String
+  events         String[]
+  isActive       Boolean  @default(true)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  deliveries   WebhookDelivery[]
+
+  @@index([organizationId])
+}
+
+model WebhookDelivery {
+  id             String                @id @default(cuid())
+  endpointId     String
+  event          String
+  payload        Json
+  status         WebhookDeliveryStatus @default(PENDING)
+  attempts       Int                   @default(0)
+  responseStatus Int?
+  error          String?
+  deliveredAt    DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
+}
+
+// Sprint 11 — automated post-call quality analysis (script adherence,
+// client sentiment). One row per call, generated by LLM with a criteria grid.
+model CallQuality {
+  id          String   @id @default(cuid())
+  callId      String   @unique
+  score       Int
+  sentiment   String
+  criteria    Json
+  needsReview Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  call Call @relation(fields: [callId], references: [id], onDelete: Cascade)
+
+  @@index([needsReview])
+}
+
+// Sprint 10 — RAG knowledge base for the AI agent.
+// Documents (PDF/MD/CSV) are split into chunks, embedded, and stored for
+// semantic retrieval during live calls via Vapi function calling.
+model KnowledgeDoc {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  sourceType     String // PDF, MD, CSV, TEXT
+  sourceUrl      String?
+  mimeType       String?
+  sizeBytes      Int?
+  status         String   @default("PENDING") // PENDING, PROCESSING, READY, FAILED
+  error          String?
+  chunkCount     Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  chunks       KnowledgeChunk[]
+
+  @@index([organizationId, status])
+}
+
+model KnowledgeChunk {
+  id             String   @id @default(cuid())
+  docId          String
+  organizationId String
+  content        String
+  pineconeId     String?  @unique // Pinecone vector ID
+  metadata       Json?
+  chunkIndex     Int
+  createdAt      DateTime @default(now())
+
+  doc KnowledgeDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([docId])
+}

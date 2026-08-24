@@ -6,8 +6,9 @@
 // Sprint 6: automatic document checks (security scan -> OCR extraction -> confidence score)
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider      = "prisma-client-js"
+  output        = "/home/sohaibbkt/dev/assuvo/apps/api/src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
@@ -135,6 +136,7 @@ model Organization {
   documentRequirements DocumentRequirement[]
   auditLogs     AuditLog[]
   webhookEndpoints WebhookEndpoint[]
+  knowledgeDocs    KnowledgeDoc[]
 }
 
 model User {
@@ -467,4 +469,43 @@ model CallQuality {
   call Call @relation(fields: [callId], references: [id], onDelete: Cascade)
 
   @@index([needsReview])
+}
+
+// Sprint 10 — RAG knowledge base for the AI agent.
+// Documents (PDF/MD/CSV) are split into chunks, embedded, and stored for
+// semantic retrieval during live calls via Vapi function calling.
+model KnowledgeDoc {
+  id            String   @id @default(cuid())
+  organizationId String
+  name          String
+  sourceType    String   // PDF, MD, CSV, TEXT
+  sourceUrl     String?
+  mimeType      String?
+  sizeBytes     Int?
+  status        String   @default("PENDING") // PENDING, PROCESSING, READY, FAILED
+  error         String?
+  chunkCount    Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  chunks        KnowledgeChunk[]
+
+  @@index([organizationId, status])
+}
+
+model KnowledgeChunk {
+  id            String   @id @default(cuid())
+  docId         String
+  organizationId String
+  content       String
+  pineconeId    String?  @unique // Pinecone vector ID
+  metadata      Json?
+  chunkIndex    Int
+  createdAt     DateTime @default(now())
+
+  doc KnowledgeDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([docId])
 }
