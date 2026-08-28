@@ -46,7 +46,9 @@ export class VapiVoiceProvider implements VoiceCallProvider {
       },
       body: JSON.stringify({
         assistantId: input.assistantId,
-        phoneNumberId: input.callerNumber,
+        phoneNumber: input.callerNumber
+          ? { twilioPhoneNumber: input.callerNumber }
+          : undefined,
         customer: { number: input.phoneNumber },
         metadata: input.metadata,
       }),
