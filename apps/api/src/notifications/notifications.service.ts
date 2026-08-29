@@ -120,6 +120,33 @@ export class NotificationsService {
     return { sms, email };
   }
 
+  /**
+   * Sends the Stripe payment link to the client once the dossier is validated.
+   * Same channel handling as the secure link (never throws).
+   */
+  async sendPaymentLink(input: {
+    phone?: string | null;
+    email?: string | null;
+    paymentUrl: string;
+    clientName: string;
+    organizationName: string;
+    amount: string;
+  }): Promise<{ sms: DeliveryStatus; email: DeliveryStatus }> {
+    const message =
+      `Bonjour ${input.clientName},\n\n` +
+      `Votre dossier a été validé. Pour finaliser votre assurance, réglez ${input.amount} ` +
+      `via ce lien de paiement sécurisé :\n${input.paymentUrl}\n\n` +
+      `Bien cordialement,\n${input.organizationName}`;
+
+    const [sms, email] = await Promise.all([
+      input.phone ? this.sendSms(input.phone, message) : Promise.resolve<DeliveryStatus>('skipped'),
+      input.email
+        ? this.sendEmailTo(input.email, `Lien de paiement — ${input.organizationName}`, message)
+        : Promise.resolve<DeliveryStatus>('skipped'),
+    ]);
+    return { sms, email };
+  }
+
   private async sendSms(to: string, body: string): Promise<DeliveryStatus> {
     const sid = this.config.get<string>('TWILIO_ACCOUNT_SID');
     const token = this.config.get<string>('TWILIO_AUTH_TOKEN');
@@ -191,7 +218,7 @@ export class NotificationsService {
         return 'failed';
       }
 
-      this.logger.log(`[notifications] secure-link email sent to ${to}`);
+      this.logger.log(`[notifications] email sent to ${to}`);
       return 'sent';
     } catch (error) {
       this.logger.error(`[notifications] Resend email error: ${(error as Error).message}`);

@@ -4,6 +4,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { StorageService } from './storage/storage.service';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -17,6 +18,11 @@ async function bootstrap(): Promise<void> {
   });
 
   app.setGlobalPrefix('api');
+
+  // Serve uploaded client documents at /files/<key> so brokers and clients can
+  // view documents while validating/correcting dossiers. Keys are opaque UUIDs.
+  const storage = app.get(StorageService);
+  app.useStaticAssets(storage.uploadRoot, { prefix: '/files' });
 
   app.useGlobalPipes(
     new ValidationPipe({

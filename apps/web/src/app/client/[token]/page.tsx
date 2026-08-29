@@ -38,6 +38,7 @@ interface Dossier {
     id: string;
     name: string;
     contentType: string;
+    url: string;
     requirementName: string | null;
     status: string;
     createdAt: string;
@@ -51,6 +52,9 @@ const STATUS_LABELS: Record<string, string> = {
   DOCUMENTS_RECEIVED: "Documents reçus",
   AWAITING_VALIDATION: "En cours de validation",
   VALIDATED: "Validé",
+  PAID: "Payé",
+  CONTRACT_SENT: "Contrat envoyé",
+  COMPLETED: "Terminé",
 };
 
 export default function ClientDossierPage() {
@@ -363,6 +367,16 @@ export default function ClientDossierPage() {
                           ? "Refusé"
                           : "Reçu"}
                     </Badge>
+                    {document.url ? (
+                      <a
+                        href={document.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-600 underline"
+                      >
+                        Voir
+                      </a>
+                    ) : null}
                   </li>
                 ))}
               </ul>

@@ -23,6 +23,11 @@ const CHUNK_SIZE = 1000;
 const CHUNK_OVERLAP = 200;
 const PINECONE_NAMESPACE = 'assuvo-kb';
 
+/** Each organization gets its own Pinecone namespace → strict multi-tenancy. */
+function namespaceFor(organizationId: string): string {
+  return `${PINECONE_NAMESPACE}-${organizationId}`;
+}
+
 @Injectable()
 export class KnowledgeIngestionService {
   private readonly logger = new Logger(KnowledgeIngestionService.name);
@@ -85,9 +90,9 @@ export class KnowledgeIngestionService {
         });
       }
 
-      // Batch upsert to Pinecone
+      // Batch upsert to Pinecone (per-organization namespace)
       if (vectors.length > 0) {
-        await this.pineconeUpsert(vectors);
+        await this.pineconeUpsert(vectors, namespaceFor(organizationId));
       }
 
       // Update local DB with pineconeIds
@@ -121,7 +126,7 @@ export class KnowledgeIngestionService {
       // Cleanup Pinecone vectors on failure
       try {
         const ids = Array.from({ length: chunks.length }, (_, i) => `${doc.id}-${i}`);
-        await this.pineconeDelete(ids);
+        await this.pineconeDelete(ids, namespaceFor(organizationId));
       } catch {
         // Ignore cleanup failures
       }
@@ -193,7 +198,7 @@ export class KnowledgeIngestionService {
     return embedding;
   }
 
-  private async pineconeUpsert(vectors: Array<{ id: string; values: number[]; metadata: Record<string, unknown> }>): Promise<void> {
+  private async pineconeUpsert(vectors: Array<{ id: string; values: number[]; metadata: Record<string, unknown> }>, namespace: string): Promise<void> {
     const url = `${this.pineconeHost}/vectors/upsert`;
     const response = await fetch(url, {
       method: 'POST',
@@ -204,7 +209,7 @@ export class KnowledgeIngestionService {
       },
       body: JSON.stringify({
         vectors,
-        namespace: PINECONE_NAMESPACE,
+        namespace,
       }),
     });
 
@@ -214,7 +219,7 @@ export class KnowledgeIngestionService {
     }
   }
 
-  private async pineconeDelete(ids: string[]): Promise<void> {
+  private async pineconeDelete(ids: string[], namespace: string): Promise<void> {
     const url = `${this.pineconeHost}/vectors/delete`;
     await fetch(url, {
       method: 'POST',
@@ -225,7 +230,7 @@ export class KnowledgeIngestionService {
       },
       body: JSON.stringify({
         ids,
-        namespace: PINECONE_NAMESPACE,
+        namespace,
       }),
     });
   }
@@ -246,14 +251,14 @@ export class KnowledgeIngestionService {
       throw new Error('DOC_NOT_FOUND');
     }
 
-    // Delete from Pinecone
+    // Delete from Pinecone (per-organization namespace)
     const chunks = await this.prisma.knowledgeChunk.findMany({
       where: { docId },
       select: { pineconeId: true },
     });
     const pineconeIds = chunks.map((c) => c.pineconeId).filter(Boolean) as string[];
     if (pineconeIds.length > 0) {
-      await this.pineconeDelete(pineconeIds);
+      await this.pineconeDelete(pineconeIds, namespaceFor(doc.organizationId));
     }
 
     // Delete from local DB

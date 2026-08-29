@@ -10,6 +10,7 @@ import { VoiceService } from '../voice/voice.service';
 import { PricingService } from '../pricing/pricing.service';
 import { ApplicationsService } from '../applications/applications.service';
 import { KnowledgeQueryService } from '../knowledge/knowledge-query.service';
+import { PrismaService } from '../prisma/prisma.service';
 
 interface VapiToolCallBody {
   organizationId?: string;
@@ -59,6 +60,7 @@ interface VapiToolCallBody {
 interface ResolvedToolCall {
   name: string | undefined;
   toolCallId: string | undefined;
+  assistantId: string | undefined;
   parameters: Record<string, unknown>;
   metadata: Record<string, unknown>;
 }
@@ -74,6 +76,7 @@ export class WebhooksController {
     private readonly pricingService: PricingService,
     private readonly applicationsService: ApplicationsService,
     private readonly knowledgeQueryService: KnowledgeQueryService,
+    private readonly prisma: PrismaService,
   ) {}
 
   @Post('leads')
@@ -102,7 +105,7 @@ export class WebhooksController {
   ) {
     this.logger.log(`[vapi-tool] quote raw=${JSON.stringify(body).slice(0, 600)}`);
     const tool = this.resolveToolCall(body);
-    const organizationId = String(tool.metadata.organizationId ?? body.organizationId ?? '');
+    const organizationId = await this.resolveOrganizationId(tool, body);
     const insuranceType = String(tool.parameters.insuranceType ?? body.insuranceType ?? '');
 
     if (!organizationId || !insuranceType) {
@@ -134,7 +137,7 @@ export class WebhooksController {
     this.logger.log(`[vapi-tool] send-link raw=${JSON.stringify(body).slice(0, 600)}`);
     const tool = this.resolveToolCall(body);
     const leadId = String(tool.metadata.leadId ?? body.leadId ?? '');
-    const organizationId = String(tool.metadata.organizationId ?? body.organizationId ?? '');
+    const organizationId = await this.resolveOrganizationId(tool, body);
 
     if (!leadId || !organizationId) {
       return this.vapiResult(tool, "Je ne peux pas envoyer le lien : le dossier n'est pas identifié.");
@@ -180,7 +183,7 @@ export class WebhooksController {
   ) {
     this.logger.log(`[vapi-tool] search raw=${JSON.stringify(body).slice(0, 600)}`);
     const tool = this.resolveToolCall(body);
-    const organizationId = String(tool.metadata.organizationId ?? body.organizationId ?? '');
+    const organizationId = await this.resolveOrganizationId(tool, body);
     const question = String(tool.parameters.question ?? body.question ?? '');
     const topKRaw = tool.parameters.topK ?? body.topK ?? 3;
     const topK = Number.isFinite(Number(topKRaw)) ? Math.min(Math.max(Number(topKRaw), 1), 10) : 3;
@@ -243,7 +246,7 @@ export class WebhooksController {
       (functionCall?.parameters ?? body.message?.parameters ?? {});
     const parameters =
       typeof rawParameters === 'string'
-        ? (JSON.parse(rawParameters) as Record<string, unknown>)
+        ? this.parseToolArguments(rawParameters)
         : rawParameters;
     const metadata = {
     ...((body.message as { metadata?: Record<string, unknown> } | undefined)?.metadata ?? {}),
@@ -256,8 +259,45 @@ export class WebhooksController {
       name: toolFunction?.name ?? functionCall?.name,
       toolCallId:
         (toolCalls?.[0] as { id?: string } | undefined)?.id ?? functionCall?.id,
+      assistantId:
+        (body.message as { assistant?: { id?: string } } | undefined)?.assistant?.id,
       parameters,
       metadata,
     };
+  }
+
+  private parseToolArguments(raw: string): Record<string, unknown> {
+    try {
+      return JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      return {};
+    }
+  }
+
+  /**
+   * Multi-tenant org resolution: prefer the org owning the Vapi assistant that
+   * actually handled the call (vapiAssistantId), so each ai.marquee-style
+   * assistant maps to its own organization. Falls back to the payload metadata
+   * for shared/default assistants or scripted test calls.
+   */
+  private async resolveOrganizationId(
+    tool: ResolvedToolCall,
+    body: VapiToolCallBody,
+  ): Promise<string> {
+    const assistantId = tool.assistantId ?? (body.message as { assistant?: { id?: string } } | undefined)?.assistant?.id;
+    if (assistantId) {
+      try {
+        const org = await this.prisma.organization.findFirst({
+          where: { vapiAssistantId: assistantId },
+          select: { id: true },
+        });
+        if (org) {
+          return org.id;
+        }
+      } catch {
+        // Fall through to metadata-based resolution.
+      }
+    }
+    return String(tool.metadata.organizationId ?? body.organizationId ?? '');
   }
 }

@@ -1,6 +1,11 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { readFile } from 'fs/promises';
-import { DocumentStatus, OcrStatus, VerificationStatus } from '../generated/prisma/client';
+import {
+  ApplicationStatus,
+  DocumentStatus,
+  OcrStatus,
+  VerificationStatus,
+} from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { OCR_PROVIDER, OcrAnalysisInput, OcrProvider } from './ocr/ocr.provider';
@@ -134,6 +139,14 @@ export class DocumentVerificationService {
           `[consistency] app=${document.applicationId} failed: ${(error as Error).message}`,
         );
       });
+
+      // Sprint 7: auto-validated documents advance the dossier pipeline
+      // (all validated → AWAITING_VALIDATION; any rejected → DOCUMENTS_PENDING).
+      await this.advanceDossierAfterVerification(document.applicationId).catch((error) => {
+        this.logger.error(
+          `[dossier] app=${document.applicationId} recompute failed: ${(error as Error).message}`,
+        );
+      });
     } catch (error) {
       this.logger.error(
         `[document-verification] doc=${document.id} failed: ${(error as Error).message}`,
@@ -153,6 +166,48 @@ export class DocumentVerificationService {
       };
     }
     return { passed: true };
+  }
+
+  /**
+   * Mirrors the dossier-wide recompute from ApplicationsService so the
+   * auto-verification pipeline can advance the dossier without creating a
+   * circular module dependency (ApplicationsModule imports DocumentsModule).
+   */
+  private async advanceDossierAfterVerification(applicationId: string): Promise<void> {
+    const application = await this.prisma.application.findUnique({
+      where: { id: applicationId },
+      include: { documents: { select: { status: true } } },
+    });
+    if (!application || application.documents.length === 0) {
+      return;
+    }
+    if (
+      application.status !== ApplicationStatus.DOCUMENTS_RECEIVED &&
+      application.status !== ApplicationStatus.AWAITING_VALIDATION &&
+      application.status !== ApplicationStatus.DOCUMENTS_PENDING
+    ) {
+      return;
+    }
+
+    const hasRejected = application.documents.some((d) => d.status === DocumentStatus.REJECTED);
+    const allValidated = application.documents.every((d) => d.status === DocumentStatus.VALIDATED);
+
+    let next: ApplicationStatus | null = null;
+    if (hasRejected) {
+      next = ApplicationStatus.DOCUMENTS_PENDING;
+    } else if (allValidated) {
+      next = ApplicationStatus.AWAITING_VALIDATION;
+    }
+
+    if (next && next !== application.status) {
+      await this.prisma.application.update({
+        where: { id: applicationId },
+        data: { status: next },
+      });
+      this.logger.log(
+        `[dossier] app=${applicationId} advanced ${application.status} → ${next} after auto-validation`,
+      );
+    }
   }
 
   private async recordFailure(documentId: string, reason: string): Promise<void> {

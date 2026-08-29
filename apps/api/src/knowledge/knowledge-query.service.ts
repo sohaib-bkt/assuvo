@@ -30,7 +30,6 @@ export class KnowledgeQueryService {
   private readonly logger = new Logger(KnowledgeQueryService.name);
   private readonly pineconeApiKey: string;
   private readonly pineconeHost: string;
-  private readonly pineconeNamespace = 'assuvo-kb';
 
   constructor(
     private readonly prisma: PrismaService,
@@ -68,7 +67,8 @@ export class KnowledgeQueryService {
         body: JSON.stringify({
           vector: embedding,
           topK,
-          namespace: this.pineconeNamespace,
+          // Per-organization namespace: one org can never see another's vectors.
+          namespace: `assuvo-kb-${organizationId}`,
           filter: { organizationId: { $eq: organizationId } },
           includeMetadata: true,
           includeValues: false,
@@ -83,10 +83,10 @@ export class KnowledgeQueryService {
       const payload = (await response.json()) as PineconeQueryResponse;
       const matches = payload.matches ?? [];
 
-      // Enrich with doc names from local DB
+      // Enrich with doc names from local DB (scoped to the caller's org)
       const pineconeIds = matches.map((m) => m.id);
       const localChunks = await this.prisma.knowledgeChunk.findMany({
-        where: { pineconeId: { in: pineconeIds } },
+        where: { pineconeId: { in: pineconeIds }, organizationId },
         include: { doc: { select: { name: true } } },
       });
       const chunkMap = new Map(localChunks.map((c) => [c.pineconeId, c]));

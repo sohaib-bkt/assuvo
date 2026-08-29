@@ -38,6 +38,11 @@ export class StorageService {
     return join(this.uploadDir(), key);
   }
 
+  /** Root directory where stored files live (for static /files serving). */
+  get uploadRoot(): string {
+    return this.uploadDir();
+  }
+
   private uploadDir(): string {
     const configured = this.config.get<string>('UPLOAD_DIR');
     if (configured && configured.trim().length > 0) {

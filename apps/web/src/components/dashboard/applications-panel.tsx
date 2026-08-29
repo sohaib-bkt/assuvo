@@ -84,6 +84,36 @@ const NEXT_STATUSES: ApplicationStatus[] = [
   "COMPLETED",
 ];
 
+// Mirrors the backend dossier state machine (applications.service.ts) so the
+// buttons only offer legal transitions — money/contract stages require the
+// dossier to have been validated first.
+const FLOW_ORDER: ApplicationStatus[] = [
+  "IN_PROGRESS",
+  "DOCUMENTS_PENDING",
+  "DOCUMENTS_RECEIVED",
+  "AWAITING_VALIDATION",
+  "VALIDATED",
+  "PAID",
+  "CONTRACT_SENT",
+  "COMPLETED",
+];
+
+function canTransition(from: ApplicationStatus, to: ApplicationStatus): boolean {
+  if (from === to) return true;
+  const fi = FLOW_ORDER.indexOf(from);
+  const ti = FLOW_ORDER.indexOf(to);
+  if (fi < 0 || ti < 0) return false;
+  if (ti > fi) {
+    if (to === "PAID") return from === "VALIDATED" || from === "PAID";
+    if (to === "CONTRACT_SENT")
+      return from === "VALIDATED" || from === "PAID";
+    if (to === "COMPLETED") return from === "PAID" || from === "CONTRACT_SENT";
+    return true;
+  }
+  // Backward moves: only re-open to collect more documents.
+  return to === "IN_PROGRESS" || to === "DOCUMENTS_PENDING";
+}
+
 export function ApplicationsPanel() {
   const queryClient = useQueryClient();
   const [statusFilter, setStatusFilter] = useState<ApplicationStatus | "">("");
@@ -284,7 +314,7 @@ function DossierDetail({
     : [];
 
   const remainingNext = NEXT_STATUSES.filter(
-    (s) => s !== detail.status,
+    (s) => s !== detail.status && canTransition(detail.status, s),
   );
 
   return (
@@ -387,7 +417,15 @@ function DossierDetail({
                   <p className="text-xs text-muted-foreground">
                     Déposé le{" "}
                     {new Date(document.createdAt).toLocaleString("fr-FR")} ·{" "}
-                    {document.contentType}
+                    {document.contentType} ·{" "}
+                    <a
+                      href={document.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 underline"
+                    >
+                      Voir
+                    </a>
                   </p>
                   {document.verification &&
                     (document.verification.reasons?.length ?? 0) > 0 && (
@@ -509,9 +547,20 @@ function PaymentContractCard({ detail }: { detail: BrokerApplicationDetail }) {
   const contractInputRef = useRef<HTMLInputElement | null>(null);
 
   const paymentLink = useMutation({
-    mutationFn: () => api.post<{ paymentUrl: string; paymentRef: string }>(`/applications/${detail.id}/payment-link`),
-    onSuccess: () => {
-      toast.success("Lien de paiement créé — transmettez-le au client.");
+    mutationFn: () =>
+      api.post<{
+        paymentUrl: string;
+        paymentRef: string;
+        delivery?: { sms: string; email: string };
+      }>(`/applications/${detail.id}/payment-link`),
+    onSuccess: (result) => {
+      if (result.delivery?.email === "sent") {
+        toast.success("Lien de paiement envoyé au client par email.");
+      } else if (result.delivery?.email === "failed") {
+        toast.warning("Lien créé, mais l'email n'a pas pu partir. Transmettez-le manuellement.");
+      } else {
+        toast.warning("Lien créé — aucune adresse email, transmettez-le manuellement.");
+      }
       void queryClient.invalidateQueries({ queryKey: ["applications"] });
     },
     onError: (error: Error) =>
@@ -553,6 +602,8 @@ function PaymentContractCard({ detail }: { detail: BrokerApplicationDetail }) {
   const paid = Boolean(detail.paidAt) || detail.status === "PAID" ||
     detail.status === "CONTRACT_SENT" || detail.status === "COMPLETED";
 
+  const validated = detail.status === "VALIDATED";
+
   function handleSendContract() {
     const file = contractInputRef.current?.files?.[0];
     if (!file) {
@@ -587,14 +638,21 @@ function PaymentContractCard({ detail }: { detail: BrokerApplicationDetail }) {
           </p>
           <Button
             size="sm"
-            disabled={paymentLink.isPending || paid}
+            disabled={paymentLink.isPending || paid || !validated}
             onClick={() => paymentLink.mutate()}
+            title={
+              !validated
+                ? "Validez le dossier avant d'envoyer un lien de paiement."
+                : undefined
+            }
           >
             {paymentLink.isPending
               ? "Création..."
               : paid
                 ? "Dossier déjà payé"
-                : "Envoyer le lien de paiement"}
+                : !validated
+                  ? "Valider le dossier d'abord"
+                  : "Envoyer le lien de paiement"}
           </Button>
         </div>
 

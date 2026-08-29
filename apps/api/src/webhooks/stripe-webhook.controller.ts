@@ -73,6 +73,7 @@ export class StripeWebhookController {
 
     const application = await this.prisma.application.findUnique({
       where: { id: applicationId },
+      include: { lead: { select: { insuranceType: true } } },
     });
     if (!application) {
       this.logger.warn(`[stripe-webhook] unknown application ${applicationId}`);
@@ -83,12 +84,48 @@ export class StripeWebhookController {
       return;
     }
 
+    // Verify the billed amount matches the active pricing rule so a malformed
+    // or tampered checkout cannot mark a dossier as paid at the wrong price.
+    if (session?.amount_total != null) {
+      const insuranceType = application.lead?.insuranceType ?? 'AUTO';
+      const pricingRule = await this.prisma.pricingRule.findUnique({
+        where: {
+          organizationId_insuranceType: {
+            organizationId: application.organizationId,
+            insuranceType,
+          },
+        },
+      });
+      if (pricingRule?.isActive && session.amount_total !== pricingRule.priceCents) {
+        this.logger.warn(
+          `[stripe-webhook] amount mismatch app=${applicationId} expected=${pricingRule.priceCents}c got=${session.amount_total}c`,
+        );
+        await this.audit.log({
+          organizationId: application.organizationId,
+          applicationId: application.id,
+          action: 'APPLICATION_PAYMENT_REJECTED',
+          entityType: 'Application',
+          entityId: application.id,
+          metadata: {
+            stripeEventId: event.id,
+            sessionId: session?.id,
+            expectedAmountCents: pricingRule.priceCents,
+            amountTotalCents: session.amount_total,
+            reason: 'AMOUNT_MISMATCH',
+          },
+        });
+        return;
+      }
+    }
+
     await this.prisma.application.update({
       where: { id: application.id },
       data: {
         status: ApplicationStatus.PAID,
         paidAt: new Date(),
-        paymentRef: session?.id ?? application.paymentRef,
+        // Keep the payment-link ref issued by createPaymentLink instead of
+        // overwriting it with the Stripe session id.
+        paymentRef: application.paymentRef ?? session?.id ?? null,
       },
     });
 

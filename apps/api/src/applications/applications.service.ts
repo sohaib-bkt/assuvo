@@ -74,8 +74,13 @@ const DETAIL_INCLUDE = {
   },
 } satisfies Prisma.ApplicationInclude;
 
-/** Statuses a broker may set manually from the dashboard. */
-const BROKER_SETTABLE_STATUSES: readonly ApplicationStatus[] = [
+/**
+ * Dossier pipeline order (left → right). Forward moves are allowed, backward
+ * moves are restricted to the "re-open" set below, and the money/contract
+ * stages are gated so that validation cannot be skipped.
+ */
+const FLOW_ORDER: readonly ApplicationStatus[] = [
+  ApplicationStatus.IN_PROGRESS,
   ApplicationStatus.DOCUMENTS_PENDING,
   ApplicationStatus.DOCUMENTS_RECEIVED,
   ApplicationStatus.AWAITING_VALIDATION,
@@ -84,6 +89,62 @@ const BROKER_SETTABLE_STATUSES: readonly ApplicationStatus[] = [
   ApplicationStatus.CONTRACT_SENT,
   ApplicationStatus.COMPLETED,
 ] as const;
+
+/** Backward transitions a broker may still perform (re-open the dossier). */
+const REOPEN_STATUSES: ReadonlySet<ApplicationStatus> = new Set([
+  ApplicationStatus.IN_PROGRESS,
+  ApplicationStatus.DOCUMENTS_PENDING,
+]);
+
+/** Wait… a broker manually setting PAID must also stamp paidAt; see updateStatus. */
+const STATUS_INDEX = new Map(FLOW_ORDER.map((s, i) => [s, i]));
+
+/** Compare two statuses along the pipeline; -1 = earlier, 0 = same, 1 = later. */
+function compareStatus(a: ApplicationStatus, b: ApplicationStatus): number {
+  const ai = STATUS_INDEX.get(a);
+  const bi = STATUS_INDEX.get(b);
+  if (ai === undefined || bi === undefined) {
+    return 0;
+  }
+  return ai === bi ? 0 : ai < bi ? -1 : 1;
+}
+
+/** Stages that require the dossier to have been validated before being reachable. */
+function isPaymentStageBlocked(from: ApplicationStatus, to: ApplicationStatus): boolean {
+  if (to === ApplicationStatus.PAID) {
+    // Payment already accepted (PAID → CONTRACT_SENT/COMPLETED) or dossier valid.
+    return from !== ApplicationStatus.VALIDATED && from !== ApplicationStatus.PAID;
+  }
+  if (to === ApplicationStatus.CONTRACT_SENT) {
+    return (
+      from !== ApplicationStatus.VALIDATED &&
+      from !== ApplicationStatus.PAID
+    );
+  }
+  if (to === ApplicationStatus.COMPLETED) {
+    return from !== ApplicationStatus.PAID && from !== ApplicationStatus.CONTRACT_SENT;
+  }
+  return false;
+}
+
+function isStatusTransitionAllowed(
+  from: ApplicationStatus,
+  to: ApplicationStatus,
+): boolean {
+  if (from === to) {
+    return true;
+  }
+
+  const direction = compareStatus(from, to);
+
+  if (direction < 0) {
+    // Forward move: never skip the validation gate before money/stages.
+    return !isPaymentStageBlocked(from, to);
+  }
+
+  // Backward: only allow re-opening to collect more documents / info.
+  return REOPEN_STATUSES.has(to);
+}
 
 
 type ApplicationWithRelations = Prisma.ApplicationGetPayload<{
@@ -119,6 +180,7 @@ export interface PublicDossier {
     id: string;
     name: string;
     contentType: string;
+    url: string;
     requirementName: string | null;
     status: DocumentStatus;
     createdAt: Date;
@@ -204,7 +266,7 @@ export class ApplicationsService {
 
   async resolveValidToken(
     token: string,
-  ): Promise<{ applicationId: string; organizationId: string }> {
+  ): Promise<{ applicationId: string; organizationId: string; secureLinkId: string }> {
     const secureLink = await this.prisma.secureLink.findUnique({
       where: { token },
       include: { application: true },
@@ -218,14 +280,17 @@ export class ApplicationsService {
     return {
       applicationId: secureLink.applicationId,
       organizationId: secureLink.application.organizationId,
+      secureLinkId: secureLink.id,
     };
   }
 
   async getDossierByToken(token: string): Promise<PublicDossier> {
     const application = await this.loadApplicationByToken(token);
 
-    await this.prisma.secureLink.updateMany({
-      where: { applicationId: application.id, usedAt: null },
+    // Mark only the token actually used (not every link of the dossier).
+    const { secureLinkId } = await this.resolveValidToken(token);
+    await this.prisma.secureLink.update({
+      where: { id: secureLinkId },
       data: { usedAt: new Date() },
     });
 
@@ -390,6 +455,7 @@ export class ApplicationsService {
         id: d.id,
         name: d.name,
         contentType: d.contentType,
+        url: d.url,
         requirementName: d.requirementName,
         status: d.status,
         createdAt: d.createdAt,
@@ -517,14 +583,33 @@ export class ApplicationsService {
     status: ApplicationStatus,
     userId?: string,
   ) {
-    if (!BROKER_SETTABLE_STATUSES.includes(status)) {
-      throw new BadRequestException('STATUS_NOT_ALLOWED');
-    }
-    await this.assertOwned(organizationId, id);
-    const updated = await this.prisma.application.update({
-      where: { id },
-      data: { status },
+    const current = await this.prisma.application.findFirst({
+      where: { id, organizationId },
+      select: { id: true, status: true, paidAt: true, leadId: true },
     });
+    if (!current) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+
+    if (!isStatusTransitionAllowed(current.status, status)) {
+      throw new BadRequestException('INVALID_STATUS_TRANSITION');
+    }
+
+    const data: Prisma.ApplicationUpdateManyMutationInput = { status };
+    if (status === ApplicationStatus.PAID && !current.paidAt) {
+      // Broker marking the dossier paid manually must be stamped like the
+      // Stripe webhook does, so paidAt stays consistent for ALREADY_PAID checks.
+      data.paidAt = new Date();
+    }
+
+    const updated = await this.prisma.application.updateMany({
+      where: { id, organizationId },
+      data,
+    });
+    if (updated.count === 0) {
+      throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+
     await this.audit.log({
       organizationId,
       applicationId: id,
@@ -532,16 +617,21 @@ export class ApplicationsService {
       action: 'APPLICATION_STATUS_CHANGED',
       entityType: 'Application',
       entityId: id,
-      metadata: { status },
+      metadata: { from: current.status, status },
     });
     await this.outboundWebhooks
       .emit(organizationId, 'application.status_changed', {
         applicationId: id,
         status,
-        leadId: updated.leadId,
+        leadId: current.leadId,
       })
       .catch(() => undefined);
-    return updated;
+
+    return this.prisma.application.findFirst({
+      where: { id, organizationId },
+      include: DOSSIER_INCLUDE,
+      orderBy: { createdAt: 'desc' as const },
+    });
   }
 
   async reviewDocument(
@@ -597,7 +687,9 @@ export class ApplicationsService {
     const application = await this.prisma.application.findFirst({
       where: { id: applicationId, organizationId },
       include: {
-        lead: { select: { insuranceType: true, firstName: true, lastName: true } },
+        lead: {
+          include: { client: true },
+        },
         organization: { select: { name: true } },
       },
     });
@@ -605,7 +697,12 @@ export class ApplicationsService {
       throw new NotFoundException('APPLICATION_NOT_FOUND');
     }
 
-    if (application.status === ApplicationStatus.PAID || application.paidAt) {
+    // Payment links may only be issued once the broker has validated the dossier.
+    if (application.status !== ApplicationStatus.VALIDATED) {
+      throw new BadRequestException('DOSSIER_NOT_VALIDATED');
+    }
+
+    if (application.paidAt) {
       throw new BadRequestException('ALREADY_PAID');
     }
 
@@ -637,6 +734,25 @@ export class ApplicationsService {
       data: { paymentRef: link.ref },
     });
 
+    // Send the payment link to the client (email + SMS, never throws).
+    const delivery = await this.notifications.sendPaymentLink({
+      phone: application.lead?.client?.phone ?? application.lead?.phone ?? null,
+      email: application.lead?.client?.email ?? application.lead?.email ?? null,
+      paymentUrl: link.url,
+      clientName:
+        application.lead?.client?.firstName ??
+        application.lead?.firstName ??
+        clientName,
+      organizationName: application.organization.name,
+      amount: new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: pricingRule.currency,
+      }).format(pricingRule.priceCents / 100),
+    });
+    this.logger.log(
+      `[payments] payment link ref=${link.ref} delivery=sms:${delivery.sms},email:${delivery.email}`,
+    );
+
     await this.audit.log({
       organizationId,
       applicationId: application.id,
@@ -644,10 +760,15 @@ export class ApplicationsService {
       action: 'PAYMENT_LINK_CREATED',
       entityType: 'Application',
       entityId: application.id,
-      metadata: { url: link.url, ref: link.ref, amountCents: pricingRule.priceCents },
+      metadata: {
+        url: link.url,
+        ref: link.ref,
+        amountCents: pricingRule.priceCents,
+        delivery,
+      },
     });
 
-    return { paymentUrl: link.url, paymentRef: link.ref };
+    return { paymentUrl: link.url, paymentRef: link.ref, delivery };
   }
 
   /**
@@ -684,6 +805,11 @@ export class ApplicationsService {
     });
     if (!application) {
       throw new NotFoundException('APPLICATION_NOT_FOUND');
+    }
+
+    // A contract may only be sent after the dossier has been validated.
+    if (!isStatusTransitionAllowed(application.status, ApplicationStatus.CONTRACT_SENT)) {
+      throw new BadRequestException('INVALID_STATUS_TRANSITION');
     }
 
     const clientEmail = application.lead?.client?.email ?? application.lead?.email;

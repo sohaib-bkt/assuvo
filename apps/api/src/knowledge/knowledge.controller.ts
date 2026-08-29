@@ -79,14 +79,20 @@ export class KnowledgeController {
     return this.query.query(orgId, question, topK);
   }
 
-  // Vapi function calling endpoint - called by Vapi during live calls
+  // Vapi function calling endpoint - called during live calls. Brokers must not
+  // be able to query another organization's knowledge base, so the org comes
+  // from the authenticated token (the steady-state Vapi path goes through the
+  // guarded /webhooks/vapi/tools/* tool handler instead).
   @Post('vapi/search')
-  async vapiSearch(@Body() body: { question: string; organizationId: string; topK?: number }) {
-    const { question, organizationId, topK = 3 } = body;
-    if (!question || !organizationId) {
-      return { results: [], error: 'question and organizationId required' };
+  async vapiSearch(
+    @CurrentOrg() orgId: string,
+    @Body() body: { question: string; topK?: number },
+  ) {
+    const { question, topK = 3 } = body;
+    if (!question) {
+      return { results: [], error: 'question required' };
     }
-    const results = await this.query.query(organizationId, question, topK);
+    const results = await this.query.query(orgId, question, topK);
     return {
       results: results.map((r) => ({
         content: r.content,
