@@ -17,7 +17,11 @@ export class VapiWebhookGuard implements CanActivate {
 
   canActivate(context: ExecutionContext): boolean {
     if (!this.secret) {
-      // Dev mode: no secret configured, accept webhooks so the flow can be tested.
+      // Dev mode only: no secret configured, accept webhooks so the flow can
+      // be tested. In production a missing secret is a hard failure.
+      if (process.env.NODE_ENV === 'production') {
+        throw new UnauthorizedException('VAPI_WEBHOOK_SECRET_NOT_CONFIGURED');
+      }
       return true;
     }
 

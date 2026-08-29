@@ -48,6 +48,8 @@ export interface OrganizationAdmin extends Organization {
   isActive: boolean;
   twilioNumber: string | null;
   vapiAssistantId: string | null;
+  stripeSecretKey: string | null;
+  stripeWebhookSecret: string | null;
   createdAt: string;
   updatedAt: string;
   _count: {

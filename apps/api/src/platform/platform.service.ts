@@ -6,6 +6,7 @@ import { UserRole } from '../generated/prisma/client';
 import {
   CreateOrganizationDto,
   UpdateOrganizationActiveDto,
+  UpdateOrganizationStripeDto,
   UpdateOrganizationVoiceDto,
 } from './dto/organization.dto';
 
@@ -48,6 +49,8 @@ export class PlatformService {
         name: dto.name,
         twilioNumber: dto.twilioNumber ?? null,
         vapiAssistantId: dto.vapiAssistantId ?? null,
+        stripeSecretKey: dto.stripeSecretKey ?? null,
+        stripeWebhookSecret: dto.stripeWebhookSecret ?? null,
       },
     });
 
@@ -96,6 +99,23 @@ export class PlatformService {
       id: organization.id,
       twilioNumber: organization.twilioNumber,
       vapiAssistantId: organization.vapiAssistantId,
+    };
+  }
+
+  async updateStripe(id: string, dto: UpdateOrganizationStripeDto) {
+    if (dto.stripeSecretKey == null && dto.stripeWebhookSecret == null) {
+      return { id, stripeConfigured: false };
+    }
+    const organization = await this.prisma.organization.update({
+      where: { id },
+      data: {
+        stripeSecretKey: dto.stripeSecretKey ?? undefined,
+        stripeWebhookSecret: dto.stripeWebhookSecret ?? undefined,
+      },
+    });
+    return {
+      id: organization.id,
+      stripeConfigured: Boolean(organization.stripeSecretKey?.trim()),
     };
   }
 }

@@ -38,13 +38,31 @@ export class StripeWebhookController {
     @Req() request: RawBodyRequest<Request>,
     @Headers('stripe-signature') signatureHeader: string | undefined,
   ): Promise<{ received: boolean }> {
-    const secret = this.config.get<string>('STRIPE_WEBHOOK_SECRET');
+    // Per-organization Stripe accounts: each org may have its own webhook
+    // secret. The signature is verified against the caller's secret — the
+    // platform-wide env secret plus every org-specific one — because the
+    // org is only known after parsing the (signed) payload.
+    const candidates = [
+      this.config.get<string>('STRIPE_WEBHOOK_SECRET'),
+      ...(
+        await this.prisma.organization.findMany({
+          where: { stripeWebhookSecret: { not: null } },
+          select: { stripeWebhookSecret: true },
+        })
+      )
+        .map((org) => org.stripeWebhookSecret)
+        .filter((secret): secret is string => Boolean(secret?.trim())),
+    ]
+      .map((secret) => secret?.trim())
+      .filter((secret): secret is string => Boolean(secret));
 
-    if (!secret) {
-      // Dev parity with the Vapi guard: without a configured secret we accept
-      // events but log loudly. Set STRIPE_WEBHOOK_SECRET before production.
-      this.logger.warn('[stripe-webhook] STRIPE_WEBHOOK_SECRET not set — accepting unverified event');
-    } else if (!this.verifySignature(signatureHeader, request.rawBody, secret)) {
+    if (candidates.length === 0) {
+      // Without any secret we accept events so the flow can be tested, but
+      // log loudly. Configure a platform or per-org secret before production.
+      this.logger.warn('[stripe-webhook] no webhook secret configured — accepting unverified event');
+    } else if (
+      !candidates.some((secret) => this.verifySignature(signatureHeader, request.rawBody, secret))
+    ) {
       this.logger.warn('[stripe-webhook] invalid Stripe signature, rejecting');
       return { received: false };
     }

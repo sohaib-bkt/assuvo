@@ -27,6 +27,14 @@ export class CreateOrganizationDto {
   @Min(0)
   @Max(10000000)
   autoPriceCents?: number;
+
+  @IsOptional()
+  @IsString()
+  stripeSecretKey?: string;
+
+  @IsOptional()
+  @IsString()
+  stripeWebhookSecret?: string;
 }
 
 export class UpdateOrganizationActiveDto {
@@ -42,4 +50,14 @@ export class UpdateOrganizationVoiceDto {
   @IsOptional()
   @IsString()
   vapiAssistantId?: string;
+}
+
+export class UpdateOrganizationStripeDto {
+  @IsOptional()
+  @IsString()
+  stripeSecretKey?: string;
+
+  @IsOptional()
+  @IsString()
+  stripeWebhookSecret?: string;
 }

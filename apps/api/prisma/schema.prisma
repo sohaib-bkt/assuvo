@@ -122,6 +122,10 @@ model Organization {
   isActive        Boolean  @default(true)
   twilioNumber    String?
   vapiAssistantId String?
+  // Per-organization Stripe configuration. When null, the platform-wide
+  // STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET env values are used instead.
+  stripeSecretKey    String?
+  stripeWebhookSecret String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 

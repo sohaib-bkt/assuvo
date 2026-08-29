@@ -9,7 +9,6 @@ import {
   Gauge,
   LayoutDashboard,
   LogOut,
-  Settings,
   ShieldCheck,
   Webhook,
 } from "lucide-react";
@@ -31,7 +30,6 @@ const navSections = [
       { href: "/dashboard/pricing", label: "Grille tarifaire", icon: Calculator },
       { href: "/dashboard/assistants", label: "Assistant IA", icon: Bot },
       { href: "/dashboard/integrations", label: "Intégrations", icon: Webhook },
-      { href: "/dashboard/settings", label: "Paramètres", icon: Settings },
     ],
   },
 ];

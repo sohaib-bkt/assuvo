@@ -29,7 +29,11 @@ export class KnowledgeController {
   ) {}
 
   @Post('upload')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 10 * 1024 * 1024 },
+    }),
+  )
   @ApiConsumes('multipart/form-data')
   @ApiBody({
     schema: {
@@ -45,16 +49,24 @@ export class KnowledgeController {
   async upload(
     @CurrentOrg() orgId: string,
     @UploadedFile() file: Express.Multer.File,
-    @Query('sourceType') sourceType: string,
-    @Query('sourceUrl') sourceUrl?: string,
+    // The web client sends sourceType in the multipart body; the query string
+    // is kept for compatibility with scripted API calls.
+    @Body() body: { sourceType?: string; sourceUrl?: string },
+    @Query('sourceType') querySourceType?: string,
+    @Query('sourceUrl') querySourceUrl?: string,
   ): Promise<IngestResult> {
     if (!file) {
       throw new BadRequestException('FILE_REQUIRED');
     }
+    const sourceType = (body.sourceType ?? querySourceType ?? '').trim();
     if (!sourceType) {
       throw new BadRequestException('SOURCE_TYPE_REQUIRED');
     }
-    return this.ingestion.ingestDocument(orgId, file, sourceType, sourceUrl);
+    const allowed = ['PDF', 'MD', 'CSV', 'TEXT'];
+    if (!allowed.includes(sourceType.toUpperCase())) {
+      throw new BadRequestException('UNSUPPORTED_SOURCE_TYPE');
+    }
+    return this.ingestion.ingestDocument(orgId, file, sourceType, body.sourceUrl ?? querySourceUrl);
   }
 
   @Get()

@@ -12,6 +12,65 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 
+function maskKey(key: string | null | undefined): string {
+  if (!key) return "";
+  return `${key.slice(0, 8)}…${key.slice(-4)}`;
+}
+
+function StripeEditor({ org }: { org: OrganizationAdmin }) {
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [secretKey, setSecretKey] = useState(org.stripeSecretKey ?? "");
+  const [webhookSecret, setWebhookSecret] = useState(org.stripeWebhookSecret ?? "");
+
+  const save = useMutation({
+    mutationFn: (body: { stripeSecretKey: string; stripeWebhookSecret: string }) =>
+      api.patch(`/platform/organizations/${org.id}/stripe`, body),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "organizations"] });
+      toast.success("Stripe config updated");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  if (!open) {
+    return (
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+        {org.stripeSecretKey ? `Stripe (${maskKey(org.stripeSecretKey)})` : "Configurer Stripe"}
+      </Button>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      <Input
+        placeholder="sk_test_…"
+        value={secretKey}
+        onChange={(e) => setSecretKey(e.target.value)}
+        className="w-64"
+      />
+      <Input
+        placeholder="whsec_…"
+        value={webhookSecret}
+        onChange={(e) => setWebhookSecret(e.target.value)}
+        className="w-64"
+      />
+      <div className="flex gap-2">
+        <Button
+          size="sm"
+          disabled={save.isPending}
+          onClick={() => save.mutate({ stripeSecretKey: secretKey, stripeWebhookSecret: webhookSecret })}
+        >
+          Enregistrer
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
+          Fermer
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function AdminPanel() {
   const queryClient = useQueryClient();
 
@@ -63,6 +122,7 @@ export function AdminPanel() {
                     <th className="py-2 pr-4 font-medium">Twilio number</th>
                     <th className="py-2 pr-4 font-medium">Users / leads</th>
                     <th className="py-2 pr-4 font-medium">Pricing (AUTO)</th>
+                    <th className="py-2 pr-4 font-medium">Stripe (per-org)</th>
                     <th className="py-2 pr-4 font-medium">State</th>
                     <th className="py-2 font-medium">Action</th>
                   </tr>
@@ -79,6 +139,9 @@ export function AdminPanel() {
                         {org.pricingRules.find((r) => r.insuranceType === "AUTO")?.isActive
                           ? `${(org.pricingRules.find((r) => r.insuranceType === "AUTO")!.priceCents / 100).toFixed(2)} €`
                           : "—"}
+                      </td>
+                      <td className="py-2 pr-4">
+                        <StripeEditor org={org} />
                       </td>
                       <td className="py-2 pr-4">
                         <Badge variant={org.isActive ? "default" : "destructive"}>
@@ -113,6 +176,8 @@ function CreateOrganizationForm() {
   const [brokerPassword, setBrokerPassword] = useState("");
   const [twilioNumber, setTwilioNumber] = useState("");
   const [autoPriceCents, setAutoPriceCents] = useState("");
+  const [stripeSecretKey, setStripeSecretKey] = useState("");
+  const [stripeWebhookSecret, setStripeWebhookSecret] = useState("");
   const [apiKey, setApiKey] = useState<string | null>(null);
 
   const create = useMutation({
@@ -137,6 +202,8 @@ function CreateOrganizationForm() {
       brokerPassword: brokerPassword || undefined,
       twilioNumber: twilioNumber || undefined,
       autoPriceCents: parsedPrice,
+      stripeSecretKey: stripeSecretKey || undefined,
+      stripeWebhookSecret: stripeWebhookSecret || undefined,
     });
   }
 
@@ -168,6 +235,14 @@ function CreateOrganizationForm() {
           <div className="space-y-2">
             <Label htmlFor="price">AUTO price / year (EUR)</Label>
             <Input id="price" type="number" step="0.01" min="0" value={autoPriceCents} onChange={(e) => setAutoPriceCents(e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="stripe-key">Stripe secret key (optional)</Label>
+            <Input id="stripe-key" placeholder="sk_live_…" value={stripeSecretKey} onChange={(e) => setStripeSecretKey(e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="stripe-webhook">Stripe webhook secret (optional)</Label>
+            <Input id="stripe-webhook" placeholder="whsec_…" value={stripeWebhookSecret} onChange={(e) => setStripeWebhookSecret(e.target.value)} />
           </div>
           <div className="flex items-end">
             <Button type="submit" className="w-full" disabled={create.isPending}>

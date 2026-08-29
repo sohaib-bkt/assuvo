@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 export interface CreatePaymentLinkInput {
+  organizationId: string;
   amountCents: number;
   currency: string;
   description: string;
@@ -21,7 +22,7 @@ export class PaymentsNotConfiguredError extends Error {
 }
 
 export interface PaymentProvider {
-  createPaymentLink(input: CreatePaymentLinkInput): Promise<CreatedPaymentLink>;
+  createPaymentLink(input: CreatePaymentLinkInput, secretKey: string): Promise<CreatedPaymentLink>;
 }
 
 export const PAYMENT_PROVIDER = Symbol('PAYMENT_PROVIDER');
@@ -37,12 +38,7 @@ export class StripePaymentProvider implements PaymentProvider {
 
   constructor(private readonly config: ConfigService) {}
 
-  async createPaymentLink(input: CreatePaymentLinkInput): Promise<CreatedPaymentLink> {
-    const secretKey = this.config.get<string>('STRIPE_SECRET_KEY');
-    if (!secretKey) {
-      throw new PaymentsNotConfiguredError();
-    }
-
+  async createPaymentLink(input: CreatePaymentLinkInput, secretKey: string): Promise<CreatedPaymentLink> {
     const params = new URLSearchParams();
     params.set('line_items[0][quantity]', '1');
     params.set('line_items[0][price_data][currency]', input.currency.toLowerCase());

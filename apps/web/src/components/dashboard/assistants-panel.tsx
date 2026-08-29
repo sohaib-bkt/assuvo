@@ -1,22 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  Bot,
   FileText,
   Upload,
-  Download,
   Trash2,
-  Settings,
-  Phone,
-  Globe,
   CheckCircle,
   AlertCircle,
   Loader2,
   MessageSquare,
   Sparkles,
+  Settings,
+  Phone,
+  CreditCard,
 } from "lucide-react";
+import { toast } from "sonner";
 import { api, postForm } from "@/lib/api";
 import type { Organization } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -57,7 +56,12 @@ interface VapiSearchResult {
 interface AssistantConfig {
   vapiAssistantId?: string;
   twilioNumber?: string;
-  vapiWebhookUrl?: string;
+}
+
+interface OrgStripeConfig {
+  stripeConfigured: boolean;
+  stripeSecretKeyMasked?: string | null;
+  stripeWebhookSecretConfigured?: boolean;
 }
 
 export function AssistantsPanel() {
@@ -67,15 +71,12 @@ export function AssistantsPanel() {
   const [isTesting, setIsTesting] = useState(false);
   const [vapiAssistantId, setVapiAssistantId] = useState("");
   const [twilioNumber, setTwilioNumber] = useState("");
+  const [stripeSecretKey, setStripeSecretKey] = useState("");
+  const [stripeWebhookSecret, setStripeWebhookSecret] = useState("");
 
   const { data: org } = useQuery({
     queryKey: ["organization"],
     queryFn: () => api.get<Organization>("/organizations/me"),
-  });
-
-  const { data: docs = [], isLoading: docsLoading } = useQuery({
-    queryKey: ["knowledge-docs"],
-    queryFn: () => api.get<KnowledgeDoc[]>("/knowledge"),
   });
 
   const { data: assistantConfig } = useQuery({
@@ -83,10 +84,30 @@ export function AssistantsPanel() {
     queryFn: () => api.get<AssistantConfig>("/organizations/me/assistant-config"),
   });
 
+  const { data: stripeConfig } = useQuery({
+    queryKey: ["org-stripe-config"],
+    queryFn: () => api.get<OrgStripeConfig>("/organizations/me/stripe"),
+  });
+
+  useEffect(() => {
+    if (assistantConfig) {
+      setVapiAssistantId(assistantConfig.vapiAssistantId ?? "");
+      setTwilioNumber(assistantConfig.twilioNumber ?? "");
+    }
+  }, [assistantConfig]);
+
+  const { data: docs = [], isLoading: docsLoading } = useQuery({
+    queryKey: ["knowledge-docs"],
+    queryFn: () => api.get<KnowledgeDoc[]>("/knowledge"),
+  });
+
   const uploadMutation = useMutation({
     mutationFn: (formData: FormData) => postForm("/knowledge/upload", formData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["knowledge-docs"] });
+    },
+    onError: (error: Error) => {
+      toast.error(`Échec de l'ajout du document: ${error.message}`);
     },
   });
 
@@ -94,14 +115,6 @@ export function AssistantsPanel() {
     mutationFn: (docId: string) => api.delete(`/knowledge/${docId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["knowledge-docs"] });
-    },
-  });
-
-  const saveAssistantConfigMutation = useMutation({
-    mutationFn: (config: Partial<AssistantConfig>) =>
-      api.patch("/organizations/me/assistant-config", config),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["assistant-config"] });
     },
   });
 
@@ -119,6 +132,26 @@ export function AssistantsPanel() {
     onError: () => {
       setIsTesting(false);
     },
+  });
+
+  const saveAssistantConfigMutation = useMutation({
+    mutationFn: (config: Partial<AssistantConfig>) =>
+      api.patch("/organizations/me/assistant-config", config),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["assistant-config"] });
+      toast.success("Configuration de l'assistant enregistrée");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const saveStripeConfigMutation = useMutation({
+    mutationFn: (config: { stripeSecretKey?: string; stripeWebhookSecret?: string }) =>
+      api.patch("/organizations/me/stripe", config),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["org-stripe-config"] });
+      toast.success("Configuration Stripe enregistrée");
+    },
+    onError: (error: Error) => toast.error(error.message),
   });
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -165,132 +198,33 @@ export function AssistantsPanel() {
         <div>
           <h1 className="text-2xl font-bold">Assistant IA & Base de connaissances</h1>
           <p className="text-muted-foreground">
-            Configurez votre assistant vocal, gérez la base de connaissances et testez la recherche.
+            Assistant vocal SaaS géré par la plateforme. Gérez vos documents, testez la recherche
+            et l'isolation par organisation.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Badge className="bg-primary/10 text-primary" variant="outline">
             <Sparkles className="mr-1 h-3 w-3" />
-            Sprint 10 RAG
+            SaaS · Isolation par organisation
           </Badge>
         </div>
       </div>
 
-      <Tabs defaultValue="config" className="space-y-4">
+      <Tabs defaultValue="knowledge" className="space-y-4">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="config">
-            <Settings className="mr-2 h-4 w-4" />
-            Configuration
-          </TabsTrigger>
           <TabsTrigger value="knowledge">
             <FileText className="mr-2 h-4 w-4" />
             Base de connaissances
+          </TabsTrigger>
+          <TabsTrigger value="configuration">
+            <Settings className="mr-2 h-4 w-4" />
+            Configuration
           </TabsTrigger>
           <TabsTrigger value="test">
             <MessageSquare className="mr-2 h-4 w-4" />
             Test & Débogage
           </TabsTrigger>
         </TabsList>
-
-        <TabsContent value="config" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Bot className="h-5 w-5" />
-                Assistant Vapi
-              </CardTitle>
-              <CardDescription>
-                L'ID de votre assistant Vapi. Les appels sortants et le webhook utiliseront cet assistant.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="vapi-assistant-id">Vapi Assistant ID</Label>
-                <Input
-                  id="vapi-assistant-id"
-                  placeholder="asst_xxxxxxxxxxxxxxxx"
-                  value={vapiAssistantId || assistantConfig?.vapiAssistantId || ""}
-                  onChange={(e) => setVapiAssistantId(e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Trouvez cet ID dans votre dashboard Vapi → Assistants → votre assistant → URL ou paramètres.
-                </p>
-              </div>
-              <Button
-                onClick={() =>
-                  saveAssistantConfigMutation.mutate({ vapiAssistantId: vapiAssistantId })
-                }
-                disabled={saveAssistantConfigMutation.isPending}
-              >
-                {saveAssistantConfigMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Enregistrement…
-                  </>
-                ) : (
-                  "Enregistrer l'Assistant ID"
-                )}
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Phone className="h-5 w-5" />
-                Numéro Twilio (appels sortants)
-              </CardTitle>
-              <CardDescription>
-                Numéro français utilisé pour les appels de qualification sortants.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="twilio-number">Numéro Twilio (format E.164)</Label>
-                <Input
-                  id="twilio-number"
-                  placeholder="+33939202236"
-                  value={twilioNumber || assistantConfig?.twilioNumber || ""}
-                  onChange={(e) => setTwilioNumber(e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Format E.164 : +33XXXXXXXXX. Doit être vérifié dans votre console Twilio.
-                </p>
-              </div>
-              <Button
-                variant="outline"
-                onClick={() =>
-                  saveAssistantConfigMutation.mutate({ twilioNumber: twilioNumber })
-                }
-                disabled={saveAssistantConfigMutation.isPending}
-              >
-                Enregistrer le numéro
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Globe className="h-5 w-5" />
-                Webhook Vapi
-              </CardTitle>
-              <CardDescription>
-                URL de webhook pour recevoir les événements d'appel de Vapi.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <Input
-                readOnly
-                value={`${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3001"}/api/voice/vapi-webhook`}
-                className="bg-muted"
-              />
-              <p className="text-xs text-muted-foreground">
-                Configurez cette URL dans Vapi → Assistants → votre assistant → Webhooks → Call Ended / Function Call.
-              </p>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
         <TabsContent value="knowledge" className="space-y-6">
           <Card>
@@ -391,6 +325,135 @@ export function AssistantsPanel() {
           )}
         </TabsContent>
 
+        <TabsContent value="configuration" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Phone className="h-5 w-5" />
+                Assistant vocal (Vapi)
+              </CardTitle>
+              <CardDescription>
+                Configuration de votre organisation : l'assistant IA utilise cet ID et ce numéro
+                d'appelant pendant les appels vers vos prospects. Propre à votre organisation.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="config-assistant-id">Vapi Assistant ID</Label>
+                <Input
+                  id="config-assistant-id"
+                  placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                  value={vapiAssistantId}
+                  onChange={(e) => setVapiAssistantId(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Trouvez cet ID dans votre dashboard Vapi → Assistants → votre assistant.
+                  Laissez vide pour utiliser l'assistant par défaut de la plateforme.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="config-caller-number">Numéro d'appelant (Vapi caller number ID)</Label>
+                <Input
+                  id="config-caller-number"
+                  placeholder="+33XXXXXXXXX ou ID du numéro Vapi"
+                  value={twilioNumber}
+                  onChange={(e) => setTwilioNumber(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Le numéro depuis lequel l'assistant appelle vos prospects.
+                </p>
+              </div>
+              <Button
+                onClick={() =>
+                  saveAssistantConfigMutation.mutate({
+                    vapiAssistantId: vapiAssistantId.trim() || undefined,
+                    twilioNumber: twilioNumber.trim() || undefined,
+                  })
+                }
+                disabled={saveAssistantConfigMutation.isPending}
+              >
+                {saveAssistantConfigMutation.isPending ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Enregistrement…
+                  </>
+                ) : (
+                  "Enregistrer l'assistant"
+                )}
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-5 w-5" />
+                Paiement Stripe
+              </CardTitle>
+              <CardDescription>
+                Clés Stripe de votre organisation. Les liens de paiement des prospects utilisent
+                ces clés (sinon la clé par défaut de la plateforme).
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center gap-2">
+                Status:{" "}
+                {stripeConfig?.stripeConfigured ? (
+                  <Badge className="bg-emerald-100 text-emerald-800">
+                    Configuré ({stripeConfig?.stripeSecretKeyMasked})
+                  </Badge>
+                ) : (
+                  <Badge variant="secondary">Non configuré — clé plateforme utilisée</Badge>
+                )}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="config-stripe-key">Stripe secret key (sk_live_… / sk_test_…)</Label>
+                <Input
+                  id="config-stripe-key"
+                  type="password"
+                  placeholder="sk_live_…"
+                  value={stripeSecretKey}
+                  onChange={(e) => setStripeSecretKey(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Ne laissez vide que si vous souhaitez effacer la clé de l'organisation.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="config-stripe-webhook">Stripe webhook secret (whsec_…)</Label>
+                <Input
+                  id="config-stripe-webhook"
+                  type="password"
+                  placeholder="whsec_…"
+                  value={stripeWebhookSecret}
+                  onChange={(e) => setStripeWebhookSecret(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Endpoint webhook : https://api.assuvo.online/api/webhooks/stripe
+                </p>
+              </div>
+              <Button
+                onClick={() =>
+                  saveStripeConfigMutation.mutate({
+                    stripeSecretKey: stripeSecretKey.trim() || undefined,
+                    stripeWebhookSecret: stripeWebhookSecret.trim() || undefined,
+                  })
+                }
+                disabled={saveStripeConfigMutation.isPending}
+              >
+                {saveStripeConfigMutation.isPending ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Enregistrement…
+                  </>
+                ) : (
+                  "Enregistrer Stripe"
+                )}
+              </Button>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="test" className="space-y-6">
           <Card>
             <CardHeader>
@@ -463,20 +526,20 @@ export function AssistantsPanel() {
             </CardHeader>
             <CardContent className="space-y-3">
               <ChecklistItem
-                label="Vapi Assistant ID configuré"
-                done={!!(assistantConfig?.vapiAssistantId || vapiAssistantId)}
-              />
-              <ChecklistItem
-                label="Numéro Twilio vérifié et configuré"
-                done={!!(assistantConfig?.twilioNumber || twilioNumber)}
-              />
-              <ChecklistItem
-                label="Webhook Vapi pointant vers /api/voice/vapi-webhook"
+                label="Assistant IA géré par la plateforme (SaaS)"
                 done={true}
               />
               <ChecklistItem
-                label="Pinecone index créé (dimension 1024, cosine)"
+                label="Base de connaissances isolée par organisation"
                 done={true}
+              />
+              <ChecklistItem
+                label="Assistant IA configuré pour cette organisation"
+                done={Boolean(assistantConfig?.vapiAssistantId)}
+              />
+              <ChecklistItem
+                label="Stripe configuré pour cette organisation"
+                done={Boolean(stripeConfig?.stripeConfigured)}
               />
               <ChecklistItem
                 label="Documents indexés dans la base de connaissances"

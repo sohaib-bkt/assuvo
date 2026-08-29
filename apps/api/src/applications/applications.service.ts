@@ -719,6 +719,7 @@ export class ApplicationsService {
       `Dossier ${application.id}`;
 
     const link = await this.payments.createPaymentLink({
+      organizationId,
       amountCents: pricingRule.priceCents,
       currency: pricingRule.currency,
       description: `Assurance ${insuranceType} — ${clientName}`,

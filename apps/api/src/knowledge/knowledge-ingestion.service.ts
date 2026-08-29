@@ -67,10 +67,22 @@ export class KnowledgeIngestionService {
       },
     });
 
-    const text = await this.extractText(file, sourceType);
-    const chunks = this.chunkText(text);
-    
+    let chunks: string[] = [];
+
     try {
+      const text = await this.extractText(file, sourceType);
+      chunks = this.chunkText(text);
+
+      if (chunks.length === 0) {
+        const msg = 'DOCUMENT_EMPTY_OR_TOO_SHORT';
+        await this.prisma.knowledgeDoc.update({
+          where: { id: doc.id },
+          data: { status: 'FAILED', error: msg },
+        });
+        this.logger.warn(`[knowledge] doc=${doc.id} empty or too short, not indexed`);
+        return { docId: doc.id, chunksCreated: 0, status: 'FAILED', error: msg };
+      }
+
       let created = 0;
       const vectors: Array<{ id: string; values: number[]; metadata: Record<string, unknown> }> = [];
 
@@ -148,10 +160,30 @@ export class KnowledgeIngestionService {
     }
 
     if (type === 'PDF') {
+      // pdf-parse v2 exports a PDFParse class (getText on an instance);
+      // pdf-parse v1 exported a callable function directly. Support both.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const pdfParse = require('pdf-parse');
-      const data = await pdfParse(buffer);
-      return data.text;
+      const loaded = require('pdf-parse') as unknown;
+      const pdfParseModule = loaded as {
+        PDFParse?: new (
+          data: Uint8Array,
+        ) => { getText(): Promise<{ text: string }>; destroy?: () => Promise<void> };
+        (data: Buffer): Promise<{ text: string }>;
+      };
+
+      const PDFParseClass = pdfParseModule.PDFParse;
+      if (PDFParseClass) {
+        const parser = new PDFParseClass(new Uint8Array(buffer));
+        try {
+          const data = await parser.getText();
+          return data.text ?? '';
+        } finally {
+          await parser.destroy?.().catch(() => undefined);
+        }
+      }
+
+      const data = await pdfParseModule(buffer);
+      return data.text ?? '';
     }
 
     // Fallback: try as text

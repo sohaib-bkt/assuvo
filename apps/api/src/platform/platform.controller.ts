@@ -8,6 +8,7 @@ import { PlatformService } from './platform.service';
 import {
   CreateOrganizationDto,
   UpdateOrganizationActiveDto,
+  UpdateOrganizationStripeDto,
   UpdateOrganizationVoiceDto,
 } from './dto/organization.dto';
 
@@ -36,5 +37,10 @@ export class PlatformOrganizationsController {
   @Patch(':id/voice')
   updateVoice(@Param('id') id: string, @Body() dto: UpdateOrganizationVoiceDto) {
     return this.platformService.updateVoice(id, dto);
+  }
+
+  @Patch(':id/stripe')
+  updateStripe(@Param('id') id: string, @Body() dto: UpdateOrganizationStripeDto) {
+    return this.platformService.updateStripe(id, dto);
   }
 }

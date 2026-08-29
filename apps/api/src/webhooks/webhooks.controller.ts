@@ -298,6 +298,8 @@ export class WebhooksController {
         // Fall through to metadata-based resolution.
       }
     }
-    return String(tool.metadata.organizationId ?? body.organizationId ?? '');
+    return String(
+      tool.metadata.organizationId ?? body.metadata?.organizationId ?? '',
+    );
   }
 }

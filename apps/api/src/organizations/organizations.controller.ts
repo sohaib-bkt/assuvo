@@ -4,7 +4,7 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthenticatedUser } from '../common/types/authenticated-user';
 import { OrganizationsService } from './organizations.service';
-import { UpdateOrganizationVoiceDto } from '../platform/dto/organization.dto';
+import { UpdateOrganizationStripeDto, UpdateOrganizationVoiceDto } from '../platform/dto/organization.dto';
 import { UpdateAssistantConfigDto } from './dto/assistant-config.dto';
 
 @ApiTags('organizations')
@@ -34,5 +34,15 @@ export class OrganizationsController {
   @Patch('me/voice')
   updateVoice(@CurrentUser() user: AuthenticatedUser, @Body() dto: UpdateOrganizationVoiceDto) {
     return this.organizationsService.updateVoice(user.organizationId, dto);
+  }
+
+  @Get('me/stripe')
+  getStripe(@CurrentUser() user: AuthenticatedUser) {
+    return this.organizationsService.getStripe(user.organizationId);
+  }
+
+  @Patch('me/stripe')
+  updateStripe(@CurrentUser() user: AuthenticatedUser, @Body() dto: UpdateOrganizationStripeDto) {
+    return this.organizationsService.updateStripe(user.organizationId, dto);
   }
 }
