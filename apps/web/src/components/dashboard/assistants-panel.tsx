@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   FileText,
@@ -66,6 +66,7 @@ interface OrgStripeConfig {
 
 export function AssistantsPanel() {
   const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [testQuestion, setTestQuestion] = useState("");
   const [testResult, setTestResult] = useState<VapiSearchResult | null>(null);
   const [isTesting, setIsTesting] = useState(false);
@@ -242,19 +243,15 @@ export function AssistantsPanel() {
                 <Input
                   type="file"
                   id="file-upload"
+                  ref={fileInputRef}
                   accept=".pdf,.md,.csv,.txt"
                   onChange={handleFileUpload}
                   className="hidden"
                 />
-                <Label
-                  htmlFor="file-upload"
-                  className="cursor-pointer"
-                >
-                  <Button>
-                    <Upload className="mr-2 h-4 w-4" />
-                    Ajouter un document
-                  </Button>
-                </Label>
+                <Button onClick={() => fileInputRef.current?.click()}>
+                  <Upload className="mr-2 h-4 w-4" />
+                  Ajouter un document
+                </Button>
               </div>
             </CardHeader>
             <CardContent>
