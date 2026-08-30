@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { PrismaService } from '../prisma/prisma.service';
 
 export type DeliveryStatus = 'sent' | 'skipped' | 'failed';
 
@@ -13,6 +14,13 @@ interface SendSecureLinkInput {
   email?: string | null;
   link: string;
   expiresAt: Date;
+  organizationId?: string;
+}
+
+interface OrgNotificationConfig {
+  resendApiKey?: string | null;
+  resendFrom?: string | null;
+  twilioSmsFrom?: string | null;
 }
 
 /**
@@ -28,14 +36,37 @@ interface SendSecureLinkInput {
 export class NotificationsService {
   private readonly logger = new Logger(NotificationsService.name);
 
-  constructor(private readonly config: ConfigService) {}
+  constructor(
+    private readonly config: ConfigService,
+    private readonly prisma: PrismaService,
+  ) {}
+
+  /**
+   * Resolves an organization's notification config, falling back to the
+   * platform-wide env values for any unset field.
+   */
+  private async loadOrgConfig(organizationId?: string): Promise<OrgNotificationConfig> {
+    if (!organizationId) {
+      return {};
+    }
+    try {
+      const org = this.prisma.organization.findUnique({
+        where: { id: organizationId },
+        select: { resendApiKey: true, resendFrom: true, twilioSmsFrom: true },
+      });
+    return (await org) ?? {};
+    } catch {
+      return {};
+    }
+  }
 
   async sendSecureLink(input: SendSecureLinkInput): Promise<SecureLinkDeliveryResult> {
     const message = this.buildMessage(input.link, input.expiresAt);
+    const orgConfig = await this.loadOrgConfig(input.organizationId);
 
     const [sms, email] = await Promise.all([
-      input.phone ? this.sendSms(input.phone, message) : Promise.resolve<DeliveryStatus>('skipped'),
-      input.email ? this.sendEmail(input.email, message) : Promise.resolve<DeliveryStatus>('skipped'),
+      input.phone ? this.sendSms(input.phone, message, orgConfig) : Promise.resolve<DeliveryStatus>('skipped'),
+      input.email ? this.sendEmail(input.email, message, orgConfig) : Promise.resolve<DeliveryStatus>('skipped'),
     ]);
 
     return { sms, email };
@@ -56,8 +87,10 @@ export class NotificationsService {
     organizationName: string;
     fileName: string;
     contentBase64: string;
+    organizationId?: string;
   }): Promise<DeliveryStatus> {
-    const apiKey = this.config.get<string>('RESEND_API_KEY');
+    const orgConfig = await this.loadOrgConfig(input.organizationId);
+    const apiKey = orgConfig.resendApiKey ?? this.config.get<string>('RESEND_API_KEY');
     if (!apiKey) {
       this.logger.warn('[notifications] Resend not configured, skipping contract email');
       return 'skipped';
@@ -71,7 +104,10 @@ export class NotificationsService {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: this.config.get<string>('RESEND_FROM') ?? 'Assuvo <onboarding@resend.dev>',
+          from:
+            orgConfig.resendFrom ??
+            this.config.get<string>('RESEND_FROM') ??
+            'Assuvo <onboarding@resend.dev>',
           to: input.to,
           subject: `Votre contrat d'assurance — ${input.organizationName}`,
           text:
@@ -110,11 +146,13 @@ export class NotificationsService {
     email?: string | null;
     subject: string;
     body: string;
+    organizationId?: string;
   }): Promise<{ sms: DeliveryStatus; email: DeliveryStatus }> {
+    const orgConfig = await this.loadOrgConfig(input.organizationId);
     const [sms, email] = await Promise.all([
-      input.phone ? this.sendSms(input.phone, input.body) : Promise.resolve<DeliveryStatus>('skipped'),
+      input.phone ? this.sendSms(input.phone, input.body, orgConfig) : Promise.resolve<DeliveryStatus>('skipped'),
       input.email
-        ? this.sendEmailTo(input.email, input.subject, input.body)
+        ? this.sendEmailTo(input.email, input.subject, input.body, orgConfig)
         : Promise.resolve<DeliveryStatus>('skipped'),
     ]);
     return { sms, email };
@@ -131,6 +169,7 @@ export class NotificationsService {
     clientName: string;
     organizationName: string;
     amount: string;
+    organizationId?: string;
   }): Promise<{ sms: DeliveryStatus; email: DeliveryStatus }> {
     const message =
       `Bonjour ${input.clientName},\n\n` +
@@ -138,19 +177,20 @@ export class NotificationsService {
       `via ce lien de paiement sécurisé :\n${input.paymentUrl}\n\n` +
       `Bien cordialement,\n${input.organizationName}`;
 
+    const orgConfig = await this.loadOrgConfig(input.organizationId);
     const [sms, email] = await Promise.all([
-      input.phone ? this.sendSms(input.phone, message) : Promise.resolve<DeliveryStatus>('skipped'),
+      input.phone ? this.sendSms(input.phone, message, orgConfig) : Promise.resolve<DeliveryStatus>('skipped'),
       input.email
-        ? this.sendEmailTo(input.email, `Lien de paiement — ${input.organizationName}`, message)
+        ? this.sendEmailTo(input.email, `Lien de paiement — ${input.organizationName}`, message, orgConfig)
         : Promise.resolve<DeliveryStatus>('skipped'),
     ]);
     return { sms, email };
   }
 
-  private async sendSms(to: string, body: string): Promise<DeliveryStatus> {
+  private async sendSms(to: string, body: string, orgConfig: OrgNotificationConfig = {}): Promise<DeliveryStatus> {
     const sid = this.config.get<string>('TWILIO_ACCOUNT_SID');
     const token = this.config.get<string>('TWILIO_AUTH_TOKEN');
-    const from = this.config.get<string>('TWILIO_SMS_FROM');
+    const from = orgConfig.twilioSmsFrom ?? this.config.get<string>('TWILIO_SMS_FROM');
 
     if (!sid || !token || !from) {
       this.logger.warn('[notifications] Twilio SMS not configured, skipping SMS');
@@ -182,16 +222,17 @@ export class NotificationsService {
     }
   }
 
-  private async sendEmail(to: string, message: string): Promise<DeliveryStatus> {
-    return this.sendEmailTo(to, 'Votre lien sécurisé Assuvo', message);
+  private async sendEmail(to: string, message: string, orgConfig: OrgNotificationConfig = {}): Promise<DeliveryStatus> {
+    return this.sendEmailTo(to, 'Votre lien sécurisé Assuvo', message, orgConfig);
   }
 
   private async sendEmailTo(
     to: string,
     subject: string,
     message: string,
+    orgConfig: OrgNotificationConfig = {},
   ): Promise<DeliveryStatus> {
-    const apiKey = this.config.get<string>('RESEND_API_KEY');
+    const apiKey = orgConfig.resendApiKey ?? this.config.get<string>('RESEND_API_KEY');
     if (!apiKey) {
       this.logger.warn('[notifications] Resend not configured, skipping email');
       return 'skipped';
@@ -205,7 +246,10 @@ export class NotificationsService {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: this.config.get<string>('RESEND_FROM') ?? 'Assuvo <onboarding@resend.dev>',
+          from:
+            orgConfig.resendFrom ??
+            this.config.get<string>('RESEND_FROM') ??
+            'Assuvo <onboarding@resend.dev>',
           to,
           subject,
           text: message,

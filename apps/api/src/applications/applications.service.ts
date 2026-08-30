@@ -254,6 +254,7 @@ export class ApplicationsService {
       email: lead.email,
       link,
       expiresAt,
+      organizationId: application.organizationId,
     });
 
     this.logger.log(
@@ -749,6 +750,7 @@ export class ApplicationsService {
         style: 'currency',
         currency: pricingRule.currency,
       }).format(pricingRule.priceCents / 100),
+      organizationId,
     });
     this.logger.log(
       `[payments] payment link ref=${link.ref} delivery=sms:${delivery.sms},email:${delivery.email}`,
@@ -839,6 +841,7 @@ export class ApplicationsService {
       organizationName: application.organization.name,
       fileName: file.originalname,
       contentBase64: file.buffer.toString('base64'),
+      organizationId,
     });
 
     await this.audit.log({

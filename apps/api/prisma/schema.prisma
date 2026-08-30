@@ -126,6 +126,11 @@ model Organization {
   // STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET env values are used instead.
   stripeSecretKey    String?
   stripeWebhookSecret String?
+  // Per-organization notifications configuration. When null, the platform-wide
+  // RESEND_API_KEY / RESEND_FROM / TWILIO_SMS_FROM env values are used instead.
+  resendApiKey  String?
+  resendFrom    String?
+  twilioSmsFrom String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 

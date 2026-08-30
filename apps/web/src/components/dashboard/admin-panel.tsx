@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import Link from "next/link";
+import { Settings } from "lucide-react";
 import { api } from "@/lib/api";
 import type { OrganizationAdmin } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
@@ -15,60 +17,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 function maskKey(key: string | null | undefined): string {
   if (!key) return "";
   return `${key.slice(0, 8)}…${key.slice(-4)}`;
-}
-
-function StripeEditor({ org }: { org: OrganizationAdmin }) {
-  const queryClient = useQueryClient();
-  const [open, setOpen] = useState(false);
-  const [secretKey, setSecretKey] = useState(org.stripeSecretKey ?? "");
-  const [webhookSecret, setWebhookSecret] = useState(org.stripeWebhookSecret ?? "");
-
-  const save = useMutation({
-    mutationFn: (body: { stripeSecretKey: string; stripeWebhookSecret: string }) =>
-      api.patch(`/platform/organizations/${org.id}/stripe`, body),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin", "organizations"] });
-      toast.success("Stripe config updated");
-    },
-    onError: (error: Error) => toast.error(error.message),
-  });
-
-  if (!open) {
-    return (
-      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-        {org.stripeSecretKey ? `Stripe (${maskKey(org.stripeSecretKey)})` : "Configurer Stripe"}
-      </Button>
-    );
-  }
-
-  return (
-    <div className="space-y-2">
-      <Input
-        placeholder="sk_test_…"
-        value={secretKey}
-        onChange={(e) => setSecretKey(e.target.value)}
-        className="w-64"
-      />
-      <Input
-        placeholder="whsec_…"
-        value={webhookSecret}
-        onChange={(e) => setWebhookSecret(e.target.value)}
-        className="w-64"
-      />
-      <div className="flex gap-2">
-        <Button
-          size="sm"
-          disabled={save.isPending}
-          onClick={() => save.mutate({ stripeSecretKey: secretKey, stripeWebhookSecret: webhookSecret })}
-        >
-          Enregistrer
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
-          Fermer
-        </Button>
-      </div>
-    </div>
-  );
 }
 
 export function AdminPanel() {
@@ -121,8 +69,8 @@ export function AdminPanel() {
                     <th className="py-2 pr-4 font-medium">Name</th>
                     <th className="py-2 pr-4 font-medium">Twilio number</th>
                     <th className="py-2 pr-4 font-medium">Users / leads</th>
+                    <th className="py-2 pr-4 font-medium">Persistées (config)</th>
                     <th className="py-2 pr-4 font-medium">Pricing (AUTO)</th>
-                    <th className="py-2 pr-4 font-medium">Stripe (per-org)</th>
                     <th className="py-2 pr-4 font-medium">State</th>
                     <th className="py-2 font-medium">Action</th>
                   </tr>
@@ -141,7 +89,19 @@ export function AdminPanel() {
                           : "—"}
                       </td>
                       <td className="py-2 pr-4">
-                        <StripeEditor org={org} />
+                        <div className="flex flex-col gap-1">
+                          {org.stripeConfigured ? (
+                            <Badge variant="outline" className="w-fit">Stripe ({org.stripeSecretKeyMasked})</Badge>
+                          ) : (
+                            <Badge variant="secondary" className="w-fit">Stripe —</Badge>
+                          )}
+                          {org.resendConfigured ? (
+                            <Badge variant="outline" className="w-fit">Email résolu</Badge>
+                          ) : null}
+                          {org.vapiAssistantId ? (
+                            <Badge variant="outline" className="w-fit">Assistant IA</Badge>
+                          ) : null}
+                        </div>
                       </td>
                       <td className="py-2 pr-4">
                         <Badge variant={org.isActive ? "default" : "destructive"}>
@@ -149,13 +109,21 @@ export function AdminPanel() {
                         </Badge>
                       </td>
                       <td className="py-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => toggleActive.mutate({ id: org.id, isActive: !org.isActive })}
-                        >
-                          {org.isActive ? "Suspend" : "Activate"}
-                        </Button>
+                        <div className="flex gap-2">
+                          <Link href={`/dashboard/admin/organizations/${org.id}`}>
+                            <Button variant="outline" size="sm">
+                              <Settings className="mr-1 h-3 w-3" />
+                              Configuration
+                            </Button>
+                          </Link>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => toggleActive.mutate({ id: org.id, isActive: !org.isActive })}
+                          >
+                            {org.isActive ? "Suspend" : "Activate"}
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -178,6 +146,10 @@ function CreateOrganizationForm() {
   const [autoPriceCents, setAutoPriceCents] = useState("");
   const [stripeSecretKey, setStripeSecretKey] = useState("");
   const [stripeWebhookSecret, setStripeWebhookSecret] = useState("");
+  const [vapiAssistantId, setVapiAssistantId] = useState("");
+  const [resendApiKey, setResendApiKey] = useState("");
+  const [resendFrom, setResendFrom] = useState("");
+  const [twilioSmsFrom, setTwilioSmsFrom] = useState("");
   const [apiKey, setApiKey] = useState<string | null>(null);
 
   const create = useMutation({
@@ -204,6 +176,10 @@ function CreateOrganizationForm() {
       autoPriceCents: parsedPrice,
       stripeSecretKey: stripeSecretKey || undefined,
       stripeWebhookSecret: stripeWebhookSecret || undefined,
+      vapiAssistantId: vapiAssistantId || undefined,
+      resendApiKey: resendApiKey || undefined,
+      resendFrom: resendFrom || undefined,
+      twilioSmsFrom: twilioSmsFrom || undefined,
     });
   }
 
@@ -229,20 +205,36 @@ function CreateOrganizationForm() {
             <Input id="broker-password" type="password" value={brokerPassword} onChange={(e) => setBrokerPassword(e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="twilio">Vapi caller number ID</Label>
-            <Input id="twilio" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value={twilioNumber} onChange={(e) => setTwilioNumber(e.target.value)} />
+            <Label htmlFor="org-twilio">Vapi caller number ID</Label>
+            <Input id="org-twilio" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value={twilioNumber} onChange={(e) => setTwilioNumber(e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="price">AUTO price / year (EUR)</Label>
-            <Input id="price" type="number" step="0.01" min="0" value={autoPriceCents} onChange={(e) => setAutoPriceCents(e.target.value)} />
+            <Label htmlFor="org-vapi">Vapi Assistant ID</Label>
+            <Input id="org-vapi" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value={vapiAssistantId} onChange={(e) => setVapiAssistantId(e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="stripe-key">Stripe secret key (optional)</Label>
-            <Input id="stripe-key" placeholder="sk_live_…" value={stripeSecretKey} onChange={(e) => setStripeSecretKey(e.target.value)} />
+            <Label htmlFor="org-price">AUTO price / year (EUR)</Label>
+            <Input id="org-price" type="number" step="0.01" min="0" value={autoPriceCents} onChange={(e) => setAutoPriceCents(e.target.value)} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="stripe-webhook">Stripe webhook secret (optional)</Label>
-            <Input id="stripe-webhook" placeholder="whsec_…" value={stripeWebhookSecret} onChange={(e) => setStripeWebhookSecret(e.target.value)} />
+            <Label htmlFor="org-stripe-key">Stripe secret key (optional)</Label>
+            <Input id="org-stripe-key" type="password" placeholder="sk_live_…" value={stripeSecretKey} onChange={(e) => setStripeSecretKey(e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="org-stripe-webhook">Stripe webhook secret (optional)</Label>
+            <Input id="org-stripe-webhook" type="password" placeholder="whsec_…" value={stripeWebhookSecret} onChange={(e) => setStripeWebhookSecret(e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="org-resend-key">Resend API key (optional)</Label>
+            <Input id="org-resend-key" type="password" placeholder="re_…" value={resendApiKey} onChange={(e) => setResendApiKey(e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="org-resend-from">Resend from (optional)</Label>
+            <Input id="org-resend-from" placeholder="Assuvo <noreply@…>" value={resendFrom} onChange={(e) => setResendFrom(e.target.value)} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="org-sms-from">Twilio SMS from (optional)</Label>
+            <Input id="org-sms-from" placeholder="+33XXXXXXXXX" value={twilioSmsFrom} onChange={(e) => setTwilioSmsFrom(e.target.value)} />
           </div>
           <div className="flex items-end">
             <Button type="submit" className="w-full" disabled={create.isPending}>

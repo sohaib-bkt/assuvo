@@ -6,6 +6,7 @@ import { UserRole } from '../generated/prisma/client';
 import {
   CreateOrganizationDto,
   UpdateOrganizationActiveDto,
+  UpdateOrganizationConfigDto,
   UpdateOrganizationStripeDto,
   UpdateOrganizationVoiceDto,
 } from './dto/organization.dto';
@@ -18,7 +19,7 @@ export class PlatformService {
   ) {}
 
   async listOrganizations() {
-    return this.prisma.organization.findMany({
+    const organizations = await this.prisma.organization.findMany({
       orderBy: { createdAt: 'desc' },
       include: {
         _count: { select: { users: true, leads: true, clients: true, applications: true } },
@@ -26,6 +27,100 @@ export class PlatformService {
         pricingRules: { select: { insuranceType: true, priceCents: true, isActive: true } },
       },
     });
+    return organizations.map((org) => this.toAdminSummary(org));
+  }
+
+  private toAdminSummary(
+    org: {
+      id: string;
+      name: string;
+      isActive: boolean;
+      twilioNumber: string | null;
+      vapiAssistantId: string | null;
+      stripeSecretKey: string | null;
+      stripeWebhookSecret: string | null;
+      resendApiKey: string | null;
+      resendFrom: string | null;
+      twilioSmsFrom: string | null;
+      createdAt: Date;
+      updatedAt: Date;
+      _count?: { users: number; leads: number; clients: number; applications: number };
+      users?: { id: string; email: string; role: string; isActive: boolean }[];
+      pricingRules?: { insuranceType: string; priceCents: number; isActive: boolean }[];
+    },
+  ) {
+    return {
+      id: org.id,
+      name: org.name,
+      isActive: org.isActive,
+      twilioNumber: org.twilioNumber,
+      vapiAssistantId: org.vapiAssistantId,
+      resendFrom: org.resendFrom,
+      twilioSmsFrom: org.twilioSmsFrom,
+      stripeConfigured: Boolean(org.stripeSecretKey?.trim()),
+      stripeSecretKeyMasked: org.stripeSecretKey ? this.maskKey(org.stripeSecretKey) : null,
+      stripeWebhookSecretConfigured: Boolean(org.stripeWebhookSecret?.trim()),
+      resendConfigured: Boolean(org.resendApiKey?.trim()),
+      createdAt: org.createdAt,
+      updatedAt: org.updatedAt,
+      _count: org._count ?? { users: 0, leads: 0, clients: 0, applications: 0 },
+      users: org.users ?? [],
+      pricingRules: org.pricingRules ?? [],
+    };
+  }
+
+  private maskKey(key: string): string {
+    if (key.length <= 12) {
+      return `${key.slice(0, 4)}…`;
+    }
+    return `${key.slice(0, 8)}…${key.slice(-4)}`;
+  }
+
+  async getConfig(id: string) {
+    const org = await this.prisma.organization.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        name: true,
+        twilioNumber: true,
+        vapiAssistantId: true,
+        stripeSecretKey: true,
+        stripeWebhookSecret: true,
+        resendApiKey: true,
+        resendFrom: true,
+        twilioSmsFrom: true,
+      },
+    });
+    if (!org) {
+      throw new ConflictException('ORGANIZATION_NOT_FOUND');
+    }
+    return {
+      id: org.id,
+      name: org.name,
+      twilioNumber: org.twilioNumber,
+      vapiAssistantId: org.vapiAssistantId,
+      resendFrom: org.resendFrom,
+      twilioSmsFrom: org.twilioSmsFrom,
+      stripeConfigured: Boolean(org.stripeSecretKey?.trim()),
+      stripeSecretKeyMasked: org.stripeSecretKey ? this.maskKey(org.stripeSecretKey) : null,
+      stripeWebhookSecretConfigured: Boolean(org.stripeWebhookSecret?.trim()),
+      resendConfigured: Boolean(org.resendApiKey?.trim()),
+      resendApiKeyMasked: org.resendApiKey ? this.maskKey(org.resendApiKey) : null,
+    };
+  }
+
+  async updateConfig(id: string, dto: UpdateOrganizationConfigDto) {
+    const data: Record<string, string | null> = {};
+    if (dto.twilioNumber !== undefined) data.twilioNumber = dto.twilioNumber.trim() || null;
+    if (dto.vapiAssistantId !== undefined) data.vapiAssistantId = dto.vapiAssistantId.trim() || null;
+    if (dto.stripeSecretKey !== undefined) data.stripeSecretKey = dto.stripeSecretKey.trim() || null;
+    if (dto.stripeWebhookSecret !== undefined) data.stripeWebhookSecret = dto.stripeWebhookSecret.trim() || null;
+    if (dto.resendApiKey !== undefined) data.resendApiKey = dto.resendApiKey.trim() || null;
+    if (dto.resendFrom !== undefined) data.resendFrom = dto.resendFrom.trim() || null;
+    if (dto.twilioSmsFrom !== undefined) data.twilioSmsFrom = dto.twilioSmsFrom.trim() || null;
+
+    await this.prisma.organization.update({ where: { id }, data });
+    return this.getConfig(id);
   }
 
   async createOrganization(dto: CreateOrganizationDto) {
@@ -51,6 +146,9 @@ export class PlatformService {
         vapiAssistantId: dto.vapiAssistantId ?? null,
         stripeSecretKey: dto.stripeSecretKey ?? null,
         stripeWebhookSecret: dto.stripeWebhookSecret ?? null,
+        resendApiKey: dto.resendApiKey ?? null,
+        resendFrom: dto.resendFrom ?? null,
+        twilioSmsFrom: dto.twilioSmsFrom ?? null,
       },
     });
 
@@ -76,7 +174,30 @@ export class PlatformService {
     }
 
     const { apiKey } = await this.apiKeys.issue(organization.id, 'website-form');
-    return { organization, apiKey };
+    return { organization: this.summaryFromCreated(organization), apiKey };
+  }
+
+  private summaryFromCreated(
+    org: {
+      id: string;
+      name: string;
+      twilioNumber: string | null;
+      vapiAssistantId: string | null;
+      resendFrom: string | null;
+      twilioSmsFrom: string | null;
+      stripeSecretKey: string | null;
+    },
+  ) {
+    return {
+      id: org.id,
+      name: org.name,
+      twilioNumber: org.twilioNumber,
+      vapiAssistantId: org.vapiAssistantId,
+      resendFrom: org.resendFrom,
+      twilioSmsFrom: org.twilioSmsFrom,
+      stripeConfigured: Boolean(org.stripeSecretKey?.trim()),
+      stripeSecretKeyMasked: org.stripeSecretKey ? this.maskKey(org.stripeSecretKey) : null,
+    };
   }
 
   async setActive(id: string, dto: UpdateOrganizationActiveDto) {

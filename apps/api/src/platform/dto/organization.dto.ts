@@ -35,6 +35,18 @@ export class CreateOrganizationDto {
   @IsOptional()
   @IsString()
   stripeWebhookSecret?: string;
+
+  @IsOptional()
+  @IsString()
+  resendApiKey?: string;
+
+  @IsOptional()
+  @IsString()
+  resendFrom?: string;
+
+  @IsOptional()
+  @IsString()
+  twilioSmsFrom?: string;
 }
 
 export class UpdateOrganizationActiveDto {
@@ -60,4 +72,34 @@ export class UpdateOrganizationStripeDto {
   @IsOptional()
   @IsString()
   stripeWebhookSecret?: string;
+}
+
+export class UpdateOrganizationConfigDto {
+  @IsOptional()
+  @IsString()
+  twilioNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  vapiAssistantId?: string;
+
+  @IsOptional()
+  @IsString()
+  stripeSecretKey?: string;
+
+  @IsOptional()
+  @IsString()
+  stripeWebhookSecret?: string;
+
+  @IsOptional()
+  @IsString()
+  resendApiKey?: string;
+
+  @IsOptional()
+  @IsString()
+  resendFrom?: string;
+
+  @IsOptional()
+  @IsString()
+  twilioSmsFrom?: string;
 }

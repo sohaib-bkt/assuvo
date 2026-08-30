@@ -8,6 +8,7 @@ import { PlatformService } from './platform.service';
 import {
   CreateOrganizationDto,
   UpdateOrganizationActiveDto,
+  UpdateOrganizationConfigDto,
   UpdateOrganizationStripeDto,
   UpdateOrganizationVoiceDto,
 } from './dto/organization.dto';
@@ -42,5 +43,15 @@ export class PlatformOrganizationsController {
   @Patch(':id/stripe')
   updateStripe(@Param('id') id: string, @Body() dto: UpdateOrganizationStripeDto) {
     return this.platformService.updateStripe(id, dto);
+  }
+
+  @Get(':id/config')
+  getConfig(@Param('id') id: string) {
+    return this.platformService.getConfig(id);
+  }
+
+  @Patch(':id/config')
+  updateConfig(@Param('id') id: string, @Body() dto: UpdateOrganizationConfigDto) {
+    return this.platformService.updateConfig(id, dto);
   }
 }

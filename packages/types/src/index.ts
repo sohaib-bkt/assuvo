@@ -48,8 +48,12 @@ export interface OrganizationAdmin extends Organization {
   isActive: boolean;
   twilioNumber: string | null;
   vapiAssistantId: string | null;
-  stripeSecretKey: string | null;
-  stripeWebhookSecret: string | null;
+  resendFrom: string | null;
+  twilioSmsFrom: string | null;
+  stripeConfigured: boolean;
+  stripeSecretKeyMasked: string | null;
+  stripeWebhookSecretConfigured: boolean;
+  resendConfigured: boolean;
   createdAt: string;
   updatedAt: string;
   _count: {
@@ -60,6 +64,20 @@ export interface OrganizationAdmin extends Organization {
   };
   users: { id: string; email: string; role: UserRole; isActive: boolean }[];
   pricingRules: { insuranceType: string; priceCents: number; isActive: boolean }[];
+}
+
+export interface OrganizationConfig {
+  id: string;
+  name: string;
+  twilioNumber: string | null;
+  vapiAssistantId: string | null;
+  resendFrom: string | null;
+  twilioSmsFrom: string | null;
+  stripeConfigured: boolean;
+  stripeSecretKeyMasked: string | null;
+  stripeWebhookSecretConfigured: boolean;
+  resendConfigured: boolean;
+  resendApiKeyMasked: string | null;
 }
 
 export interface OrganizationVoiceSettings {

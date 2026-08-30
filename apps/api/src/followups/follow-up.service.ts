@@ -94,6 +94,7 @@ export class FollowUpService {
         email: application.lead.email,
         subject: 'Votre dossier Assuvo attend des documents',
         body,
+        organizationId: application.organizationId,
       });
       deliveryNote =
         nextStage.channel === FollowUpChannel.SMS
