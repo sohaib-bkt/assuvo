@@ -62,7 +62,7 @@ function Avatar({ name }: { name: string }) {
   const parts = name.split(" ");
   const text = (parts[0]?.[0] ?? "?") + (parts[1]?.[0] ?? "");
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/15 to-primary/5 text-[11px] font-semibold text-primary ring-1 ring-primary/10">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/12 to-primary/4 text-[11px] font-bold text-primary ring-1 ring-primary/8">
       {text.toUpperCase()}
     </span>
   );
@@ -71,10 +71,10 @@ function Avatar({ name }: { name: string }) {
 type StatTone = "primary" | "emerald" | "sky" | "amber";
 
 const TONE_CLASSES: Record<StatTone, string> = {
-  primary: "bg-primary/10 text-primary",
-  emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  sky: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-  amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  primary: "bg-primary/8 text-primary ring-1 ring-primary/10",
+  emerald: "bg-emerald-500/8 text-emerald-600 ring-1 ring-emerald-500/10 dark:text-emerald-400",
+  sky: "bg-sky-500/8 text-sky-600 ring-1 ring-sky-500/10 dark:text-sky-400",
+  amber: "bg-amber-500/8 text-amber-600 ring-1 ring-amber-500/10 dark:text-amber-400",
 };
 
 export function StatCard({
@@ -91,20 +91,20 @@ export function StatCard({
   tone?: StatTone;
 }) {
   return (
-    <Card className="card-shadow gap-3 border-border/70 py-5">
+    <Card className="card-shadow-lg gap-3 border-border/50 py-5 transition-all duration-200 hover:card-shadow-lg hover:-translate-y-0.5">
       <CardContent className="flex items-start justify-between px-5">
-        <div className="space-y-1">
-          <p className="text-[13px] font-medium text-muted-foreground">{label}</p>
-          <p className="text-3xl font-semibold tracking-tight">{value}</p>
-          {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+        <div className="space-y-1.5">
+          <p className="text-[12px] font-semibold uppercase tracking-wide text-muted-foreground/70">{label}</p>
+          <p className="text-3xl font-bold tracking-tight">{value}</p>
+          {hint ? <p className="text-[11px] font-medium text-muted-foreground/60">{hint}</p> : null}
         </div>
         <span
           className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-xl",
+            "flex size-11 shrink-0 items-center justify-center rounded-2xl",
             TONE_CLASSES[tone],
           )}
         >
-          <Icon className="size-5" strokeWidth={2} />
+          <Icon className="size-5" strokeWidth={1.8} />
         </span>
       </CardContent>
     </Card>
@@ -178,16 +178,16 @@ export function LeadsTable() {
 
   if (!leads || leads.length === 0) {
     return (
-      <Card className="card-shadow border-dashed border-border/80">
-        <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-          <span className="flex size-12 items-center justify-center rounded-full bg-muted">
-            <Inbox className="size-6 text-muted-foreground" />
+      <Card className="card-shadow border-dashed border-border/60">
+        <CardContent className="flex flex-col items-center gap-4 py-16 text-center">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-muted/50">
+            <Inbox className="size-7 text-muted-foreground/50" />
           </span>
           <div>
-            <p className="font-medium">Aucun lead pour le moment</p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="font-semibold">Aucun lead pour le moment</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground/70 max-w-sm">
               Les soumissions de vos formulaires apparaîtront ici et déclencheront
-              automatiquement un appel de qualification par l’agent IA.
+              automatiquement un appel de qualification par l'agent IA.
             </p>
           </div>
         </CardContent>
@@ -196,17 +196,17 @@ export function LeadsTable() {
   }
 
   return (
-    <Card className="card-shadow border-border/70 py-0">
+    <Card className="card-shadow-lg border-border/50 py-0 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
-              <th className="rounded-tl-lg py-2.5 pl-5 pr-4 font-medium">Contact</th>
-              <th className="py-2.5 pr-4 font-medium">Assurance</th>
-              <th className="py-2.5 pr-4 font-medium">Source</th>
-              <th className="py-2.5 pr-4 font-medium">Statut</th>
-              <th className="py-2.5 pr-4 font-medium">Créé le</th>
-              <th className="rounded-tr-lg py-2.5 pr-5 font-medium">Changer le statut</th>
+            <tr className="border-b border-border/60 bg-muted/30 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/60">
+              <th className="rounded-tl-xl py-3 pl-5 pr-4">Contact</th>
+              <th className="py-3 pr-4">Assurance</th>
+              <th className="py-3 pr-4">Source</th>
+              <th className="py-3 pr-4">Statut</th>
+              <th className="py-3 pr-4">Créé le</th>
+              <th className="rounded-tr-xl py-3 pr-5">Changer le statut</th>
             </tr>
           </thead>
           <tbody>
@@ -216,39 +216,39 @@ export function LeadsTable() {
               return (
                 <tr
                   key={lead.id}
-                  className="border-b transition-colors last:border-0 hover:bg-muted/30"
+                  className="border-b border-border/40 transition-colors last:border-0 hover:bg-primary/[0.02]"
                 >
-                  <td className="py-3 pl-5 pr-4">
+                  <td className="py-3.5 pl-5 pr-4">
                     <div className="flex items-center gap-3">
                       <Avatar name={name} />
                       <div className="leading-tight">
-                        <div className="font-medium">{name}</div>
-                        <div className="text-xs text-muted-foreground">
+                        <div className="font-semibold">{name}</div>
+                        <div className="text-[12px] text-muted-foreground/70">
                           {lead.email ?? lead.phone ?? lead.id.slice(0, 8)}
                         </div>
                       </div>
                     </div>
                   </td>
-                  <td className="py-3 pr-4">
+                  <td className="py-3.5 pr-4 font-medium">
                     {INSURANCE_LABELS[lead.insuranceType ?? ""] ??
                       lead.insuranceType ??
                       "—"}
                   </td>
-                  <td className="py-3 pr-4 text-muted-foreground">
+                  <td className="py-3.5 pr-4 text-muted-foreground/70">
                     {SOURCE_LABELS[lead.source] ?? lead.source}
                   </td>
-                  <td className="py-3 pr-4">
+                  <td className="py-3.5 pr-4">
                     <Badge variant={statusVariant(lead.status)}>
                       {STATUS_LABELS[lead.status]}
                     </Badge>
                   </td>
-                  <td className="py-3 pr-4 text-muted-foreground">
+                  <td className="py-3.5 pr-4 text-muted-foreground/70">
                     {new Date(lead.createdAt).toLocaleDateString("fr-FR")}
                   </td>
-                  <td className="py-3 pr-5">
+                  <td className="py-3.5 pr-5">
                     <select
                       aria-label={`Statut de ${name}`}
-                      className="cursor-pointer rounded-md border border-input bg-transparent px-2 py-1 text-xs shadow-sm outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50"
+                      className="cursor-pointer rounded-lg border border-input/80 bg-transparent px-2.5 py-1.5 text-xs font-medium shadow-sm outline-none transition-all hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/40"
                       defaultValue={lead.status}
                       onChange={(event) =>
                         updateStatus.mutate({
