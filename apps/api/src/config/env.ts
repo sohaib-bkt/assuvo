@@ -40,14 +40,8 @@ class EnvironmentVariables {
   @IsString()
   API_BASE_URL?: string;
 
-  @IsOptional()
-  @IsString()
-  VAPI_API_KEY?: string;
-
-  @IsOptional()
-  @IsString()
-  VAPI_ASSISTANT_ID?: string;
-
+  // Vapi credentials are per-organization (Organization.vapiApiKey);
+  // no platform fallback — VAPI_API_KEY / VAPI_ASSISTANT_ID removed.
   @IsOptional()
   @IsString()
   VAPI_WEBHOOK_SECRET?: string;

@@ -55,10 +55,8 @@ DATABASE_URL="postgresql://assuvo:assuvo@localhost:5432/assuvo"
 JWT_SECRET=supersecretkeyfordevelopment2024
 JWT_EXPIRES_IN=15m
 
-# Vapi (AI voice)
-VAPI_API_KEY=...
-VAPI_ASSISTANT_ID=...
-VAPI_PHONE_NUMBER_ID=...
+# Vapi (AI voice) — per-organization only, no platform keys
+VAPI_WEBHOOK_SECRET=...
 
 # Twilio (telephony)
 TWILIO_ACCOUNT_SID=...
@@ -177,12 +175,12 @@ pnpm exec prisma db seed                     # Seed
 
 ## Per-Organization Configuration
 Organizations can override platform defaults:
-- **Vapi:** `vapiAssistantId` (or platform `VAPI_ASSISTANT_ID`)
+- **Vapi:** `vapiApiKey` (required) + `vapiAssistantId` + `twilioNumber` (E.164 caller ID) — fully per-org, **no platform fallback** (missing key/assistant → calls `SKIPPED` + UI `Non configuré`)
 - **Twilio:** `twilioNumber` (caller ID), `twilioSmsFrom` (SMS sender)
 - **Stripe:** `stripeSecretKey`, `stripeWebhookSecret` (or platform keys)
 - **Resend:** `resendApiKey`, `resendFrom` (or platform keys)
 
-Fallback chain: Org value → Platform env var.
+Fallback chain: Org value → Platform env var (except Vapi, which is org-only).
 
 ---
 
