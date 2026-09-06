@@ -1,4 +1,4 @@
-import { IsBoolean, IsEmail, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsEmail, IsInt, IsOptional, IsString, Matches, Max, Min, MinLength } from 'class-validator';
 
 export class CreateOrganizationDto {
   @IsString()
@@ -21,6 +21,10 @@ export class CreateOrganizationDto {
   @IsOptional()
   @IsString()
   vapiAssistantId?: string;
+
+  @IsOptional()
+  @IsString()
+  vapiApiKey?: string;
 
   @IsOptional()
   @IsInt()
@@ -57,6 +61,7 @@ export class UpdateOrganizationActiveDto {
 export class UpdateOrganizationVoiceDto {
   @IsOptional()
   @IsString()
+  @Matches(/^\+[1-9]\d{7,14}$/, { message: 'twilioNumber must be E.164 (e.g. +33612345678)' })
   twilioNumber?: string;
 
   @IsOptional()
@@ -77,11 +82,16 @@ export class UpdateOrganizationStripeDto {
 export class UpdateOrganizationConfigDto {
   @IsOptional()
   @IsString()
+  @Matches(/^\+[1-9]\d{7,14}$/, { message: 'twilioNumber must be E.164 (e.g. +33612345678)' })
   twilioNumber?: string;
 
   @IsOptional()
   @IsString()
   vapiAssistantId?: string;
+
+  @IsOptional()
+  @IsString()
+  vapiApiKey?: string;
 
   @IsOptional()
   @IsString()

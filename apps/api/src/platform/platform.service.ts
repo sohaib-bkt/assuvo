@@ -84,6 +84,7 @@ export class PlatformService {
         name: true,
         twilioNumber: true,
         vapiAssistantId: true,
+        vapiApiKey: true,
         stripeSecretKey: true,
         stripeWebhookSecret: true,
         resendApiKey: true,
@@ -99,6 +100,7 @@ export class PlatformService {
       name: org.name,
       twilioNumber: org.twilioNumber,
       vapiAssistantId: org.vapiAssistantId,
+      vapiApiKeyMasked: org.vapiApiKey ? this.maskKey(org.vapiApiKey) : null,
       resendFrom: org.resendFrom,
       twilioSmsFrom: org.twilioSmsFrom,
       stripeConfigured: Boolean(org.stripeSecretKey?.trim()),
@@ -113,6 +115,7 @@ export class PlatformService {
     const data: Record<string, string | null> = {};
     if (dto.twilioNumber !== undefined) data.twilioNumber = dto.twilioNumber.trim() || null;
     if (dto.vapiAssistantId !== undefined) data.vapiAssistantId = dto.vapiAssistantId.trim() || null;
+    if (dto.vapiApiKey !== undefined) data.vapiApiKey = dto.vapiApiKey.trim() || null;
     if (dto.stripeSecretKey !== undefined) data.stripeSecretKey = dto.stripeSecretKey.trim() || null;
     if (dto.stripeWebhookSecret !== undefined) data.stripeWebhookSecret = dto.stripeWebhookSecret.trim() || null;
     if (dto.resendApiKey !== undefined) data.resendApiKey = dto.resendApiKey.trim() || null;
@@ -144,6 +147,7 @@ export class PlatformService {
         name: dto.name,
         twilioNumber: dto.twilioNumber ?? null,
         vapiAssistantId: dto.vapiAssistantId ?? null,
+        vapiApiKey: dto.vapiApiKey ?? null,
         stripeSecretKey: dto.stripeSecretKey ?? null,
         stripeWebhookSecret: dto.stripeWebhookSecret ?? null,
         resendApiKey: dto.resendApiKey ?? null,
