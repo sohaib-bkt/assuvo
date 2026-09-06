@@ -122,6 +122,9 @@ model Organization {
   isActive        Boolean  @default(true)
   twilioNumber    String?
   vapiAssistantId String?
+  // Per-organization Vapi credentials. When null, voice calls for this
+  // organization are SKIPPED and the UI shows "Non configuré".
+  vapiApiKey      String?
   // Per-organization Stripe configuration. When null, the platform-wide
   // STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET env values are used instead.
   stripeSecretKey    String?
