@@ -71,6 +71,7 @@ export interface OrganizationConfig {
   name: string;
   twilioNumber: string | null;
   vapiAssistantId: string | null;
+  vapiApiKeyMasked: string | null;
   resendFrom: string | null;
   twilioSmsFrom: string | null;
   stripeConfigured: boolean;
@@ -78,6 +79,14 @@ export interface OrganizationConfig {
   stripeWebhookSecretConfigured: boolean;
   resendConfigured: boolean;
   resendApiKeyMasked: string | null;
+}
+
+export interface OrganizationVoiceStatus {
+  id: string;
+  configured: boolean;
+  vapiAssistantId: string | null;
+  twilioNumber: string | null;
+  vapiApiKeyMasked: string | null;
 }
 
 export interface OrganizationVoiceSettings {
