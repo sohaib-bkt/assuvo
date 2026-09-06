@@ -23,6 +23,7 @@ export default function OrganizationConfigPage() {
 
   const [twilioNumber, setTwilioNumber] = useState("");
   const [vapiAssistantId, setVapiAssistantId] = useState("");
+  const [vapiApiKey, setVapiApiKey] = useState("");
   const [stripeSecretKey, setStripeSecretKey] = useState("");
   const [stripeWebhookSecret, setStripeWebhookSecret] = useState("");
   const [resendApiKey, setResendApiKey] = useState("");
@@ -116,10 +117,27 @@ export default function OrganizationConfigPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cfg-twilio">Numéro d'appelant (Vapi caller number ID)</Label>
+              <Label htmlFor="cfg-vapi-key">Vapi API key (clé secrète)</Label>
+              <Input
+                id="cfg-vapi-key"
+                type="password"
+                placeholder={
+                  config.vapiApiKeyMasked
+                    ? `Conserver la clé actuelle (${config.vapiApiKeyMasked})`
+                    : "Clé API Vapi de l'organisation"
+                }
+                value={vapiApiKey}
+                onChange={(e) => setVapiApiKey(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Requise — sans elle, les appels de cette organisation sont ignorés.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cfg-twilio">Numéro d'appelant (format E.164)</Label>
               <Input
                 id="cfg-twilio"
-                placeholder="+33XXXXXXXXX ou ID du numéro Vapi"
+                placeholder="+33612345678"
                 value={twilioNumber}
                 onChange={(e) => setTwilioNumber(e.target.value)}
               />
@@ -255,6 +273,7 @@ export default function OrganizationConfigPage() {
               save.mutate({
                 twilioNumber: twilioNumber.trim() || undefined,
                 vapiAssistantId: vapiAssistantId.trim() || undefined,
+                vapiApiKey: vapiApiKey.trim() || undefined,
                 stripeSecretKey: stripeSecretKey.trim() || undefined,
                 stripeWebhookSecret: stripeWebhookSecret.trim() || undefined,
                 resendApiKey: resendApiKey.trim() || undefined,
