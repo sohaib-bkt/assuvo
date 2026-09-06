@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { api, postForm } from "@/lib/api";
-import type { Organization } from "@/lib/types";
+import type { Organization, OrganizationVoiceStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import {
   Card,
@@ -56,6 +56,7 @@ interface VapiSearchResult {
 interface AssistantConfig {
   vapiAssistantId?: string;
   twilioNumber?: string;
+  vapiApiKeyMasked?: string | null;
 }
 
 interface OrgStripeConfig {
@@ -72,12 +73,18 @@ export function AssistantsPanel() {
   const [isTesting, setIsTesting] = useState(false);
   const [vapiAssistantId, setVapiAssistantId] = useState("");
   const [twilioNumber, setTwilioNumber] = useState("");
+  const [vapiApiKey, setVapiApiKey] = useState("");
   const [stripeSecretKey, setStripeSecretKey] = useState("");
   const [stripeWebhookSecret, setStripeWebhookSecret] = useState("");
 
   const { data: org } = useQuery({
     queryKey: ["organization"],
     queryFn: () => api.get<Organization>("/organizations/me"),
+  });
+
+  const { data: voiceStatus } = useQuery({
+    queryKey: ["voice-status"],
+    queryFn: () => api.get<OrganizationVoiceStatus>("/organizations/me/voice-status"),
   });
 
   const { data: assistantConfig } = useQuery({
@@ -136,11 +143,31 @@ export function AssistantsPanel() {
   });
 
   const saveAssistantConfigMutation = useMutation({
-    mutationFn: (config: Partial<AssistantConfig>) =>
+    mutationFn: (config: Partial<AssistantConfig> & { vapiApiKey?: string }) =>
       api.patch("/organizations/me/assistant-config", config),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["assistant-config"] });
+      queryClient.invalidateQueries({ queryKey: ["voice-status"] });
+      setVapiApiKey("");
       toast.success("Configuration de l'assistant enregistrée");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const verifyVoiceMutation = useMutation({
+    mutationFn: () =>
+      api.post<{ ok: boolean; assistantName?: string | null; error?: string }>(
+        "/organizations/me/voice-verify",
+        {},
+      ),
+    onSuccess: (data) => {
+      if (data.ok) {
+        toast.success(
+          `Assistant vérifié${data.assistantName ? ` — ${data.assistantName}` : ""}`,
+        );
+      } else {
+        toast.error(`Vérification échouée: ${data.error ?? "erreur inconnue"}`);
+      }
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -335,6 +362,31 @@ export function AssistantsPanel() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              <div className="flex items-center gap-2">
+                Status:{" "}
+                {voiceStatus?.configured ? (
+                  <Badge className="bg-emerald-100 text-emerald-800">Configuré</Badge>
+                ) : (
+                  <Badge variant="secondary">Non configuré — appels ignorés</Badge>
+                )}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="config-vapi-key">Vapi API key (clé secrète)</Label>
+                <Input
+                  id="config-vapi-key"
+                  type="password"
+                  placeholder={
+                    voiceStatus?.vapiApiKeyMasked
+                      ? `Conserver la clé actuelle (${voiceStatus.vapiApiKeyMasked})`
+                      : "Clé API Vapi de l'organisation"
+                  }
+                  value={vapiApiKey}
+                  onChange={(e) => setVapiApiKey(e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Requise — sans elle, les appels de votre organisation sont ignorés.
+                </p>
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="config-assistant-id">Vapi Assistant ID</Label>
                 <Input
@@ -345,14 +397,13 @@ export function AssistantsPanel() {
                 />
                 <p className="text-xs text-muted-foreground">
                   Trouvez cet ID dans votre dashboard Vapi → Assistants → votre assistant.
-                  Laissez vide pour utiliser l'assistant par défaut de la plateforme.
                 </p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="config-caller-number">Numéro d'appelant (Vapi caller number ID)</Label>
+                <Label htmlFor="config-caller-number">Numéro d'appelant (format E.164)</Label>
                 <Input
                   id="config-caller-number"
-                  placeholder="+33XXXXXXXXX ou ID du numéro Vapi"
+                  placeholder="+33612345678"
                   value={twilioNumber}
                   onChange={(e) => setTwilioNumber(e.target.value)}
                 />
@@ -360,24 +411,41 @@ export function AssistantsPanel() {
                   Le numéro depuis lequel l'assistant appelle vos prospects.
                 </p>
               </div>
-              <Button
-                onClick={() =>
-                  saveAssistantConfigMutation.mutate({
-                    vapiAssistantId: vapiAssistantId.trim() || undefined,
-                    twilioNumber: twilioNumber.trim() || undefined,
-                  })
-                }
-                disabled={saveAssistantConfigMutation.isPending}
-              >
-                {saveAssistantConfigMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Enregistrement…
-                  </>
-                ) : (
-                  "Enregistrer l'assistant"
-                )}
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button
+                  onClick={() =>
+                    saveAssistantConfigMutation.mutate({
+                      vapiApiKey: vapiApiKey.trim() || undefined,
+                      vapiAssistantId: vapiAssistantId.trim() || undefined,
+                      twilioNumber: twilioNumber.trim() || undefined,
+                    })
+                  }
+                  disabled={saveAssistantConfigMutation.isPending}
+                >
+                  {saveAssistantConfigMutation.isPending ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Enregistrement…
+                    </>
+                  ) : (
+                    "Enregistrer l'assistant"
+                  )}
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => verifyVoiceMutation.mutate()}
+                  disabled={verifyVoiceMutation.isPending}
+                >
+                  {verifyVoiceMutation.isPending ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Vérification…
+                    </>
+                  ) : (
+                    "Vérifier"
+                  )}
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
@@ -532,7 +600,7 @@ export function AssistantsPanel() {
               />
               <ChecklistItem
                 label="Assistant IA configuré pour cette organisation"
-                done={Boolean(assistantConfig?.vapiAssistantId)}
+                done={Boolean(voiceStatus?.configured)}
               />
               <ChecklistItem
                 label="Stripe configuré pour cette organisation"
