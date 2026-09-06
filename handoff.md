@@ -193,7 +193,7 @@ Fallback chain: Org value → Platform env var.
 - ✅ Super admin page fixed (no secret leakage)
 - ✅ Per-org configuration page (7 fields)
 - 🔧 Notifications service now resolves per-org Resend/Twilio
-- ⏳ Vapi Assistant ID per org (voice service ready, UI pending)
+- ✅ Vapi per-org credentials (vapiApiKey + assistant ID + caller number, UI done)
 - ⏳ SMS channel still failing (Twilio number mismatch)
 
 ---
