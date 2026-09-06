@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
@@ -31,6 +31,17 @@ export class OrganizationsController {
     return this.organizationsService.updateAssistantConfig(user.organizationId, dto);
   }
 
+  @Get('me/voice-status')
+  getVoiceStatus(@CurrentUser() user: AuthenticatedUser) {
+    return this.organizationsService.getVoiceStatus(user.organizationId);
+  }
+
+  @Post('me/voice-verify')
+  verifyVoice(@CurrentUser() user: AuthenticatedUser) {
+    return this.organizationsService.verifyVoice(user.organizationId);
+  }
+
+  /** @deprecated Use PATCH me/assistant-config instead. Kept for backward compatibility. */
   @Patch('me/voice')
   updateVoice(@CurrentUser() user: AuthenticatedUser, @Body() dto: UpdateOrganizationVoiceDto) {
     return this.organizationsService.updateVoice(user.organizationId, dto);

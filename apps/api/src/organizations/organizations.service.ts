@@ -53,6 +53,9 @@ export class OrganizationsService {
     if (dto.vapiAssistantId !== undefined) {
       data.vapiAssistantId = dto.vapiAssistantId.trim() || null;
     }
+    if (dto.vapiApiKey !== undefined) {
+      data.vapiApiKey = dto.vapiApiKey.trim() || null;
+    }
 
     const organization = await this.prisma.organization.update({
       where: { id: organizationId },
@@ -64,6 +67,55 @@ export class OrganizationsService {
       twilioNumber: organization.twilioNumber,
       vapiAssistantId: organization.vapiAssistantId,
     };
+  }
+
+  async getVoiceStatus(organizationId: string) {
+    const organization = await this.prisma.organization.findUnique({
+      where: { id: organizationId },
+      select: { id: true, twilioNumber: true, vapiAssistantId: true, vapiApiKey: true },
+    });
+    if (!organization) {
+      throw new NotFoundException('ORGANIZATION_NOT_FOUND');
+    }
+    return {
+      id: organization.id,
+      configured: Boolean(organization.vapiApiKey?.trim() && organization.vapiAssistantId?.trim()),
+      vapiAssistantId: organization.vapiAssistantId ?? null,
+      twilioNumber: organization.twilioNumber ?? null,
+      vapiApiKeyMasked: organization.vapiApiKey ? this.maskKey(organization.vapiApiKey) : null,
+    };
+  }
+
+  async verifyVoice(organizationId: string) {
+    const organization = await this.prisma.organization.findUnique({
+      where: { id: organizationId },
+      select: { vapiApiKey: true, vapiAssistantId: true },
+    });
+    if (!organization) {
+      throw new NotFoundException('ORGANIZATION_NOT_FOUND');
+    }
+    const apiKey = organization.vapiApiKey?.trim() || '';
+    const assistantId = organization.vapiAssistantId?.trim() || '';
+    if (!apiKey || !assistantId) {
+      return { ok: false as const, error: 'VOICE_NOT_CONFIGURED' };
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(`https://api.vapi.ai/assistant/${encodeURIComponent(assistantId)}`, {
+        headers: { Authorization: `Bearer ${apiKey}` },
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        return { ok: false as const, error: `VAPI_VERIFY_FAILED:${response.status}` };
+      }
+      const json = (await response.json()) as { name?: string };
+      return { ok: true as const, assistantName: json.name ?? null };
+    } catch {
+      return { ok: false as const, error: 'VAPI_VERIFY_ERROR' };
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   async updateVoice(organizationId: string, dto: UpdateOrganizationVoiceDto) {
