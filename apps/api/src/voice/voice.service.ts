@@ -1,5 +1,4 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import {
   VoiceCallProvider,
   VoiceProviderNotConfiguredError,
@@ -25,7 +24,6 @@ export class VoiceService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly config: ConfigService,
     @Inject(VOICE_CALL_PROVIDER) private readonly provider: VoiceCallProvider,
     private readonly leadScore: LeadScoreService,
     private readonly callSummary: CallSummaryService,
@@ -48,14 +46,9 @@ export class VoiceService {
       return;
     }
 
-    const assistantId =
-      lead.organization.vapiAssistantId?.trim() ||
-      this.config.get<string>('VAPI_ASSISTANT_ID') ||
-      '';
-    const callerNumber =
-      lead.organization.twilioNumber?.trim() ||
-      this.config.get<string>('DEFAULT_TWILIO_NUMBER') ||
-      null;
+    const assistantId = lead.organization.vapiAssistantId?.trim() || '';
+    const apiKey = lead.organization.vapiApiKey?.trim() || '';
+    const callerNumber = lead.organization.twilioNumber?.trim() || null;
 
     const call = await this.prisma.call.create({
       data: {
@@ -67,8 +60,21 @@ export class VoiceService {
       },
     });
 
+    if (!apiKey || !assistantId) {
+      await this.prisma.call.update({
+        where: { id: call.id },
+        data: { status: CallStatus.SKIPPED },
+      });
+      this.logger.warn(
+        `[voice] org ${organizationId} missing Vapi credentials, call skipped (lead=${leadId}). ` +
+          'Set vapiApiKey + vapiAssistantId on the organization to enable calls.',
+      );
+      return;
+    }
+
     try {
       const { vapiCallId } = await this.provider.initiateCall({
+        apiKey,
         phoneNumber: lead.phone,
         callerNumber,
         assistantId,
@@ -89,7 +95,7 @@ export class VoiceService {
         });
         this.logger.warn(
           `[voice] no Vapi credentials configured, call skipped (lead=${leadId}). ` +
-            'Set VAPI_API_KEY (+ org twilioNumber/vapiAssistantId) to enable real calls.',
+            'Set vapiApiKey + vapiAssistantId on the organization to enable real calls.',
         );
         return;
       }

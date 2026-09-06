@@ -1,4 +1,3 @@
-import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { VoiceService } from './voice.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -38,19 +37,6 @@ describe('VoiceService', () => {
         VoiceService,
         { provide: PrismaService, useValue: prisma },
         { provide: VOICE_CALL_PROVIDER, useValue: provider },
-        {
-          provide: ConfigService,
-          useValue: {
-            get: jest.fn((key: string) => {
-              const values: Record<string, string | null | undefined> = {
-                API_BASE_URL: 'http://localhost:3001',
-                VAPI_ASSISTANT_ID: '',
-                DEFAULT_TWILIO_NUMBER: null,
-              };
-              return values[key];
-            }),
-          },
-        },
         { provide: LeadScoreService, useValue: { computeForLead: jest.fn().mockResolvedValue(undefined) } },
         { provide: CallSummaryService, useValue: { summarizeCall: jest.fn().mockResolvedValue(undefined) } },
         { provide: CallQualityService, useValue: { analyzeCall: jest.fn().mockResolvedValue(undefined) } },
@@ -69,7 +55,7 @@ describe('VoiceService', () => {
       prisma.lead.findFirst.mockResolvedValue({
         id: 'lead-1',
         phone: '+33612345678',
-        organization: { twilioNumber: '+3312345678', vapiAssistantId: 'assistant-1' },
+        organization: { twilioNumber: '+3312345678', vapiAssistantId: 'assistant-1', vapiApiKey: 'key-1' },
       });
 
       await service.startOutboundCall('lead-1', 'org-1');
@@ -79,6 +65,7 @@ describe('VoiceService', () => {
       );
       expect(provider.initiateCall).toHaveBeenCalledWith(
         expect.objectContaining({
+          apiKey: 'key-1',
           phoneNumber: '+33612345678',
           callerNumber: '+3312345678',
           assistantId: 'assistant-1',
@@ -98,13 +85,45 @@ describe('VoiceService', () => {
       prisma.lead.findFirst.mockResolvedValue({
         id: 'lead-1',
         phone: '+33612345678',
-        organization: { twilioNumber: null, vapiAssistantId: null },
+        organization: { twilioNumber: null, vapiAssistantId: null, vapiApiKey: null },
       });
       const notConfigured = new VoiceProviderNotConfiguredError();
       provider.initiateCall.mockRejectedValueOnce(notConfigured);
 
       await service.startOutboundCall('lead-1', 'org-1');
 
+      expect(prisma.call.update).toHaveBeenCalledWith({
+        where: { id: 'call-1' },
+        data: expect.objectContaining({ status: CallStatus.SKIPPED }),
+      });
+    });
+
+    it('skips the call when the org has no vapi api key', async () => {
+      prisma.lead.findFirst.mockResolvedValue({
+        id: 'lead-1',
+        phone: '+33612345678',
+        organization: { twilioNumber: '+3312345678', vapiAssistantId: 'assistant-1', vapiApiKey: null },
+      });
+
+      await service.startOutboundCall('lead-1', 'org-1');
+
+      expect(provider.initiateCall).not.toHaveBeenCalled();
+      expect(prisma.call.update).toHaveBeenCalledWith({
+        where: { id: 'call-1' },
+        data: expect.objectContaining({ status: CallStatus.SKIPPED }),
+      });
+    });
+
+    it('skips the call when the org has no vapi assistant id', async () => {
+      prisma.lead.findFirst.mockResolvedValue({
+        id: 'lead-1',
+        phone: '+33612345678',
+        organization: { twilioNumber: '+3312345678', vapiAssistantId: null, vapiApiKey: 'key-1' },
+      });
+
+      await service.startOutboundCall('lead-1', 'org-1');
+
+      expect(provider.initiateCall).not.toHaveBeenCalled();
       expect(prisma.call.update).toHaveBeenCalledWith({
         where: { id: 'call-1' },
         data: expect.objectContaining({ status: CallStatus.SKIPPED }),

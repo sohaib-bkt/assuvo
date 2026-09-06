@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 
 export interface InitiateCallInput {
+  apiKey: string;
   phoneNumber: string;
   callerNumber?: string | null;
   assistantId: string;
@@ -20,28 +20,23 @@ export const VOICE_CALL_PROVIDER = 'VOICE_CALL_PROVIDER';
 
 export class VoiceProviderNotConfiguredError extends Error {
   constructor() {
-    super('Vapi voice provider is not configured (VAPI_API_KEY missing)');
+    super('Vapi voice provider is not configured (organization vapiApiKey missing)');
   }
 }
 
 @Injectable()
 export class VapiVoiceProvider implements VoiceCallProvider {
   private readonly logger = new Logger(VapiVoiceProvider.name);
-  private readonly apiKey: string | undefined;
-
-  constructor(config: ConfigService) {
-    this.apiKey = config.get<string>('VAPI_API_KEY');
-  }
 
   async initiateCall(input: InitiateCallInput): Promise<InitiateCallResult> {
-    if (!this.apiKey) {
+    if (!input.apiKey?.trim()) {
       throw new VoiceProviderNotConfiguredError();
     }
 
     const response = await fetch('https://api.vapi.ai/call/phone', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${this.apiKey}`,
+        Authorization: `Bearer ${input.apiKey.trim()}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({

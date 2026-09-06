@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { ScoringModule } from '../scoring/scoring.module';
 import { OutboundWebhooksModule } from '../webhooks/outbound-webhooks.module';
 import {
@@ -12,7 +11,8 @@ import { VoiceService } from './voice.service';
   imports: [ScoringModule, OutboundWebhooksModule],
   providers: [
     VoiceService,
-    { provide: VOICE_CALL_PROVIDER, inject: [ConfigService], useFactory: (config: ConfigService) => new VapiVoiceProvider(config) },
+    VapiVoiceProvider,
+    { provide: VOICE_CALL_PROVIDER, useExisting: VapiVoiceProvider },
   ],
   exports: [VoiceService],
 })
