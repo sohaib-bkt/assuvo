@@ -107,7 +107,7 @@ rm -rf .tmp
 ```
 
 ## 6. Test dans le navigateur
-
+ 
 1. **/register** → crée un courtier (rôle COURTRIER), redirige vers `/dashboard`
    (liste leads + bouton « Pricing grid »).
 2. **/dashboard/pricing** (courtier) → affiche/édite la grille (ex. AUTO 950 €).
