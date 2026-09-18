@@ -1,0 +1,308 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {
+      "path": "apps/api/src/applications/applications.module.ts",
+      "language": "typescript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/applications/applications.service.ts",
+      "language": "typescript",
+      "sizeLines": 922,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/audit/audit.module.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/audit/audit.service.ts",
+      "language": "typescript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/followups/follow-up.processor.ts",
+      "language": "typescript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/followups/follow-up.service.ts",
+      "language": "typescript",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/followups/followups.module.ts",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/notifications/notifications.module.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/notifications/notifications.service.ts",
+      "language": "typescript",
+      "sizeLines": 272,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/payments/payments.module.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/payments/payments.provider.ts",
+      "language": "typescript",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/payments/payments.service.ts",
+      "language": "typescript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/prisma/prisma.module.ts",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/prisma/prisma.service.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/applications/public-applications.controller.ts",
+      "language": "typescript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/applications/public-applications.module.ts",
+      "language": "typescript",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/call-quality.service.ts",
+      "language": "typescript",
+      "sizeLines": 185,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/call-summary.service.ts",
+      "language": "typescript",
+      "sizeLines": 84,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/lead-score.service.ts",
+      "language": "typescript",
+      "sizeLines": 134,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/scoring.module.ts",
+      "language": "typescript",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.module.ts",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.provider.ts",
+      "language": "typescript",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.service.spec.ts",
+      "language": "typescript",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.service.ts",
+      "language": "typescript",
+      "sizeLines": 212,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhook.service.ts",
+      "language": "typescript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/stripe-webhook.controller.ts",
+      "language": "typescript",
+      "sizeLines": 215,
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/webhook-delivery.processor.ts",
+      "language": "typescript",
+      "sizeLines": 102,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "apps/api/src/applications/applications.module.ts": [
+      "apps/api/src/applications/applications.controller.ts",
+      "apps/api/src/applications/applications.service.ts",
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/documents/documents.module.ts",
+      "apps/api/src/notifications/notifications.module.ts",
+      "apps/api/src/payments/payments.module.ts",
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/scoring/scoring.module.ts",
+      "apps/api/src/storage/storage.module.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts"
+    ],
+    "apps/api/src/applications/applications.service.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/documents/document-ocr.processor.ts",
+      "apps/api/src/notifications/notifications.service.ts",
+      "apps/api/src/payments/payments.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/storage/storage.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/audit/audit.module.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/audit/audit.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/followups/follow-up.processor.ts": [
+      "apps/api/src/followups/follow-up.service.ts"
+    ],
+    "apps/api/src/followups/follow-up.service.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/notifications/notifications.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/voice/voice.service.ts"
+    ],
+    "apps/api/src/followups/followups.module.ts": [
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/followups/follow-up.processor.ts",
+      "apps/api/src/followups/follow-up.service.ts",
+      "apps/api/src/notifications/notifications.module.ts",
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/voice/voice.module.ts"
+    ],
+    "apps/api/src/notifications/notifications.module.ts": [
+      "apps/api/src/notifications/notifications.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/notifications/notifications.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/payments/payments.module.ts": [
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/payments/payments.provider.ts",
+      "apps/api/src/payments/payments.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/payments/payments.provider.ts": [],
+    "apps/api/src/payments/payments.service.ts": [
+      "apps/api/src/payments/payments.provider.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/prisma/prisma.module.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/prisma/prisma.service.ts": [],
+    "apps/api/src/public/applications/public-applications.controller.ts": [
+      "apps/api/src/applications/applications.service.ts"
+    ],
+    "apps/api/src/public/applications/public-applications.module.ts": [
+      "apps/api/src/applications/applications.module.ts",
+      "apps/api/src/public/applications/public-applications.controller.ts"
+    ],
+    "apps/api/src/scoring/call-quality.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/scoring/call-summary.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/scoring/lead-score.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/scoring/scoring.module.ts": [
+      "apps/api/src/scoring/call-quality.service.ts",
+      "apps/api/src/scoring/call-summary.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts"
+    ],
+    "apps/api/src/voice/voice.module.ts": [
+      "apps/api/src/scoring/scoring.module.ts",
+      "apps/api/src/voice/voice.provider.ts",
+      "apps/api/src/voice/voice.service.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts"
+    ],
+    "apps/api/src/voice/voice.provider.ts": [],
+    "apps/api/src/voice/voice.service.spec.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/call-quality.service.ts",
+      "apps/api/src/scoring/call-summary.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/voice/voice.provider.ts",
+      "apps/api/src/voice/voice.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/voice/voice.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/call-quality.service.ts",
+      "apps/api/src/scoring/call-summary.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/voice/voice.provider.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/webhooks/outbound-webhook.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/webhook-events.ts"
+    ],
+    "apps/api/src/webhooks/outbound-webhooks.module.ts": [
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts",
+      "apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "apps/api/src/webhooks/webhook-delivery.processor.ts"
+    ],
+    "apps/api/src/webhooks/stripe-webhook.controller.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/webhooks/webhook-delivery.processor.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ]
+  }
+}

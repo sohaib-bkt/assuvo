@@ -1,0 +1,1812 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 18,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 18,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 18,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "apps/api/src/api-keys/api-key.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "ApiKeyGuard",
+          "startLine": 15,
+          "endLine": 39,
+          "methods": [
+            "constructor",
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiKeyGuard",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 19
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 19
+        },
+        {
+          "caller": "canActivate",
+          "callee": "authorization.startsWith",
+          "lineNumber": 22
+        },
+        {
+          "caller": "canActivate",
+          "callee": "authorization.slice('Bearer '.length).trim",
+          "lineNumber": 26
+        },
+        {
+          "caller": "canActivate",
+          "callee": "authorization.slice",
+          "lineNumber": 26
+        },
+        {
+          "caller": "canActivate",
+          "callee": "this.apiKeysService.verify",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/common/decorators/current-org.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "exports": [
+        {
+          "name": "CurrentOrg",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/jobs/jobs.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 11,
+      "classes": [
+        {
+          "name": "JobsModule",
+          "startLine": 12,
+          "endLine": 12,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "JobsModule",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/jobs/leads.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 23,
+      "classes": [
+        {
+          "name": "LeadsProcessor",
+          "startLine": 14,
+          "endLine": 29,
+          "methods": [
+            "constructor",
+            "process"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LeadsProcessor",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 18
+        },
+        {
+          "caller": "process",
+          "callee": "this.voiceService.startOutboundCall",
+          "lineNumber": 25
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.log",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge-ingestion.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 301,
+      "nonEmptyLines": 266,
+      "functions": [
+        {
+          "name": "namespaceFor",
+          "startLine": 27,
+          "endLine": 29,
+          "params": [
+            "organizationId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "KnowledgeIngestionService",
+          "startLine": 32,
+          "endLine": 301,
+          "methods": [
+            "constructor",
+            "ingestDocument",
+            "extractText",
+            "chunkText",
+            "embedText",
+            "pineconeUpsert",
+            "pineconeDelete",
+            "listDocs",
+            "deleteDoc"
+          ],
+          "properties": [
+            "logger",
+            "pineconeApiKey",
+            "pineconeIndex",
+            "pineconeHost"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KnowledgeIngestionService",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 42
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 43
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 44
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.config.get",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.prisma.knowledgeDoc.create",
+          "lineNumber": 58
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "sourceType.toUpperCase",
+          "lineNumber": 62
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.extractText",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.chunkText",
+          "lineNumber": 74
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.prisma.knowledgeDoc.update",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.logger.warn",
+          "lineNumber": 82
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.embedText",
+          "lineNumber": 90
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "vectors.push",
+          "lineNumber": 92
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "chunks[i].slice",
+          "lineNumber": 98
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "sourceType.toUpperCase",
+          "lineNumber": 100
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.pineconeUpsert",
+          "lineNumber": 107
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "namespaceFor",
+          "lineNumber": 107
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.prisma.knowledgeChunk.create",
+          "lineNumber": 113
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.prisma.knowledgeDoc.update",
+          "lineNumber": 125
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.logger.log",
+          "lineNumber": 130
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.prisma.knowledgeDoc.update",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "msg.slice",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "Array.from",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.pineconeDelete",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "namespaceFor",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ingestDocument",
+          "callee": "this.logger.error",
+          "lineNumber": 145
+        },
+        {
+          "caller": "extractText",
+          "callee": "sourceType.toUpperCase",
+          "lineNumber": 152
+        },
+        {
+          "caller": "extractText",
+          "callee": "buffer.toString",
+          "lineNumber": 155
+        },
+        {
+          "caller": "extractText",
+          "callee": "buffer.toString",
+          "lineNumber": 159
+        },
+        {
+          "caller": "extractText",
+          "callee": "require",
+          "lineNumber": 166
+        },
+        {
+          "caller": "extractText",
+          "callee": "parser.getText",
+          "lineNumber": 178
+        },
+        {
+          "caller": "extractText",
+          "callee": "parser.destroy?.().catch",
+          "lineNumber": 181
+        },
+        {
+          "caller": "extractText",
+          "callee": "parser.destroy",
+          "lineNumber": 181
+        },
+        {
+          "caller": "extractText",
+          "callee": "pdfParseModule",
+          "lineNumber": 185
+        },
+        {
+          "caller": "extractText",
+          "callee": "buffer.toString",
+          "lineNumber": 190
+        },
+        {
+          "caller": "chunkText",
+          "callee": "Math.min",
+          "lineNumber": 197
+        },
+        {
+          "caller": "chunkText",
+          "callee": "text.slice(start, end).trim",
+          "lineNumber": 198
+        },
+        {
+          "caller": "chunkText",
+          "callee": "text.slice",
+          "lineNumber": 198
+        },
+        {
+          "caller": "chunkText",
+          "callee": "chunks.push",
+          "lineNumber": 200
+        },
+        {
+          "caller": "embedText",
+          "callee": "fetch",
+          "lineNumber": 208
+        },
+        {
+          "caller": "embedText",
+          "callee": "JSON.stringify",
+          "lineNumber": 214
+        },
+        {
+          "caller": "embedText",
+          "callee": "text.slice",
+          "lineNumber": 216
+        },
+        {
+          "caller": "embedText",
+          "callee": "response.text",
+          "lineNumber": 221
+        },
+        {
+          "caller": "embedText",
+          "callee": "detail.slice",
+          "lineNumber": 222
+        },
+        {
+          "caller": "embedText",
+          "callee": "response.json",
+          "lineNumber": 225
+        },
+        {
+          "caller": "embedText",
+          "callee": "Array.isArray",
+          "lineNumber": 227
+        },
+        {
+          "caller": "pineconeUpsert",
+          "callee": "fetch",
+          "lineNumber": 235
+        },
+        {
+          "caller": "pineconeUpsert",
+          "callee": "JSON.stringify",
+          "lineNumber": 242
+        },
+        {
+          "caller": "pineconeUpsert",
+          "callee": "response.text",
+          "lineNumber": 249
+        },
+        {
+          "caller": "pineconeUpsert",
+          "callee": "detail.slice",
+          "lineNumber": 250
+        },
+        {
+          "caller": "pineconeDelete",
+          "callee": "fetch",
+          "lineNumber": 256
+        },
+        {
+          "caller": "pineconeDelete",
+          "callee": "JSON.stringify",
+          "lineNumber": 263
+        },
+        {
+          "caller": "listDocs",
+          "callee": "this.prisma.knowledgeDoc.findMany",
+          "lineNumber": 271
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "this.prisma.knowledgeDoc.findFirst",
+          "lineNumber": 279
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "this.prisma.knowledgeChunk.findMany",
+          "lineNumber": 287
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "chunks.map((c) => c.pineconeId).filter",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "chunks.map",
+          "lineNumber": 291
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "this.pineconeDelete",
+          "lineNumber": 293
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "namespaceFor",
+          "lineNumber": 293
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "this.prisma.knowledgeChunk.deleteMany",
+          "lineNumber": 297
+        },
+        {
+          "caller": "deleteDoc",
+          "callee": "this.prisma.knowledgeDoc.delete",
+          "lineNumber": 298
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge-query.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 120,
+      "classes": [
+        {
+          "name": "KnowledgeQueryService",
+          "startLine": 29,
+          "endLine": 134,
+          "methods": [
+            "constructor",
+            "query",
+            "embedText"
+          ],
+          "properties": [
+            "logger",
+            "pineconeApiKey",
+            "pineconeHost"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "KnowledgeQueryService",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 38
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 39
+        },
+        {
+          "caller": "query",
+          "callee": "this.config.get",
+          "lineNumber": 47
+        },
+        {
+          "caller": "query",
+          "callee": "this.logger.warn",
+          "lineNumber": 49
+        },
+        {
+          "caller": "query",
+          "callee": "this.embedText",
+          "lineNumber": 53
+        },
+        {
+          "caller": "query",
+          "callee": "fetch",
+          "lineNumber": 60
+        },
+        {
+          "caller": "query",
+          "callee": "JSON.stringify",
+          "lineNumber": 67
+        },
+        {
+          "caller": "query",
+          "callee": "response.text",
+          "lineNumber": 79
+        },
+        {
+          "caller": "query",
+          "callee": "detail.slice",
+          "lineNumber": 80
+        },
+        {
+          "caller": "query",
+          "callee": "response.json",
+          "lineNumber": 83
+        },
+        {
+          "caller": "query",
+          "callee": "matches.map",
+          "lineNumber": 87
+        },
+        {
+          "caller": "query",
+          "callee": "this.prisma.knowledgeChunk.findMany",
+          "lineNumber": 88
+        },
+        {
+          "caller": "query",
+          "callee": "localChunks.map",
+          "lineNumber": 92
+        },
+        {
+          "caller": "query",
+          "callee": "matches.map",
+          "lineNumber": 94
+        },
+        {
+          "caller": "query",
+          "callee": "chunkMap.get",
+          "lineNumber": 95
+        },
+        {
+          "caller": "query",
+          "callee": "this.logger.error",
+          "lineNumber": 105
+        },
+        {
+          "caller": "embedText",
+          "callee": "fetch",
+          "lineNumber": 112
+        },
+        {
+          "caller": "embedText",
+          "callee": "JSON.stringify",
+          "lineNumber": 118
+        },
+        {
+          "caller": "embedText",
+          "callee": "text.slice",
+          "lineNumber": 120
+        },
+        {
+          "caller": "embedText",
+          "callee": "response.json",
+          "lineNumber": 128
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 116,
+      "nonEmptyLines": 110,
+      "classes": [
+        {
+          "name": "KnowledgeController",
+          "startLine": 25,
+          "endLine": 116,
+          "methods": [
+            "constructor",
+            "upload",
+            "list",
+            "delete",
+            "queryKnowledge",
+            "vapiSearch"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "KnowledgeController",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "upload",
+          "callee": "CurrentOrg",
+          "lineNumber": 50
+        },
+        {
+          "caller": "upload",
+          "callee": "UploadedFile",
+          "lineNumber": 51
+        },
+        {
+          "caller": "upload",
+          "callee": "Body",
+          "lineNumber": 54
+        },
+        {
+          "caller": "upload",
+          "callee": "Query",
+          "lineNumber": 55
+        },
+        {
+          "caller": "upload",
+          "callee": "Query",
+          "lineNumber": 56
+        },
+        {
+          "caller": "upload",
+          "callee": "(body.sourceType ?? querySourceType ?? '').trim",
+          "lineNumber": 61
+        },
+        {
+          "caller": "upload",
+          "callee": "allowed.includes",
+          "lineNumber": 66
+        },
+        {
+          "caller": "upload",
+          "callee": "sourceType.toUpperCase",
+          "lineNumber": 66
+        },
+        {
+          "caller": "upload",
+          "callee": "this.ingestion.ingestDocument",
+          "lineNumber": 69
+        },
+        {
+          "caller": "list",
+          "callee": "CurrentOrg",
+          "lineNumber": 73
+        },
+        {
+          "caller": "list",
+          "callee": "this.ingestion.listDocs",
+          "lineNumber": 74
+        },
+        {
+          "caller": "delete",
+          "callee": "CurrentOrg",
+          "lineNumber": 78
+        },
+        {
+          "caller": "delete",
+          "callee": "Param",
+          "lineNumber": 78
+        },
+        {
+          "caller": "delete",
+          "callee": "this.ingestion.deleteDoc",
+          "lineNumber": 79
+        },
+        {
+          "caller": "queryKnowledge",
+          "callee": "CurrentOrg",
+          "lineNumber": 84
+        },
+        {
+          "caller": "queryKnowledge",
+          "callee": "Req",
+          "lineNumber": 85
+        },
+        {
+          "caller": "queryKnowledge",
+          "callee": "this.query.query",
+          "lineNumber": 91
+        },
+        {
+          "caller": "vapiSearch",
+          "callee": "CurrentOrg",
+          "lineNumber": 100
+        },
+        {
+          "caller": "vapiSearch",
+          "callee": "Body",
+          "lineNumber": 101
+        },
+        {
+          "caller": "vapiSearch",
+          "callee": "this.query.query",
+          "lineNumber": 107
+        },
+        {
+          "caller": "vapiSearch",
+          "callee": "results.map",
+          "lineNumber": 109
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "KnowledgeModule",
+          "startLine": 11,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "KnowledgeModule",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "exports": [
+        {
+          "name": "CurrentApiKey",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/public/leads/dto/intake-lead.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 209,
+      "nonEmptyLines": 173,
+      "classes": [
+        {
+          "name": "VehicleDto",
+          "startLine": 50,
+          "endLine": 56,
+          "methods": [],
+          "properties": [
+            "licensePlate"
+          ]
+        },
+        {
+          "name": "RequestDto",
+          "startLine": 59,
+          "endLine": 65,
+          "methods": [],
+          "properties": [
+            "driverType",
+            "requestType"
+          ]
+        },
+        {
+          "name": "ProfileDto",
+          "startLine": 68,
+          "endLine": 85,
+          "methods": [],
+          "properties": [
+            "gender",
+            "birthDate",
+            "postalCode",
+            "city"
+          ]
+        },
+        {
+          "name": "ClaimDto",
+          "startLine": 88,
+          "endLine": 102,
+          "methods": [],
+          "properties": [
+            "date",
+            "type",
+            "responsibility",
+            "injuries"
+          ]
+        },
+        {
+          "name": "HistoryDto",
+          "startLine": 104,
+          "endLine": 119,
+          "methods": [],
+          "properties": [
+            "licenseMonth",
+            "licenseYear",
+            "claims"
+          ]
+        },
+        {
+          "name": "BonusMalusDto",
+          "startLine": 122,
+          "endLine": 127,
+          "methods": [],
+          "properties": [
+            "coefficient"
+          ]
+        },
+        {
+          "name": "CurrentInsuranceDto",
+          "startLine": 130,
+          "endLine": 138,
+          "methods": [],
+          "properties": [
+            "insured",
+            "insurer"
+          ]
+        },
+        {
+          "name": "LeadContactDto",
+          "startLine": 141,
+          "endLine": 163,
+          "methods": [],
+          "properties": [
+            "firstName",
+            "lastName",
+            "email",
+            "phone",
+            "termsAccepted"
+          ]
+        },
+        {
+          "name": "IntakeLeadDto",
+          "startLine": 165,
+          "endLine": 209,
+          "methods": [],
+          "properties": [
+            "externalId",
+            "insuranceType",
+            "vehicle",
+            "request",
+            "profile",
+            "history",
+            "bonusMalus",
+            "currentInsurance",
+            "contact"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VehicleDto",
+          "line": 50,
+          "isDefault": false
+        },
+        {
+          "name": "RequestDto",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "ProfileDto",
+          "line": 68,
+          "isDefault": false
+        },
+        {
+          "name": "ClaimDto",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "HistoryDto",
+          "line": 104,
+          "isDefault": false
+        },
+        {
+          "name": "BonusMalusDto",
+          "line": 122,
+          "isDefault": false
+        },
+        {
+          "name": "CurrentInsuranceDto",
+          "line": 130,
+          "isDefault": false
+        },
+        {
+          "name": "LeadContactDto",
+          "line": 141,
+          "isDefault": false
+        },
+        {
+          "name": "IntakeLeadDto",
+          "line": 165,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 9,
+        "functionCount": 0,
+        "classCount": 9
+      }
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 34,
+      "classes": [
+        {
+          "name": "PublicLeadsController",
+          "startLine": 13,
+          "endLine": 37,
+          "methods": [
+            "constructor",
+            "create",
+            "parseSource"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PublicLeadsController",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "create",
+          "callee": "CurrentApiKey",
+          "lineNumber": 19
+        },
+        {
+          "caller": "create",
+          "callee": "Body",
+          "lineNumber": 20
+        },
+        {
+          "caller": "create",
+          "callee": "Headers",
+          "lineNumber": 21
+        },
+        {
+          "caller": "create",
+          "callee": "this.publicLeadsService.create",
+          "lineNumber": 23
+        },
+        {
+          "caller": "create",
+          "callee": "this.parseSource",
+          "lineNumber": 26
+        },
+        {
+          "caller": "parseSource",
+          "callee": "source?.toUpperCase",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.service.spec.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 93,
+      "nonEmptyLines": 80,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 57,
+      "classes": [
+        {
+          "name": "PublicLeadsService",
+          "startLine": 17,
+          "endLine": 63,
+          "methods": [
+            "constructor",
+            "create"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LEAD_CREATED_QUEUE",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "PublicLeadsService",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 20
+        },
+        {
+          "caller": "create",
+          "callee": "this.prisma.lead.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create",
+          "callee": "dto.contact.email.toLowerCase",
+          "lineNumber": 36
+        },
+        {
+          "caller": "create",
+          "callee": "JSON.parse",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "JSON.stringify",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "this.leadQueue\n      .add('process', { leadId: lead.id, organizationId })\n      .catch",
+          "lineNumber": 53
+        },
+        {
+          "caller": "create",
+          "callee": "this.leadQueue\n      .add",
+          "lineNumber": 53
+        },
+        {
+          "caller": "create",
+          "callee": "console.error",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "WebhookLeadDto",
+          "startLine": 4,
+          "endLine": 34,
+          "methods": [],
+          "properties": [
+            "firstName",
+            "lastName",
+            "phone",
+            "email",
+            "insuranceType",
+            "source",
+            "metadata"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WebhookLeadDto",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/vapi-webhook.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 44,
+      "classes": [
+        {
+          "name": "VapiWebhookGuard",
+          "startLine": 11,
+          "endLine": 50,
+          "methods": [
+            "constructor",
+            "canActivate"
+          ],
+          "properties": [
+            "secret"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VapiWebhookGuard",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "config.get",
+          "lineNumber": 15
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 28
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 28
+        },
+        {
+          "caller": "canActivate",
+          "callee": "JSON.stringify",
+          "lineNumber": 34
+        },
+        {
+          "caller": "canActivate",
+          "callee": "createHmac('sha256', this.secret).update(rawBody).digest",
+          "lineNumber": 35
+        },
+        {
+          "caller": "canActivate",
+          "callee": "createHmac('sha256', this.secret).update",
+          "lineNumber": 35
+        },
+        {
+          "caller": "canActivate",
+          "callee": "createHmac",
+          "lineNumber": 35
+        },
+        {
+          "caller": "canActivate",
+          "callee": "(signature.startsWith('vv-') ? signature.slice(3) : signature).trim",
+          "lineNumber": 36
+        },
+        {
+          "caller": "canActivate",
+          "callee": "signature.startsWith",
+          "lineNumber": 36
+        },
+        {
+          "caller": "canActivate",
+          "callee": "signature.slice",
+          "lineNumber": 36
+        },
+        {
+          "caller": "canActivate",
+          "callee": "(() => {\n      try {\n        return timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(given, 'hex'));\n      } catch {\n        return false;\n      }\n    })",
+          "lineNumber": 38
+        },
+        {
+          "caller": "canActivate",
+          "callee": "timingSafeEqual",
+          "lineNumber": 40
+        },
+        {
+          "caller": "canActivate",
+          "callee": "Buffer.from",
+          "lineNumber": 40
+        },
+        {
+          "caller": "canActivate",
+          "callee": "Buffer.from",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/webhooks.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 305,
+      "nonEmptyLines": 284,
+      "classes": [
+        {
+          "name": "WebhooksController",
+          "startLine": 70,
+          "endLine": 305,
+          "methods": [
+            "constructor",
+            "createLead",
+            "vapiEvent",
+            "quote",
+            "sendLink",
+            "searchKnowledge",
+            "vapiResult",
+            "resolveToolCall",
+            "parseToolArguments",
+            "resolveOrganizationId"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WebhooksController",
+          "line": 68,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createLead",
+          "callee": "CurrentApiKey",
+          "lineNumber": 84
+        },
+        {
+          "caller": "createLead",
+          "callee": "Body",
+          "lineNumber": 84
+        },
+        {
+          "caller": "createLead",
+          "callee": "this.webhooksService.createLead",
+          "lineNumber": 85
+        },
+        {
+          "caller": "vapiEvent",
+          "callee": "Headers",
+          "lineNumber": 90
+        },
+        {
+          "caller": "vapiEvent",
+          "callee": "Body",
+          "lineNumber": 90
+        },
+        {
+          "caller": "vapiEvent",
+          "callee": "this.voiceService.handleVapiWebhook",
+          "lineNumber": 91
+        },
+        {
+          "caller": "quote",
+          "callee": "Headers",
+          "lineNumber": 103
+        },
+        {
+          "caller": "quote",
+          "callee": "Body",
+          "lineNumber": 104
+        },
+        {
+          "caller": "quote",
+          "callee": "this.logger.log",
+          "lineNumber": 106
+        },
+        {
+          "caller": "quote",
+          "callee": "JSON.stringify(body).slice",
+          "lineNumber": 106
+        },
+        {
+          "caller": "quote",
+          "callee": "JSON.stringify",
+          "lineNumber": 106
+        },
+        {
+          "caller": "quote",
+          "callee": "this.resolveToolCall",
+          "lineNumber": 107
+        },
+        {
+          "caller": "quote",
+          "callee": "this.resolveOrganizationId",
+          "lineNumber": 108
+        },
+        {
+          "caller": "quote",
+          "callee": "String",
+          "lineNumber": 109
+        },
+        {
+          "caller": "quote",
+          "callee": "this.vapiResult",
+          "lineNumber": 112
+        },
+        {
+          "caller": "quote",
+          "callee": "this.pricingService.getQuote",
+          "lineNumber": 116
+        },
+        {
+          "caller": "quote",
+          "callee": "this.vapiResult",
+          "lineNumber": 118
+        },
+        {
+          "caller": "quote",
+          "callee": "this.vapiResult",
+          "lineNumber": 120
+        },
+        {
+          "caller": "quote",
+          "callee": "this.vapiResult",
+          "lineNumber": 122
+        },
+        {
+          "caller": "sendLink",
+          "callee": "Headers",
+          "lineNumber": 134
+        },
+        {
+          "caller": "sendLink",
+          "callee": "Body",
+          "lineNumber": 135
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.logger.log",
+          "lineNumber": 137
+        },
+        {
+          "caller": "sendLink",
+          "callee": "JSON.stringify(body).slice",
+          "lineNumber": 137
+        },
+        {
+          "caller": "sendLink",
+          "callee": "JSON.stringify",
+          "lineNumber": 137
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.resolveToolCall",
+          "lineNumber": 138
+        },
+        {
+          "caller": "sendLink",
+          "callee": "String",
+          "lineNumber": 139
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.resolveOrganizationId",
+          "lineNumber": 140
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.vapiResult",
+          "lineNumber": 143
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.applicationsService.issueSecureLink",
+          "lineNumber": 147
+        },
+        {
+          "caller": "sendLink",
+          "callee": "channels.every",
+          "lineNumber": 149
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.vapiResult",
+          "lineNumber": 150
+        },
+        {
+          "caller": "sendLink",
+          "callee": "issued.expiresAt.toISOString",
+          "lineNumber": 153
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.vapiResult",
+          "lineNumber": 156
+        },
+        {
+          "caller": "sendLink",
+          "callee": "Object.entries(issued.delivery)\n          .map(([k, v]) => `${k}:${v}`)\n          .join",
+          "lineNumber": 160
+        },
+        {
+          "caller": "sendLink",
+          "callee": "Object.entries(issued.delivery)\n          .map",
+          "lineNumber": 160
+        },
+        {
+          "caller": "sendLink",
+          "callee": "Object.entries",
+          "lineNumber": 160
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.vapiResult",
+          "lineNumber": 166
+        },
+        {
+          "caller": "sendLink",
+          "callee": "this.vapiResult",
+          "lineNumber": 168
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Headers",
+          "lineNumber": 181
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Body",
+          "lineNumber": 182
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.logger.log",
+          "lineNumber": 184
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "JSON.stringify(body).slice",
+          "lineNumber": 184
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "JSON.stringify",
+          "lineNumber": 184
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.resolveToolCall",
+          "lineNumber": 185
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.resolveOrganizationId",
+          "lineNumber": 186
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "String",
+          "lineNumber": 187
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Number.isFinite",
+          "lineNumber": 189
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Number",
+          "lineNumber": 189
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Math.min",
+          "lineNumber": 189
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Math.max",
+          "lineNumber": 189
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "Number",
+          "lineNumber": 189
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "question.trim",
+          "lineNumber": 191
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.vapiResult",
+          "lineNumber": 192
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.knowledgeQueryService.query",
+          "lineNumber": 200
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "question.trim",
+          "lineNumber": 200
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.vapiResult",
+          "lineNumber": 202
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "results\n        .map((r, i) => `${i + 1}. ${r.content}`)\n        .join",
+          "lineNumber": 209
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "results\n        .map",
+          "lineNumber": 209
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.vapiResult",
+          "lineNumber": 212
+        },
+        {
+          "caller": "searchKnowledge",
+          "callee": "this.vapiResult",
+          "lineNumber": 214
+        },
+        {
+          "caller": "vapiResult",
+          "callee": "result.replace(/[\\r\\n]+/g, ' ').trim",
+          "lineNumber": 233
+        },
+        {
+          "caller": "vapiResult",
+          "callee": "result.replace",
+          "lineNumber": 233
+        },
+        {
+          "caller": "resolveToolCall",
+          "callee": "this.parseToolArguments",
+          "lineNumber": 249
+        },
+        {
+          "caller": "parseToolArguments",
+          "callee": "JSON.parse",
+          "lineNumber": 271
+        },
+        {
+          "caller": "resolveOrganizationId",
+          "callee": "this.prisma.organization.findFirst",
+          "lineNumber": 290
+        },
+        {
+          "caller": "resolveOrganizationId",
+          "callee": "String",
+          "lineNumber": 301
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/webhooks.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 30,
+      "classes": [
+        {
+          "name": "WebhooksModule",
+          "startLine": 31,
+          "endLine": 31,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "WebhooksModule",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/webhooks.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 47,
+      "nonEmptyLines": 41,
+      "classes": [
+        {
+          "name": "WebhooksService",
+          "startLine": 16,
+          "endLine": 47,
+          "methods": [
+            "constructor",
+            "createLead"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "WebhooksService",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createLead",
+          "callee": "this.prisma.lead.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "createLead",
+          "callee": "dto.email?.toLowerCase",
+          "lineNumber": 32
+        },
+        {
+          "caller": "createLead",
+          "callee": "JSON.parse",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createLead",
+          "callee": "JSON.stringify",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createLead",
+          "callee": "this.leadQueue\n      .add('process', { leadId: lead.id, organizationId })\n      .catch",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createLead",
+          "callee": "this.leadQueue\n      .add",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createLead",
+          "callee": "console.error",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

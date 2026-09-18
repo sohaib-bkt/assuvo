@@ -1,0 +1,49 @@
+{
+ "projectRoot": "/home/sohaibbkt/dev/assuvo",
+ "batchFiles": [
+  {
+   "path": "AGENTS.md",
+   "language": "markdown",
+   "sizeLines": 247,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "README.md",
+   "language": "markdown",
+   "sizeLines": 41,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "handoff.md",
+   "language": "markdown",
+   "sizeLines": 248,
+   "fileCategory": "docs"
+  },
+  {
+   "path": "package.json",
+   "language": "json",
+   "sizeLines": 23,
+   "fileCategory": "config"
+  },
+  {
+   "path": "pnpm-workspace.yaml",
+   "language": "yaml",
+   "sizeLines": 14,
+   "fileCategory": "config"
+  },
+  {
+   "path": "turbo.json",
+   "language": "json",
+   "sizeLines": 22,
+   "fileCategory": "config"
+  }
+ ],
+ "batchImportData": {
+  "AGENTS.md": [],
+  "README.md": [],
+  "handoff.md": [],
+  "package.json": [],
+  "pnpm-workspace.yaml": [],
+  "turbo.json": []
+ }
+}

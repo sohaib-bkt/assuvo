@@ -1,0 +1,1301 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/web/src/app/dashboard/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/page.tsx",
+   "summary": "Main broker dashboard combining stats, leads table, and admin panel based on user role.",
+   "tags": [
+    "dashboard",
+    "lead-management",
+    "overview"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/pricing/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/pricing/page.tsx",
+   "summary": "Dashboard route pairing the page header with the pricing rules panel behind authentication.",
+   "tags": [
+    "dashboard",
+    "pricing",
+    "route-wrapper"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/auth/require-auth.tsx",
+   "type": "file",
+   "name": "require-auth.tsx",
+   "filePath": "apps/web/src/components/auth/require-auth.tsx",
+   "summary": "Auth guard component redirecting unauthenticated users to login while showing a loading skeleton.",
+   "tags": [
+    "authentication",
+    "route-guard",
+    "client-component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "type": "file",
+   "name": "admin-panel.tsx",
+   "filePath": "apps/web/src/components/dashboard/admin-panel.tsx",
+   "summary": "Super-admin panel listing organizations with a creation form and activation controls.",
+   "tags": [
+    "admin",
+    "organization-management",
+    "client-component"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "type": "file",
+   "name": "analytics-panel.tsx",
+   "filePath": "apps/web/src/components/dashboard/analytics-panel.tsx",
+   "summary": "ROI analytics panel showing revenue, conversion, and call-duration metrics with lead breakdowns.",
+   "tags": [
+    "analytics",
+    "roi-metrics",
+    "data-visualization"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "type": "file",
+   "name": "applications-panel.tsx",
+   "filePath": "apps/web/src/components/dashboard/applications-panel.tsx",
+   "summary": "Broker application workspace with dossier detail, document review, payments, consistency checks, and audit views.",
+   "tags": [
+    "applications",
+    "dossier-management",
+    "document-review"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "type": "file",
+   "name": "assistants-panel.tsx",
+   "filePath": "apps/web/src/components/dashboard/assistants-panel.tsx",
+   "summary": "Voice assistant configuration panel managing provider settings, prompts, and call behavior per organization.",
+   "tags": [
+    "voice-assistant",
+    "configuration",
+    "call-settings"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "type": "file",
+   "name": "integrations-panel.tsx",
+   "filePath": "apps/web/src/components/dashboard/integrations-panel.tsx",
+   "summary": "Webhook integrations panel managing outbound endpoints and delivery history.",
+   "tags": [
+    "integrations",
+    "webhooks",
+    "endpoint-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "type": "file",
+   "name": "leads-table.tsx",
+   "filePath": "apps/web/src/components/dashboard/leads-table.tsx",
+   "summary": "Leads table with dashboard stat cards summarizing the lead pipeline and conversions.",
+   "tags": [
+    "lead-management",
+    "data-table",
+    "dashboard-stats"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/page.tsx:DashboardPage",
+   "type": "function",
+   "name": "DashboardPage",
+   "summary": "Role-aware dashboard home switching between admin view and broker leads view.",
+   "tags": [
+    "dashboard",
+    "lead-management",
+    "overview"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    11,
+    38
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/pricing/page.tsx:PricingPage",
+   "type": "function",
+   "name": "PricingPage",
+   "summary": "Authenticated route entry combining the header with the pricing panel.",
+   "tags": [
+    "dashboard",
+    "pricing",
+    "route-wrapper"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    9,
+    36
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/auth/require-auth.tsx:RequireAuth",
+   "type": "function",
+   "name": "RequireAuth",
+   "summary": "Guards dashboard routes by redirecting to login when no session exists.",
+   "tags": [
+    "authentication",
+    "route-guard",
+    "client-component"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    8,
+    32
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/admin-panel.tsx:AdminPanel",
+   "type": "function",
+   "name": "AdminPanel",
+   "summary": "Lists organizations with status badges and activation toggles for super-admins.",
+   "tags": [
+    "admin",
+    "organization-list",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    22,
+    138
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/admin-panel.tsx:CreateOrganizationForm",
+   "type": "function",
+   "name": "CreateOrganizationForm",
+   "summary": "Form creating a new organization with admin user credentials.",
+   "tags": [
+    "admin",
+    "organization-management",
+    "form-handler"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    140,
+    254
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/analytics-panel.tsx:AnalyticsPanel",
+   "type": "function",
+   "name": "AnalyticsPanel",
+   "summary": "Fetches ROI analytics and renders revenue, conversion, and call metric cards.",
+   "tags": [
+    "analytics",
+    "roi-metrics",
+    "data-visualization"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    56,
+    255
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:statusVariant",
+   "type": "function",
+   "name": "statusVariant",
+   "summary": "Maps application status values to badge color variants.",
+   "tags": [
+    "utility",
+    "status-mapping",
+    "presentational"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    53,
+    68
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:canTransition",
+   "type": "function",
+   "name": "canTransition",
+   "summary": "Checks whether an application status transition is allowed.",
+   "tags": [
+    "utility",
+    "status-transition",
+    "validation"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    101,
+    115
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:ApplicationsPanel",
+   "type": "function",
+   "name": "ApplicationsPanel",
+   "summary": "Broker queue listing applications with filters and dossier selection.",
+   "tags": [
+    "applications",
+    "application-queue",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    117,
+    291
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:DossierDetail",
+   "type": "function",
+   "name": "DossierDetail",
+   "summary": "Full dossier view with documents, calls, scoring, and verification sections.",
+   "tags": [
+    "applications",
+    "dossier-detail",
+    "document-review"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    302,
+    534
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:PaymentContractCard",
+   "type": "function",
+   "name": "PaymentContractCard",
+   "summary": "Displays payment contract state and triggers checkout or signing actions.",
+   "tags": [
+    "payments",
+    "contract-management",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    545,
+    677
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:ConsistencyCard",
+   "type": "function",
+   "name": "ConsistencyCard",
+   "summary": "Shows cross-document consistency check results with detected issues.",
+   "tags": [
+    "document-verification",
+    "consistency-check",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    691,
+    740
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:QualityBadge",
+   "type": "function",
+   "name": "QualityBadge",
+   "summary": "Compact badge summarizing call quality score.",
+   "tags": [
+    "call-quality",
+    "score-badge",
+    "presentational"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    754,
+    769
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:QualityDetails",
+   "type": "function",
+   "name": "QualityDetails",
+   "summary": "Expandable breakdown of call quality criteria scores.",
+   "tags": [
+    "call-quality",
+    "score-details",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    771,
+    806
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:CallSummaryCard",
+   "type": "function",
+   "name": "CallSummaryCard",
+   "summary": "Renders the AI-generated call summary with key points.",
+   "tags": [
+    "call-summary",
+    "ai-content",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    828,
+    862
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:FollowUpCard",
+   "type": "function",
+   "name": "FollowUpCard",
+   "summary": "Shows scheduled and completed follow-up reminders for the dossier.",
+   "tags": [
+    "follow-up",
+    "reminder-list",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    864,
+    895
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:AuditTrailCard",
+   "type": "function",
+   "name": "AuditTrailCard",
+   "summary": "Lists audit trail entries recording dossier activity history.",
+   "tags": [
+    "audit-trail",
+    "activity-log",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    897,
+    931
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:InfoRow",
+   "type": "function",
+   "name": "InfoRow",
+   "summary": "Label-value row used across dossier detail sections.",
+   "tags": [
+    "ui-component",
+    "presentational",
+    "layout"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    933,
+    946
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/applications-panel.tsx:AiCheckBadges",
+   "type": "function",
+   "name": "AiCheckBadges",
+   "summary": "Badge row summarizing automated document verification outcomes.",
+   "tags": [
+    "document-verification",
+    "ai-checks",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    966,
+    994
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/assistants-panel.tsx:AssistantsPanel",
+   "type": "function",
+   "name": "AssistantsPanel",
+   "summary": "Organization voice assistant editor for provider config, prompts, and call flow.",
+   "tags": [
+    "voice-assistant",
+    "configuration",
+    "call-settings"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    68,
+    623
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/assistants-panel.tsx:ChecklistItem",
+   "type": "function",
+   "name": "ChecklistItem",
+   "summary": "Checklist row showing setup-task completion state.",
+   "tags": [
+    "ui-component",
+    "checklist",
+    "presentational"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    625,
+    638
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/integrations-panel.tsx:IntegrationsPanel",
+   "type": "function",
+   "name": "IntegrationsPanel",
+   "summary": "Manages outbound webhook endpoints with create, toggle, and delete actions.",
+   "tags": [
+    "integrations",
+    "webhooks",
+    "endpoint-management"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    35,
+    224
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/integrations-panel.tsx:EndpointRow",
+   "type": "function",
+   "name": "EndpointRow",
+   "summary": "Row displaying a webhook endpoint with event subscriptions and actions.",
+   "tags": [
+    "integrations",
+    "webhooks",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    226,
+    290
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/integrations-panel.tsx:DeliveriesList",
+   "type": "function",
+   "name": "DeliveriesList",
+   "summary": "Lists recent webhook delivery attempts with status and retry info.",
+   "tags": [
+    "integrations",
+    "delivery-history",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    292,
+    362
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/leads-table.tsx:statusVariant",
+   "type": "function",
+   "name": "statusVariant",
+   "summary": "Maps lead status values to badge color variants.",
+   "tags": [
+    "utility",
+    "status-mapping",
+    "presentational"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    29,
+    42
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/leads-table.tsx:leadDisplayName",
+   "type": "function",
+   "name": "leadDisplayName",
+   "summary": "Derives a human-readable display name for a lead record.",
+   "tags": [
+    "utility",
+    "formatting",
+    "lead-management"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    57,
+    59
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/leads-table.tsx:StatCard",
+   "type": "function",
+   "name": "StatCard",
+   "summary": "KPI card showing a single dashboard metric with label.",
+   "tags": [
+    "dashboard-stats",
+    "kpi-card",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    80,
+    112
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/leads-table.tsx:DashboardStats",
+   "type": "function",
+   "name": "DashboardStats",
+   "summary": "Stat card group summarizing lead counts and conversion metrics.",
+   "tags": [
+    "dashboard-stats",
+    "kpi-group",
+    "presentational"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    114,
+    152
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/leads-table.tsx:LeadsTable",
+   "type": "function",
+   "name": "LeadsTable",
+   "summary": "Sortable leads table with status badges and row actions.",
+   "tags": [
+    "lead-management",
+    "data-table",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    154,
+    275
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/page.tsx:DashboardPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/page.tsx:DashboardPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/pricing/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/pricing/page.tsx:PricingPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/pricing/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/pricing/page.tsx:PricingPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/auth/require-auth.tsx",
+   "target": "function:apps/web/src/components/auth/require-auth.tsx:RequireAuth",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/auth/require-auth.tsx",
+   "target": "function:apps/web/src/components/auth/require-auth.tsx:RequireAuth",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/admin-panel.tsx:AdminPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/admin-panel.tsx:AdminPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/admin-panel.tsx:CreateOrganizationForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/analytics-panel.tsx:AnalyticsPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/analytics-panel.tsx:AnalyticsPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:statusVariant",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:canTransition",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:ApplicationsPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:ApplicationsPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:DossierDetail",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:PaymentContractCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:ConsistencyCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:QualityBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:QualityDetails",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:CallSummaryCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:FollowUpCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:AuditTrailCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:InfoRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/applications-panel.tsx:AiCheckBadges",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/assistants-panel.tsx:AssistantsPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/assistants-panel.tsx:AssistantsPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/assistants-panel.tsx:ChecklistItem",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/integrations-panel.tsx:IntegrationsPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/integrations-panel.tsx:IntegrationsPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/integrations-panel.tsx:EndpointRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/integrations-panel.tsx:DeliveriesList",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:statusVariant",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:leadDisplayName",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:leadDisplayName",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:StatCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:StatCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:DashboardStats",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:DashboardStats",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:LeadsTable",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "function:apps/web/src/components/dashboard/leads-table.tsx:LeadsTable",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/page.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/pricing/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/pricing/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/pricing/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/auth/require-auth.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/auth/require-auth.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/progress.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/separator.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/tabs.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/components/ui/textarea.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/leads-table.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  }
+ ]
+}

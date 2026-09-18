@@ -1,0 +1,1408 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "type": "file",
+   "name": "api-key.guard.ts",
+   "filePath": "apps/api/src/api-keys/api-key.guard.ts",
+   "summary": "NestJS guard that validates Bearer API keys via ApiKeysService and attaches the organization context to public requests.",
+   "tags": [
+    "api-handler",
+    "middleware",
+    "authentication",
+    "security"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/common/decorators/current-org.decorator.ts",
+   "type": "file",
+   "name": "current-org.decorator.ts",
+   "filePath": "apps/api/src/common/decorators/current-org.decorator.ts",
+   "summary": "Param decorator that extracts the organizationId from the authenticated JWT user on the request.",
+   "tags": [
+    "utility",
+    "decorator",
+    "authentication",
+    "multi-tenancy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/jobs/jobs.module.ts",
+   "type": "file",
+   "name": "jobs.module.ts",
+   "filePath": "apps/api/src/jobs/jobs.module.ts",
+   "summary": "BullMQ jobs module wiring the lead-created queue and LeadsProcessor with voice call capability.",
+   "tags": [
+    "config",
+    "queue",
+    "background-job",
+    "wiring"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/jobs/leads.processor.ts",
+   "type": "file",
+   "name": "leads.processor.ts",
+   "filePath": "apps/api/src/jobs/leads.processor.ts",
+   "summary": "BullMQ worker that triggers an outbound Vapi AI voice call whenever a new lead is created.",
+   "tags": [
+    "background-job",
+    "queue",
+    "voice",
+    "event-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "type": "file",
+   "name": "knowledge-ingestion.service.ts",
+   "filePath": "apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "summary": "RAG ingestion service that extracts text from PDF/MD/CSV uploads, chunks and embeds with Mistral, and upserts vectors to per-org Pinecone namespaces.",
+   "tags": [
+    "service",
+    "rag",
+    "knowledge-base",
+    "embeddings"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Per-organization Pinecone namespaces enforce multi-tenancy; overlapping 1000-char chunks with Mistral embeddings."
+  },
+  {
+   "id": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "type": "file",
+   "name": "knowledge-query.service.ts",
+   "filePath": "apps/api/src/knowledge/knowledge-query.service.ts",
+   "summary": "RAG query service that embeds a question with Mistral, searches Pinecone in the caller's org namespace, and enriches hits with doc names from Postgres.",
+   "tags": [
+    "service",
+    "rag",
+    "knowledge-base",
+    "retrieval"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "type": "file",
+   "name": "knowledge.controller.ts",
+   "filePath": "apps/api/src/knowledge/knowledge.controller.ts",
+   "summary": "JWT-guarded REST controller for knowledge base upload, listing, deletion, ad-hoc query, and live Vapi call search.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "knowledge-base",
+    "rag"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "type": "file",
+   "name": "knowledge.module.ts",
+   "filePath": "apps/api/src/knowledge/knowledge.module.ts",
+   "summary": "NestJS module bundling the knowledge ingestion/query services and controller for org-scoped RAG.",
+   "tags": [
+    "config",
+    "wiring",
+    "knowledge-base",
+    "module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+   "type": "file",
+   "name": "current-api-key.decorator.ts",
+   "filePath": "apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+   "summary": "Param decorator that exposes the ApiKeyRequestContext attached by ApiKeyGuard on public API requests.",
+   "tags": [
+    "utility",
+    "decorator",
+    "authentication",
+    "api-key"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "type": "file",
+   "name": "intake-lead.dto.ts",
+   "filePath": "apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "summary": "Validated DTOs for French auto-insurance lead intake covering vehicle, driver profile, claims history, bonus-malus, and contact details.",
+   "tags": [
+    "validation",
+    "data-model",
+    "type-definition",
+    "dto"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "class-validator nested DTOs modeling French auto insurance fields (bonus-malus coefficient, license plate, claims history)."
+  },
+  {
+   "id": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "type": "file",
+   "name": "public-leads.controller.ts",
+   "filePath": "apps/api/src/public/leads/public-leads.controller.ts",
+   "summary": "Public API-key-guarded endpoint for creating leads with source normalization defaulting to WEBSITE.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "public-api",
+    "lead"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/public/leads/public-leads.service.spec.ts",
+   "type": "file",
+   "name": "public-leads.service.spec.ts",
+   "filePath": "apps/api/src/public/leads/public-leads.service.spec.ts",
+   "summary": "Jest unit tests for PublicLeadsService covering lead creation, email normalization, queueing, and enqueue-failure resilience.",
+   "tags": [
+    "test",
+    "unit-test",
+    "lead",
+    "public-api"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "file",
+   "name": "public-leads.service.ts",
+   "filePath": "apps/api/src/public/leads/public-leads.service.ts",
+   "summary": "Public lead intake service that persists the lead and enqueues async follow-up without blocking the response.",
+   "tags": [
+    "service",
+    "lead",
+    "queue",
+    "public-api"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+   "type": "file",
+   "name": "webhook-lead.dto.ts",
+   "filePath": "apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+   "summary": "Lightweight validated DTO for webhook lead creation requiring only a phone number plus optional contact fields.",
+   "tags": [
+    "validation",
+    "data-model",
+    "type-definition",
+    "dto"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+   "type": "file",
+   "name": "vapi-webhook.guard.ts",
+   "filePath": "apps/api/src/webhooks/vapi-webhook.guard.ts",
+   "summary": "Guard verifying Vapi webhook HMAC-SHA256 signatures with timing-safe comparison; permissive outside production when unconfigured.",
+   "tags": [
+    "middleware",
+    "security",
+    "webhook",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "type": "file",
+   "name": "webhooks.controller.ts",
+   "filePath": "apps/api/src/webhooks/webhooks.controller.ts",
+   "summary": "Central webhook controller handling lead intake, Vapi events, and voice-agent tool calls for quotes, secure links, and knowledge search.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "webhook",
+    "voice"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Resolves polymorphic Vapi function-call payloads (nested toolCalls vs flat test format) into normalized tool invocations."
+  },
+  {
+   "id": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "type": "file",
+   "name": "webhooks.module.ts",
+   "filePath": "apps/api/src/webhooks/webhooks.module.ts",
+   "summary": "NestJS module composing webhook controllers and services with voice, pricing, applications, knowledge, and audit dependencies.",
+   "tags": [
+    "config",
+    "wiring",
+    "webhook",
+    "module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "type": "file",
+   "name": "webhooks.service.ts",
+   "filePath": "apps/api/src/webhooks/webhooks.service.ts",
+   "summary": "Webhook lead service that persists API-key-attributed leads and enqueues async processing resilient to queue failures.",
+   "tags": [
+    "service",
+    "lead",
+    "webhook",
+    "queue"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/api-keys/api-key.guard.ts:ApiKeyGuard",
+   "type": "class",
+   "name": "ApiKeyGuard",
+   "lineRange": [
+    15,
+    39
+   ],
+   "summary": "Bearer API-key guard delegating verification to ApiKeysService and stamping requests with org context.",
+   "tags": [
+    "middleware",
+    "authentication",
+    "security",
+    "guard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/jobs/jobs.module.ts:JobsModule",
+   "type": "class",
+   "name": "JobsModule",
+   "lineRange": [
+    12,
+    12
+   ],
+   "summary": "Module registering the lead-created BullMQ queue and LeadsProcessor.",
+   "tags": [
+    "config",
+    "queue",
+    "module",
+    "wiring"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/jobs/leads.processor.ts:LeadsProcessor",
+   "type": "class",
+   "name": "LeadsProcessor",
+   "lineRange": [
+    14,
+    29
+   ],
+   "summary": "BullMQ worker starting an outbound Vapi qualification call for each new lead job.",
+   "tags": [
+    "background-job",
+    "queue",
+    "voice",
+    "worker"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/knowledge/knowledge-ingestion.service.ts:KnowledgeIngestionService",
+   "type": "class",
+   "name": "KnowledgeIngestionService",
+   "lineRange": [
+    32,
+    301
+   ],
+   "summary": "Ingests org documents into Pinecone with Mistral embeddings; handles chunking, PDF extraction, listing, and deletion.",
+   "tags": [
+    "service",
+    "rag",
+    "embeddings",
+    "knowledge-base"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/knowledge/knowledge-query.service.ts:KnowledgeQueryService",
+   "type": "class",
+   "name": "KnowledgeQueryService",
+   "lineRange": [
+    29,
+    134
+   ],
+   "summary": "Retrieves org-scoped knowledge chunks by embedding questions and querying Pinecone with Postgres enrichment.",
+   "tags": [
+    "service",
+    "rag",
+    "retrieval",
+    "knowledge-base"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/knowledge/knowledge.controller.ts:KnowledgeController",
+   "type": "class",
+   "name": "KnowledgeController",
+   "lineRange": [
+    25,
+    116
+   ],
+   "summary": "Exposes knowledge upload/list/delete/query endpoints plus a Vapi live-call search action.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "knowledge-base",
+    "rag"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/knowledge/knowledge.module.ts:KnowledgeModule",
+   "type": "class",
+   "name": "KnowledgeModule",
+   "lineRange": [
+    11,
+    11
+   ],
+   "summary": "Module providing and exporting knowledge ingestion and query services with its controller.",
+   "tags": [
+    "config",
+    "module",
+    "wiring",
+    "knowledge-base"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:VehicleDto",
+   "type": "class",
+   "name": "VehicleDto",
+   "lineRange": [
+    50,
+    56
+   ],
+   "summary": "Vehicle details for intake, currently capturing the license plate.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "vehicle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:RequestDto",
+   "type": "class",
+   "name": "RequestDto",
+   "lineRange": [
+    59,
+    65
+   ],
+   "summary": "Driver and request type classification for an insurance quote or comparison.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "insurance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:ProfileDto",
+   "type": "class",
+   "name": "ProfileDto",
+   "lineRange": [
+    68,
+    85
+   ],
+   "summary": "Driver profile with gender, birth date, and location used for risk assessment.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "profile"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:ClaimDto",
+   "type": "class",
+   "name": "ClaimDto",
+   "lineRange": [
+    88,
+    102
+   ],
+   "summary": "Single historical claim with date, type, responsibility share, and injury kind.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "claims"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:HistoryDto",
+   "type": "class",
+   "name": "HistoryDto",
+   "lineRange": [
+    104,
+    119
+   ],
+   "summary": "Driving history with license seniority and past claims list.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "claims"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:BonusMalusDto",
+   "type": "class",
+   "name": "BonusMalusDto",
+   "lineRange": [
+    122,
+    127
+   ],
+   "summary": "French bonus-malus coefficient DTO driving premium computation.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "pricing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:CurrentInsuranceDto",
+   "type": "class",
+   "name": "CurrentInsuranceDto",
+   "lineRange": [
+    130,
+    138
+   ],
+   "summary": "Current insurance status and insurer for portability handling.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "insurance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:LeadContactDto",
+   "type": "class",
+   "name": "LeadContactDto",
+   "lineRange": [
+    141,
+    163
+   ],
+   "summary": "Lead contact details with email/phone validation and terms acceptance flag.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "contact"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:IntakeLeadDto",
+   "type": "class",
+   "name": "IntakeLeadDto",
+   "lineRange": [
+    165,
+    209
+   ],
+   "summary": "Root intake DTO composing vehicle, profile, history, and contact sections for lead creation.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "lead"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/public-leads.controller.ts:PublicLeadsController",
+   "type": "class",
+   "name": "PublicLeadsController",
+   "lineRange": [
+    13,
+    37
+   ],
+   "summary": "Public lead intake endpoint resolving the org from the API key and normalizing lead source.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "public-api",
+    "lead"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/public-leads.service.ts:PublicLeadsService",
+   "type": "class",
+   "name": "PublicLeadsService",
+   "lineRange": [
+    17,
+    63
+   ],
+   "summary": "Creates leads from intake DTOs with email normalization and fire-and-forget queueing.",
+   "tags": [
+    "service",
+    "lead",
+    "queue",
+    "public-api"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/webhooks/dto/webhook-lead.dto.ts:WebhookLeadDto",
+   "type": "class",
+   "name": "WebhookLeadDto",
+   "lineRange": [
+    4,
+    34
+   ],
+   "summary": "Minimal webhook lead payload requiring phone with optional identity and metadata.",
+   "tags": [
+    "data-model",
+    "validation",
+    "dto",
+    "webhook"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/webhooks/vapi-webhook.guard.ts:VapiWebhookGuard",
+   "type": "class",
+   "name": "VapiWebhookGuard",
+   "lineRange": [
+    11,
+    50
+   ],
+   "summary": "HMAC signature guard authenticating inbound Vapi webhooks and tool calls.",
+   "tags": [
+    "middleware",
+    "security",
+    "webhook",
+    "guard"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/webhooks/webhooks.controller.ts:WebhooksController",
+   "type": "class",
+   "name": "WebhooksController",
+   "lineRange": [
+    70,
+    305
+   ],
+   "summary": "Handles inbound lead, Vapi event, quote, secure-link, and knowledge-search webhooks for voice agents.",
+   "tags": [
+    "api-handler",
+    "controller",
+    "webhook",
+    "voice"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/webhooks/webhooks.module.ts:WebhooksModule",
+   "type": "class",
+   "name": "WebhooksModule",
+   "lineRange": [
+    31,
+    31
+   ],
+   "summary": "Module wiring webhook controllers with voice, pricing, applications, knowledge, and queue infrastructure.",
+   "tags": [
+    "config",
+    "module",
+    "wiring",
+    "webhook"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/webhooks/webhooks.service.ts:WebhooksService",
+   "type": "class",
+   "name": "WebhooksService",
+   "lineRange": [
+    16,
+    47
+   ],
+   "summary": "Persists webhook-sourced leads and enqueues follow-up processing.",
+   "tags": [
+    "service",
+    "lead",
+    "webhook",
+    "queue"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "target": "class:apps/api/src/api-keys/api-key.guard.ts:ApiKeyGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "target": "class:apps/api/src/api-keys/api-key.guard.ts:ApiKeyGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/jobs/jobs.module.ts",
+   "target": "class:apps/api/src/jobs/jobs.module.ts:JobsModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/jobs/jobs.module.ts",
+   "target": "class:apps/api/src/jobs/jobs.module.ts:JobsModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/jobs/leads.processor.ts",
+   "target": "class:apps/api/src/jobs/leads.processor.ts:LeadsProcessor",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/jobs/leads.processor.ts",
+   "target": "class:apps/api/src/jobs/leads.processor.ts:LeadsProcessor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-ingestion.service.ts:KnowledgeIngestionService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-ingestion.service.ts:KnowledgeIngestionService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-query.service.ts:KnowledgeQueryService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-query.service.ts:KnowledgeQueryService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "class:apps/api/src/knowledge/knowledge.controller.ts:KnowledgeController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "class:apps/api/src/knowledge/knowledge.controller.ts:KnowledgeController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "target": "class:apps/api/src/knowledge/knowledge.module.ts:KnowledgeModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "target": "class:apps/api/src/knowledge/knowledge.module.ts:KnowledgeModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:VehicleDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:VehicleDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:RequestDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:RequestDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:ProfileDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:ProfileDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:ClaimDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:ClaimDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:HistoryDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:HistoryDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:BonusMalusDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:BonusMalusDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:CurrentInsuranceDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:CurrentInsuranceDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:LeadContactDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:LeadContactDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:IntakeLeadDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "target": "class:apps/api/src/public/leads/dto/intake-lead.dto.ts:IntakeLeadDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.controller.ts:PublicLeadsController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.controller.ts:PublicLeadsController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.service.ts:PublicLeadsService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.service.ts:PublicLeadsService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+   "target": "class:apps/api/src/webhooks/dto/webhook-lead.dto.ts:WebhookLeadDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+   "target": "class:apps/api/src/webhooks/dto/webhook-lead.dto.ts:WebhookLeadDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+   "target": "class:apps/api/src/webhooks/vapi-webhook.guard.ts:VapiWebhookGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+   "target": "class:apps/api/src/webhooks/vapi-webhook.guard.ts:VapiWebhookGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.controller.ts:WebhooksController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.controller.ts:WebhooksController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.module.ts:WebhooksModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.module.ts:WebhooksModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.service.ts:WebhooksService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.service.ts:WebhooksService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/common/decorators/current-org.decorator.ts",
+   "target": "file:apps/api/src/common/types/authenticated-user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/jobs/jobs.module.ts",
+   "target": "file:apps/api/src/jobs/leads.processor.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/jobs/jobs.module.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/jobs/jobs.module.ts",
+   "target": "file:apps/api/src/voice/voice.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/jobs/leads.processor.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/jobs/leads.processor.ts",
+   "target": "file:apps/api/src/voice/voice.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "file:apps/api/src/common/decorators/current-org.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "target": "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "target": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "target": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+   "target": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.spec.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.spec.ts",
+   "target": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.spec.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "target": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/applications/applications.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/knowledge/knowledge-query.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/pricing/pricing.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/voice/voice.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/applications/applications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/audit/audit.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/pricing/pricing.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/voice/voice.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/webhooks/outbound-webhooks.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/webhooks/stripe-webhook.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "target": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.service.ts",
+   "target": "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.spec.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "target": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/jobs/leads.processor.ts",
+   "target": "class:apps/api/src/voice/voice.service.ts:VoiceService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-ingestion.service.ts:KnowledgeIngestionService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/knowledge/knowledge.controller.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-query.service.ts:KnowledgeQueryService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.service.ts:PublicLeadsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/webhooks/webhooks.service.ts:WebhooksService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/voice/voice.service.ts:VoiceService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/pricing/pricing.service.ts:PricingService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/applications/applications.service.ts:ApplicationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/webhooks/webhooks.controller.ts",
+   "target": "class:apps/api/src/knowledge/knowledge-query.service.ts:KnowledgeQueryService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

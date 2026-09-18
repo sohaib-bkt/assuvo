@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "file:apps/web/src/app/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "apps/web/src/app/layout.tsx",
+      "summary": "Root Next.js layout that loads Geist fonts, sets Assuvo metadata, and wraps all pages in the Providers tree.",
+      "tags": ["entry-point", "layout", "provider", "styling"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:apps/web/src/app/layout.tsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "filePath": "apps/web/src/app/layout.tsx",
+      "lineRange": [21, 29],
+      "summary": "Renders the html/body shell with font variables and mounts Providers around page children.",
+      "tags": ["layout", "entry-point", "component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/web/src/components/providers.tsx",
+      "type": "file",
+      "name": "providers.tsx",
+      "filePath": "apps/web/src/components/providers.tsx",
+      "summary": "Client-side provider composition wiring ThemeProvider, React Query, AuthProvider, and the global Toaster.",
+      "tags": ["provider", "state-management", "component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:apps/web/src/components/providers.tsx:Providers",
+      "type": "function",
+      "name": "Providers",
+      "filePath": "apps/web/src/components/providers.tsx",
+      "lineRange": [9, 29],
+      "summary": "Creates a per-mount QueryClient with 30s stale time and nests theme, query, auth providers plus toast notifications.",
+      "tags": ["provider", "state-management", "component"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/sonner.tsx",
+      "type": "file",
+      "name": "sonner.tsx",
+      "filePath": "apps/web/src/components/ui/sonner.tsx",
+      "summary": "Themed toast notification wrapper around the sonner library with Lucide status icons and design-token styling.",
+      "tags": ["component", "notification", "theming"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:apps/web/src/components/ui/sonner.tsx:Toaster",
+      "type": "function",
+      "name": "Toaster",
+      "filePath": "apps/web/src/components/ui/sonner.tsx",
+      "lineRange": [7, 47],
+      "summary": "Syncs sonner theme with next-themes and renders styled toasts with custom success, info, warning, error, and loading icons.",
+      "tags": ["notification", "component", "theming"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:apps/web/src/app/layout.tsx",
+      "target": "file:apps/web/src/app/globals.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/web/src/app/layout.tsx",
+      "target": "file:apps/web/src/components/providers.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/web/src/components/providers.tsx",
+      "target": "file:apps/web/src/components/ui/sonner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/web/src/components/providers.tsx",
+      "target": "file:apps/web/src/lib/auth-context.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/web/src/app/layout.tsx",
+      "target": "function:apps/web/src/app/layout.tsx:RootLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/web/src/components/providers.tsx",
+      "target": "function:apps/web/src/components/providers.tsx:Providers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/web/src/components/ui/sonner.tsx",
+      "target": "function:apps/web/src/components/ui/sonner.tsx:Toaster",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/web/src/app/layout.tsx",
+      "target": "function:apps/web/src/app/layout.tsx:RootLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/web/src/components/providers.tsx",
+      "target": "function:apps/web/src/components/providers.tsx:Providers",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/web/src/components/ui/sonner.tsx",
+      "target": "function:apps/web/src/components/ui/sonner.tsx:Toaster",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:apps/web/src/app/layout.tsx:RootLayout",
+      "target": "function:apps/web/src/components/providers.tsx:Providers",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:apps/web/src/components/providers.tsx:Providers",
+      "target": "function:apps/web/src/components/ui/sonner.tsx:Toaster",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:apps/web/src/components/providers.tsx:Providers",
+      "target": "function:apps/web/src/lib/auth-context.tsx:AuthProvider",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

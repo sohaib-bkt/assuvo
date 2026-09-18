@@ -1,0 +1,49 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {
+      "path": "apps/web/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/web/CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/web/README.md",
+      "language": "markdown",
+      "sizeLines": 36,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/web/components.json",
+      "language": "json",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/web/package.json",
+      "language": "json",
+      "sizeLines": 42,
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "language": "json",
+      "sizeLines": 34,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "apps/web/AGENTS.md": [],
+    "apps/web/CLAUDE.md": [],
+    "apps/web/README.md": [],
+    "apps/web/components.json": [],
+    "apps/web/package.json": [],
+    "apps/web/tsconfig.json": []
+  }
+}

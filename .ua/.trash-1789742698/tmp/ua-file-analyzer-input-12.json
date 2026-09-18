@@ -1,0 +1,7 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {"path": ".github/workflows/ci.yml", "language": "yaml", "sizeLines": 83, "fileCategory": "infra"}
+  ],
+  "batchImportData": {".github/workflows/ci.yml": []}
+}

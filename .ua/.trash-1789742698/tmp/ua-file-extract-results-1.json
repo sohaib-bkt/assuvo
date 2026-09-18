@@ -1,0 +1,4668 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 35,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 35,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 35,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "apps/web/src/app/(auth)/login/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 101,
+      "nonEmptyLines": 96,
+      "functions": [
+        {
+          "name": "LoginPage",
+          "startLine": 15,
+          "endLine": 101,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginPage",
+          "line": 15,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LoginPage",
+          "callee": "useAuth",
+          "lineNumber": 16
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useRouter",
+          "lineNumber": 17
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 18
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 20
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "event.preventDefault",
+          "lineNumber": 23
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "loginSchema.safeParse",
+          "lineNumber": 24
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "toast.error",
+          "lineNumber": 26
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 29
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "login",
+          "lineNumber": 31
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.push",
+          "lineNumber": 32
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.refresh",
+          "lineNumber": 33
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "toast.error",
+          "lineNumber": 36
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 38
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "setEmail",
+          "lineNumber": 69
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "setPassword",
+          "lineNumber": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/(auth)/register/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 129,
+      "functions": [
+        {
+          "name": "RegisterPage",
+          "startLine": 15,
+          "endLine": 134,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RegisterPage",
+          "line": 15,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RegisterPage",
+          "callee": "useAuth",
+          "lineNumber": 16
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useRouter",
+          "lineNumber": 17
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useState",
+          "lineNumber": 18
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useState",
+          "lineNumber": 20
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useState",
+          "lineNumber": 21
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "event.preventDefault",
+          "lineNumber": 26
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "registerSchema.safeParse",
+          "lineNumber": 27
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "toast.error",
+          "lineNumber": 35
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "register",
+          "lineNumber": 40
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.push",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.refresh",
+          "lineNumber": 42
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "toast.error",
+          "lineNumber": 45
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 47
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "setOrganizationName",
+          "lineNumber": 77
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "setFirstName",
+          "lineNumber": 84
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "setLastName",
+          "lineNumber": 88
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "setEmail",
+          "lineNumber": 100
+        },
+        {
+          "caller": "RegisterPage",
+          "callee": "setPassword",
+          "lineNumber": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/client/[token]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 389,
+      "nonEmptyLines": 373,
+      "functions": [
+        {
+          "name": "ClientDossierPage",
+          "startLine": 60,
+          "endLine": 389,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClientDossierPage",
+          "line": 60,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useParams",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 64
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 65
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 66
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 67
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 68
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 69
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 70
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 71
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useState",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useRef",
+          "lineNumber": 73
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useEffect",
+          "lineNumber": 80
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "(async () => {\n      try {\n        const data = await api.get<Dossier>(\n          `/public/applications/${token}`,\n          { auth: false },\n        );\n        if (cancelled) {\n          return;\n        }\n        setDossier(data);\n        setFirstName(data.client.firstName ?? \"\");\n        setLastName(data.client.lastName ?? \"\");\n        setEmail(data.client.email ?? \"\");\n        setPhone(data.client.phone ?? \"\");\n      } catch (err) {\n        if (!cancelled) {\n          setError(\n            err instanceof ApiError && err.message === \"SECURE_LINK_EXPIRED\"\n              ? \"Ce lien sécurisé a expiré. Contactez votre courtier pour en recevoir un nouveau.\"\n              : \"Ce lien sécurisé est invalide ou a été révoqué.\",\n          );\n        }\n      } finally {\n        if (!cancelled) {\n          setLoading(false);\n        }\n      }\n    })",
+          "lineNumber": 85
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "await api.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setDossier",
+          "lineNumber": 94
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setFirstName",
+          "lineNumber": 95
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setLastName",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setEmail",
+          "lineNumber": 97
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setPhone",
+          "lineNumber": 98
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setError",
+          "lineNumber": 101
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setLoading",
+          "lineNumber": 109
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useCallback",
+          "lineNumber": 118
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setSavingInfo",
+          "lineNumber": 119
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "await api.patch",
+          "lineNumber": 121
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "firstName.trim",
+          "lineNumber": 124
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "lastName.trim",
+          "lineNumber": 125
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "email.trim",
+          "lineNumber": 126
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "phone.trim",
+          "lineNumber": 127
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setDossier",
+          "lineNumber": 131
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "toast.success",
+          "lineNumber": 132
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "toast.error",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setSavingInfo",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "useCallback",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "toast.error",
+          "lineNumber": 145
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setUploadingName",
+          "lineNumber": 148
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "body.append",
+          "lineNumber": 151
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "body.append",
+          "lineNumber": 152
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "fetch",
+          "lineNumber": 153
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "getApiUrl",
+          "lineNumber": 154
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "toast.success",
+          "lineNumber": 160
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "await api.get",
+          "lineNumber": 164
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setDossier",
+          "lineNumber": 168
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "toast.error",
+          "lineNumber": 170
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setUploadingName",
+          "lineNumber": 172
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "dossier.requiredDocuments.every",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "new Date(dossier.expiresAt).toLocaleDateString",
+          "lineNumber": 225
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setFirstName",
+          "lineNumber": 243
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setLastName",
+          "lineNumber": 252
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setEmail",
+          "lineNumber": 262
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "setPhone",
+          "lineNumber": 271
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "dossier.requiredDocuments.map",
+          "lineNumber": 298
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "handleUpload",
+          "lineNumber": 332
+        },
+        {
+          "caller": "ClientDossierPage",
+          "callee": "dossier.documents.map",
+          "lineNumber": 349
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 302,
+      "nonEmptyLines": 287,
+      "functions": [
+        {
+          "name": "OrganizationConfigPage",
+          "startLine": 18,
+          "endLine": 302,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrganizationConfigPage",
+          "line": 18,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useParams",
+          "lineNumber": 19
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useRouter",
+          "lineNumber": 20
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useAuth",
+          "lineNumber": 21
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useQueryClient",
+          "lineNumber": 22
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useQuery",
+          "lineNumber": 33
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "api.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "Boolean",
+          "lineNumber": 36
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useEffect",
+          "lineNumber": 39
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setTwilioNumber",
+          "lineNumber": 41
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setVapiAssistantId",
+          "lineNumber": 42
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setResendFrom",
+          "lineNumber": 43
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setTwilioSmsFrom",
+          "lineNumber": 44
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "useMutation",
+          "lineNumber": 47
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "api.patch",
+          "lineNumber": 49
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 51
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 52
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "toast.success",
+          "lineNumber": 53
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "toast.error",
+          "lineNumber": 55
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "router.push",
+          "lineNumber": 62
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "router.push",
+          "lineNumber": 77
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "router.push",
+          "lineNumber": 88
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setVapiAssistantId",
+          "lineNumber": 116
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setVapiApiKey",
+          "lineNumber": 130
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setTwilioNumber",
+          "lineNumber": 142
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setStripeSecretKey",
+          "lineNumber": 171
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setStripeWebhookSecret",
+          "lineNumber": 184
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setResendApiKey",
+          "lineNumber": 216
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setResendFrom",
+          "lineNumber": 225
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "setTwilioSmsFrom",
+          "lineNumber": 256
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "save.mutate",
+          "lineNumber": 273
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "twilioNumber.trim",
+          "lineNumber": 274
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "vapiAssistantId.trim",
+          "lineNumber": 275
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "vapiApiKey.trim",
+          "lineNumber": 276
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "stripeSecretKey.trim",
+          "lineNumber": 277
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "stripeWebhookSecret.trim",
+          "lineNumber": 278
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "resendApiKey.trim",
+          "lineNumber": 279
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "resendFrom.trim",
+          "lineNumber": 280
+        },
+        {
+          "caller": "OrganizationConfigPage",
+          "callee": "twilioSmsFrom.trim",
+          "lineNumber": 281
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/analytics/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "AnalyticsPage",
+          "startLine": 8,
+          "endLine": 23,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AnalyticsPage",
+          "line": 8,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AnalyticsPage",
+          "callee": "useAuth",
+          "lineNumber": 9
+        },
+        {
+          "caller": "AnalyticsPage",
+          "callee": "useRouter",
+          "lineNumber": 10
+        },
+        {
+          "caller": "AnalyticsPage",
+          "callee": "useEffect",
+          "lineNumber": 12
+        },
+        {
+          "caller": "AnalyticsPage",
+          "callee": "router.replace",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/applications/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "ApplicationsPage",
+          "startLine": 8,
+          "endLine": 23,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApplicationsPage",
+          "line": 8,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ApplicationsPage",
+          "callee": "useAuth",
+          "lineNumber": 9
+        },
+        {
+          "caller": "ApplicationsPage",
+          "callee": "useRouter",
+          "lineNumber": 10
+        },
+        {
+          "caller": "ApplicationsPage",
+          "callee": "useEffect",
+          "lineNumber": 12
+        },
+        {
+          "caller": "ApplicationsPage",
+          "callee": "router.replace",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/assistants/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "AssistantsPage",
+          "startLine": 5,
+          "endLine": 7,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AssistantsPage",
+          "line": 5,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/integrations/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "IntegrationsPage",
+          "startLine": 5,
+          "endLine": 7,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "IntegrationsPage",
+          "line": 5,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "DashboardLayout",
+          "startLine": 4,
+          "endLine": 13,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DashboardLayout",
+          "line": 4,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 32,
+      "functions": [
+        {
+          "name": "DashboardPage",
+          "startLine": 11,
+          "endLine": 38,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DashboardPage",
+          "line": 11,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DashboardPage",
+          "callee": "useAuth",
+          "lineNumber": 12
+        },
+        {
+          "caller": "DashboardPage",
+          "callee": "useQuery",
+          "lineNumber": 14
+        },
+        {
+          "caller": "DashboardPage",
+          "callee": "api.get",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/dashboard/pricing/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 30,
+      "functions": [
+        {
+          "name": "PricingPage",
+          "startLine": 9,
+          "endLine": 36,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PricingPage",
+          "line": 9,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PricingPage",
+          "callee": "useAuth",
+          "lineNumber": 10
+        },
+        {
+          "caller": "PricingPage",
+          "callee": "useRouter",
+          "lineNumber": 11
+        },
+        {
+          "caller": "PricingPage",
+          "callee": "useEffect",
+          "lineNumber": 13
+        },
+        {
+          "caller": "PricingPage",
+          "callee": "router.replace",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/auth/require-auth.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 26,
+      "functions": [
+        {
+          "name": "RequireAuth",
+          "startLine": 8,
+          "endLine": 32,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RequireAuth",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RequireAuth",
+          "callee": "useAuth",
+          "lineNumber": 9
+        },
+        {
+          "caller": "RequireAuth",
+          "callee": "useRouter",
+          "lineNumber": 10
+        },
+        {
+          "caller": "RequireAuth",
+          "callee": "useEffect",
+          "lineNumber": 12
+        },
+        {
+          "caller": "RequireAuth",
+          "callee": "router.replace",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/admin-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 254,
+      "nonEmptyLines": 242,
+      "functions": [
+        {
+          "name": "maskKey",
+          "startLine": 17,
+          "endLine": 20,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "AdminPanel",
+          "startLine": 22,
+          "endLine": 138,
+          "params": []
+        },
+        {
+          "name": "CreateOrganizationForm",
+          "startLine": 140,
+          "endLine": 254,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminPanel",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 19
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 19
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "useQueryClient",
+          "lineNumber": 23
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "useQuery",
+          "lineNumber": 25
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "api.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "useMutation",
+          "lineNumber": 30
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "api.patch",
+          "lineNumber": 32
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "toast.success",
+          "lineNumber": 35
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "toast.error",
+          "lineNumber": 37
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "Array.from({ length: 3 }).map",
+          "lineNumber": 53
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "Array.from",
+          "lineNumber": 53
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "(organizations ?? []).map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "org.pricingRules.find",
+          "lineNumber": 87
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "(org.pricingRules.find((r) => r.insuranceType === \"AUTO\")!.priceCents / 100).toFixed",
+          "lineNumber": 88
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "org.pricingRules.find",
+          "lineNumber": 88
+        },
+        {
+          "caller": "AdminPanel",
+          "callee": "toggleActive.mutate",
+          "lineNumber": 122
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useQueryClient",
+          "lineNumber": 141
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 142
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 143
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 144
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 145
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 146
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 147
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 148
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 149
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 150
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 151
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 152
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useState",
+          "lineNumber": 153
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "useMutation",
+          "lineNumber": 155
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "api.post",
+          "lineNumber": 157
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 159
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setApiKey",
+          "lineNumber": 160
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "toast.success",
+          "lineNumber": 161
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "toast.error",
+          "lineNumber": 163
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "event.preventDefault",
+          "lineNumber": 167
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "Math.round",
+          "lineNumber": 169
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "parseFloat",
+          "lineNumber": 169
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "create.mutate",
+          "lineNumber": 171
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setName",
+          "lineNumber": 197
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setBrokerEmail",
+          "lineNumber": 201
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setBrokerPassword",
+          "lineNumber": 205
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setTwilioNumber",
+          "lineNumber": 209
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setVapiAssistantId",
+          "lineNumber": 213
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setAutoPriceCents",
+          "lineNumber": 217
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setStripeSecretKey",
+          "lineNumber": 221
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setStripeWebhookSecret",
+          "lineNumber": 225
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setResendApiKey",
+          "lineNumber": 229
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setResendFrom",
+          "lineNumber": 233
+        },
+        {
+          "caller": "CreateOrganizationForm",
+          "callee": "setTwilioSmsFrom",
+          "lineNumber": 237
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/analytics-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 255,
+      "nonEmptyLines": 241,
+      "functions": [
+        {
+          "name": "formatEuros",
+          "startLine": 41,
+          "endLine": 47,
+          "params": [
+            "cents"
+          ]
+        },
+        {
+          "name": "formatDuration",
+          "startLine": 49,
+          "endLine": 54,
+          "params": [
+            "seconds"
+          ]
+        },
+        {
+          "name": "AnalyticsPanel",
+          "startLine": 56,
+          "endLine": 255,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AnalyticsPanel",
+          "line": 56,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatEuros",
+          "callee": "new Intl.NumberFormat(\"fr-FR\", {\n    style: \"currency\",\n    currency: \"EUR\",\n    maximumFractionDigits: cents % 100 === 0 ? 0 : 2,\n  }).format",
+          "lineNumber": 42
+        },
+        {
+          "caller": "formatDuration",
+          "callee": "Math.floor",
+          "lineNumber": 51
+        },
+        {
+          "caller": "formatDuration",
+          "callee": "Math.round",
+          "lineNumber": 52
+        },
+        {
+          "caller": "formatDuration",
+          "callee": "sec.toString().padStart",
+          "lineNumber": 53
+        },
+        {
+          "caller": "formatDuration",
+          "callee": "sec.toString",
+          "lineNumber": 53
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "useQuery",
+          "lineNumber": 59
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "api.get",
+          "lineNumber": 62
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "Array.from({ length: 4 }).map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "Array.from",
+          "lineNumber": 70
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "Math.max",
+          "lineNumber": 79
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "data.funnel.map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "PERIODS.map",
+          "lineNumber": 91
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "setDays",
+          "lineNumber": 95
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "cn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "formatEuros",
+          "lineNumber": 112
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "formatDuration",
+          "lineNumber": 133
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "data.funnel.map",
+          "lineNumber": 160
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "Math.round",
+          "lineNumber": 164
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "cn",
+          "lineNumber": 173
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "Math.max",
+          "lineNumber": 188
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "data.products.map",
+          "lineNumber": 232
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "formatEuros",
+          "lineNumber": 238
+        },
+        {
+          "caller": "AnalyticsPanel",
+          "callee": "formatEuros",
+          "lineNumber": 244
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/applications-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 994,
+      "nonEmptyLines": 935,
+      "functions": [
+        {
+          "name": "statusVariant",
+          "startLine": 53,
+          "endLine": 68,
+          "params": [
+            "status"
+          ]
+        },
+        {
+          "name": "canTransition",
+          "startLine": 101,
+          "endLine": 115,
+          "params": [
+            "from",
+            "to"
+          ]
+        },
+        {
+          "name": "ApplicationsPanel",
+          "startLine": 117,
+          "endLine": 291,
+          "params": []
+        },
+        {
+          "name": "DossierDetail",
+          "startLine": 302,
+          "endLine": 534,
+          "params": [
+            "{\n  detail,\n  reviewingDocument,\n  onReview,\n  updatingStatus,\n  onUpdateStatus,\n  currentStatusPending,\n}"
+          ]
+        },
+        {
+          "name": "PaymentContractCard",
+          "startLine": 545,
+          "endLine": 677,
+          "params": [
+            "{ detail }"
+          ]
+        },
+        {
+          "name": "ConsistencyCard",
+          "startLine": 691,
+          "endLine": 740,
+          "params": [
+            "{\n  issues,\n  checkedCount,\n}"
+          ]
+        },
+        {
+          "name": "QualityBadge",
+          "startLine": 754,
+          "endLine": 769,
+          "params": [
+            "{ quality }"
+          ]
+        },
+        {
+          "name": "QualityDetails",
+          "startLine": 771,
+          "endLine": 806,
+          "params": [
+            "{ quality }"
+          ]
+        },
+        {
+          "name": "RowAvatar",
+          "startLine": 808,
+          "endLine": 816,
+          "params": [
+            "{ name }"
+          ]
+        },
+        {
+          "name": "ScoreBadge",
+          "startLine": 818,
+          "endLine": 826,
+          "params": [
+            "{ score }"
+          ]
+        },
+        {
+          "name": "CallSummaryCard",
+          "startLine": 828,
+          "endLine": 862,
+          "params": [
+            "{ calls }"
+          ]
+        },
+        {
+          "name": "FollowUpCard",
+          "startLine": 864,
+          "endLine": 895,
+          "params": [
+            "{ followUps }"
+          ]
+        },
+        {
+          "name": "AuditTrailCard",
+          "startLine": 897,
+          "endLine": 931,
+          "params": [
+            "{ applicationId }"
+          ]
+        },
+        {
+          "name": "InfoRow",
+          "startLine": 933,
+          "endLine": 946,
+          "params": [
+            "{\n  label,\n  value,\n}"
+          ]
+        },
+        {
+          "name": "DocumentBadge",
+          "startLine": 948,
+          "endLine": 956,
+          "params": [
+            "{ status }"
+          ]
+        },
+        {
+          "name": "AiCheckBadges",
+          "startLine": 966,
+          "endLine": 994,
+          "params": [
+            "{\n  ocrStatus,\n  verification,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApplicationsPanel",
+          "line": 117,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "canTransition",
+          "callee": "FLOW_ORDER.indexOf",
+          "lineNumber": 103
+        },
+        {
+          "caller": "canTransition",
+          "callee": "FLOW_ORDER.indexOf",
+          "lineNumber": 104
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useQueryClient",
+          "lineNumber": 118
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useState",
+          "lineNumber": 119
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useState",
+          "lineNumber": 120
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useQuery",
+          "lineNumber": 122
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "api.get",
+          "lineNumber": 125
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useQuery",
+          "lineNumber": 130
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "api.get",
+          "lineNumber": 132
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "Boolean",
+          "lineNumber": 133
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useMutation",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "api.post",
+          "lineNumber": 138
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "toast.success",
+          "lineNumber": 143
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 148
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "toast.error",
+          "lineNumber": 150
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useMutation",
+          "lineNumber": 153
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "api.patch",
+          "lineNumber": 155
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "toast.success",
+          "lineNumber": 157
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "toast.error",
+          "lineNumber": 160
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useMemo",
+          "lineNumber": 163
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "useMemo",
+          "lineNumber": 166
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "applications.filter",
+          "lineNumber": 167
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "STATUS_FILTERS.map",
+          "lineNumber": 186
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "setStatusFilter",
+          "lineNumber": 192
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "Array.from({ length: 4 }).map",
+          "lineNumber": 201
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "Array.from",
+          "lineNumber": 201
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "applications.map",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "setSelectedId",
+          "lineNumber": 221
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "statusVariant",
+          "lineNumber": 236
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "reviewDocument.mutate",
+          "lineNumber": 278
+        },
+        {
+          "caller": "ApplicationsPanel",
+          "callee": "updateStatus.mutate",
+          "lineNumber": 285
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "Object.entries(detail.formData).filter",
+          "lineNumber": 313
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "Object.entries",
+          "lineNumber": 313
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "NEXT_STATUSES.filter",
+          "lineNumber": 316
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "canTransition",
+          "lineNumber": 317
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "new Date(detail.createdAt).toLocaleDateString",
+          "lineNumber": 327
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "[client?.firstName, client?.lastName].filter(Boolean).join",
+          "lineNumber": 334
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "[client?.firstName, client?.lastName].filter",
+          "lineNumber": 334
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "[detail.lead?.firstName, detail.lead?.lastName].filter(Boolean).join",
+          "lineNumber": 335
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "[detail.lead?.firstName, detail.lead?.lastName].filter",
+          "lineNumber": 335
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "new Date(latestLink.expiresAt).toLocaleDateString",
+          "lineNumber": 345
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "formDataEntries.map",
+          "lineNumber": 357
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "JSON.stringify",
+          "lineNumber": 360
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "String",
+          "lineNumber": 360
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "remainingNext.map",
+          "lineNumber": 372
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "onUpdateStatus",
+          "lineNumber": 378
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "detail.documents.map",
+          "lineNumber": 401
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "new Date(document.createdAt).toLocaleString",
+          "lineNumber": 419
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "document.verification.reasons!.map",
+          "lineNumber": 433
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "onReview",
+          "lineNumber": 445
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "onReview",
+          "lineNumber": 455
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "detail.calls.map",
+          "lineNumber": 479
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "new Date(call.createdAt).toLocaleString",
+          "lineNumber": 492
+        },
+        {
+          "caller": "DossierDetail",
+          "callee": "call.messages.map",
+          "lineNumber": 504
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "useQueryClient",
+          "lineNumber": 546
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "useRef",
+          "lineNumber": 547
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "useMutation",
+          "lineNumber": 549
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "api.post",
+          "lineNumber": 551
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.success",
+          "lineNumber": 558
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.warning",
+          "lineNumber": 560
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.warning",
+          "lineNumber": 562
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 564
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.error",
+          "lineNumber": 567
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "error.message.includes",
+          "lineNumber": 568
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "useMutation",
+          "lineNumber": 574
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "body.append",
+          "lineNumber": 577
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "fetch",
+          "lineNumber": 578
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "getStoredTokens",
+          "lineNumber": 582
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "response.json",
+          "lineNumber": 589
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.success",
+          "lineNumber": 593
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.warning",
+          "lineNumber": 595
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 597
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "toast.error",
+          "lineNumber": 599
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "Boolean",
+          "lineNumber": 602
+        },
+        {
+          "caller": "handleSendContract",
+          "callee": "toast.error",
+          "lineNumber": 610
+        },
+        {
+          "caller": "handleSendContract",
+          "callee": "sendContract.mutate",
+          "lineNumber": 613
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "new Date(detail.paidAt).toLocaleString",
+          "lineNumber": 630
+        },
+        {
+          "caller": "PaymentContractCard",
+          "callee": "paymentLink.mutate",
+          "lineNumber": 642
+        },
+        {
+          "caller": "ConsistencyCard",
+          "callee": "issues.filter",
+          "lineNumber": 698
+        },
+        {
+          "caller": "ConsistencyCard",
+          "callee": "issues.map",
+          "lineNumber": 720
+        },
+        {
+          "caller": "QualityBadge",
+          "callee": "cn",
+          "lineNumber": 763
+        },
+        {
+          "caller": "QualityDetails",
+          "callee": "cn",
+          "lineNumber": 775
+        },
+        {
+          "caller": "QualityDetails",
+          "callee": "cn",
+          "lineNumber": 780
+        },
+        {
+          "caller": "QualityDetails",
+          "callee": "quality.criteria.map",
+          "lineNumber": 790
+        },
+        {
+          "caller": "QualityDetails",
+          "callee": "cn",
+          "lineNumber": 792
+        },
+        {
+          "caller": "RowAvatar",
+          "callee": "(name ?? \"?\").trim().split",
+          "lineNumber": 809
+        },
+        {
+          "caller": "RowAvatar",
+          "callee": "(name ?? \"?\").trim",
+          "lineNumber": 809
+        },
+        {
+          "caller": "RowAvatar",
+          "callee": "text.toUpperCase",
+          "lineNumber": 813
+        },
+        {
+          "caller": "CallSummaryCard",
+          "callee": "calls.filter",
+          "lineNumber": 829
+        },
+        {
+          "caller": "CallSummaryCard",
+          "callee": "withSummaries.map",
+          "lineNumber": 845
+        },
+        {
+          "caller": "CallSummaryCard",
+          "callee": "new Date(call.startedAt ?? call.createdAt).toLocaleString",
+          "lineNumber": 849
+        },
+        {
+          "caller": "FollowUpCard",
+          "callee": "followUps.map",
+          "lineNumber": 879
+        },
+        {
+          "caller": "FollowUpCard",
+          "callee": "new Date(followUp.createdAt).toLocaleString",
+          "lineNumber": 885
+        },
+        {
+          "caller": "AuditTrailCard",
+          "callee": "useQuery",
+          "lineNumber": 898
+        },
+        {
+          "caller": "AuditTrailCard",
+          "callee": "api.get",
+          "lineNumber": 900
+        },
+        {
+          "caller": "AuditTrailCard",
+          "callee": "entries.map",
+          "lineNumber": 918
+        },
+        {
+          "caller": "AuditTrailCard",
+          "callee": "new Date(entry.createdAt).toLocaleString",
+          "lineNumber": 922
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 16,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/assistants-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 638,
+      "nonEmptyLines": 604,
+      "functions": [
+        {
+          "name": "AssistantsPanel",
+          "startLine": 68,
+          "endLine": 623,
+          "params": []
+        },
+        {
+          "name": "ChecklistItem",
+          "startLine": 625,
+          "endLine": 638,
+          "params": [
+            "{ label, done }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AssistantsPanel",
+          "line": 68,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useQueryClient",
+          "lineNumber": 69
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useRef",
+          "lineNumber": 70
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 71
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 72
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 73
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 74
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 75
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 76
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 77
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useState",
+          "lineNumber": 78
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useQuery",
+          "lineNumber": 80
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.get",
+          "lineNumber": 82
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useQuery",
+          "lineNumber": 85
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useQuery",
+          "lineNumber": 90
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.get",
+          "lineNumber": 92
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useQuery",
+          "lineNumber": 95
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.get",
+          "lineNumber": 97
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useEffect",
+          "lineNumber": 100
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setVapiAssistantId",
+          "lineNumber": 102
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setTwilioNumber",
+          "lineNumber": 103
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useQuery",
+          "lineNumber": 107
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useMutation",
+          "lineNumber": 112
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "postForm",
+          "lineNumber": 113
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 115
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.error",
+          "lineNumber": 118
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useMutation",
+          "lineNumber": 122
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.delete",
+          "lineNumber": 123
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 125
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useMutation",
+          "lineNumber": 129
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.post",
+          "lineNumber": 131
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setTestResult",
+          "lineNumber": 137
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setIsTesting",
+          "lineNumber": 138
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setIsTesting",
+          "lineNumber": 141
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useMutation",
+          "lineNumber": 145
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.patch",
+          "lineNumber": 147
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 149
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 150
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setVapiApiKey",
+          "lineNumber": 151
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.success",
+          "lineNumber": 152
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.error",
+          "lineNumber": 154
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useMutation",
+          "lineNumber": 157
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.post",
+          "lineNumber": 159
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.success",
+          "lineNumber": 165
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.error",
+          "lineNumber": 169
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.error",
+          "lineNumber": 172
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "useMutation",
+          "lineNumber": 175
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "api.patch",
+          "lineNumber": 177
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 179
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.success",
+          "lineNumber": 180
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "toast.error",
+          "lineNumber": 182
+        },
+        {
+          "caller": "handleFileUpload",
+          "callee": "file.name.endsWith",
+          "lineNumber": 189
+        },
+        {
+          "caller": "handleFileUpload",
+          "callee": "file.name.endsWith",
+          "lineNumber": 191
+        },
+        {
+          "caller": "handleFileUpload",
+          "callee": "file.name.endsWith",
+          "lineNumber": 193
+        },
+        {
+          "caller": "handleFileUpload",
+          "callee": "formData.append",
+          "lineNumber": 198
+        },
+        {
+          "caller": "handleFileUpload",
+          "callee": "formData.append",
+          "lineNumber": 199
+        },
+        {
+          "caller": "handleFileUpload",
+          "callee": "uploadMutation.mutate",
+          "lineNumber": 201
+        },
+        {
+          "caller": "handleTestSearch",
+          "callee": "testQuestion.trim",
+          "lineNumber": 205
+        },
+        {
+          "caller": "handleTestSearch",
+          "callee": "setIsTesting",
+          "lineNumber": 206
+        },
+        {
+          "caller": "handleTestSearch",
+          "callee": "testSearchMutation.mutate",
+          "lineNumber": 207
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "fileInputRef.current?.click",
+          "lineNumber": 278
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "docs.map",
+          "lineNumber": 299
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "getStatusBadge",
+          "lineNumber": 309
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "new Date(doc.createdAt).toLocaleDateString",
+          "lineNumber": 318
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "deleteDocMutation.mutate",
+          "lineNumber": 323
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setVapiApiKey",
+          "lineNumber": 384
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setVapiAssistantId",
+          "lineNumber": 396
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setTwilioNumber",
+          "lineNumber": 408
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "saveAssistantConfigMutation.mutate",
+          "lineNumber": 417
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "vapiApiKey.trim",
+          "lineNumber": 418
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "vapiAssistantId.trim",
+          "lineNumber": 419
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "twilioNumber.trim",
+          "lineNumber": 420
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "verifyVoiceMutation.mutate",
+          "lineNumber": 436
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setStripeSecretKey",
+          "lineNumber": 481
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setStripeWebhookSecret",
+          "lineNumber": 494
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "saveStripeConfigMutation.mutate",
+          "lineNumber": 502
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "stripeSecretKey.trim",
+          "lineNumber": 503
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "stripeWebhookSecret.trim",
+          "lineNumber": 504
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "setTestQuestion",
+          "lineNumber": 540
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "testQuestion.trim",
+          "lineNumber": 546
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "testResult.results.map",
+          "lineNumber": 564
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "(result.score * 100).toFixed",
+          "lineNumber": 569
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "result.content.slice",
+          "lineNumber": 574
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "Boolean",
+          "lineNumber": 603
+        },
+        {
+          "caller": "AssistantsPanel",
+          "callee": "Boolean",
+          "lineNumber": 607
+        },
+        {
+          "caller": "ChecklistItem",
+          "callee": "cn",
+          "lineNumber": 633
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/integrations-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 362,
+      "nonEmptyLines": 338,
+      "functions": [
+        {
+          "name": "IntegrationsPanel",
+          "startLine": 35,
+          "endLine": 224,
+          "params": []
+        },
+        {
+          "name": "EndpointRow",
+          "startLine": 226,
+          "endLine": 290,
+          "params": [
+            "{\n  endpoint,\n  expanded,\n  onToggleExpanded,\n  onToggleActive,\n  onDelete,\n  onReplay,\n  replaying,\n}"
+          ]
+        },
+        {
+          "name": "DeliveriesList",
+          "startLine": 292,
+          "endLine": 362,
+          "params": [
+            "{\n  endpointId,\n  onReplay,\n  replaying,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "IntegrationsPanel",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useQueryClient",
+          "lineNumber": 36
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useState",
+          "lineNumber": 37
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useState",
+          "lineNumber": 38
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useQuery",
+          "lineNumber": 42
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "api.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "invalidate",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 47
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useMutation",
+          "lineNumber": 49
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "api.post",
+          "lineNumber": 51
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.success",
+          "lineNumber": 53
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setCreatedSecret",
+          "lineNumber": 54
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setUrl",
+          "lineNumber": 55
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setSelectedEvents",
+          "lineNumber": 56
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "invalidate",
+          "lineNumber": 57
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.error",
+          "lineNumber": 59
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useMutation",
+          "lineNumber": 62
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "api.patch",
+          "lineNumber": 64
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "invalidate",
+          "lineNumber": 65
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.error",
+          "lineNumber": 66
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useMutation",
+          "lineNumber": 69
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "api.delete",
+          "lineNumber": 70
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.success",
+          "lineNumber": 72
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "invalidate",
+          "lineNumber": 73
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.error",
+          "lineNumber": 75
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "useMutation",
+          "lineNumber": 78
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "api.post",
+          "lineNumber": 80
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.success",
+          "lineNumber": 82
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setTimeout",
+          "lineNumber": 83
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "invalidate",
+          "lineNumber": 83
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.error",
+          "lineNumber": 85
+        },
+        {
+          "caller": "toggleEvent",
+          "callee": "setSelectedEvents",
+          "lineNumber": 89
+        },
+        {
+          "caller": "toggleEvent",
+          "callee": "prev.includes",
+          "lineNumber": 90
+        },
+        {
+          "caller": "toggleEvent",
+          "callee": "prev.filter",
+          "lineNumber": 90
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 95
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "url.trim",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "createEndpoint.mutate",
+          "lineNumber": 97
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "url.trim",
+          "lineNumber": 97
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setUrl",
+          "lineNumber": 128
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "url.trim",
+          "lineNumber": 132
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "ALL_EVENTS.map",
+          "lineNumber": 141
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toggleEvent",
+          "lineNumber": 145
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "selectedEvents.includes",
+          "lineNumber": 146
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "cn",
+          "lineNumber": 147
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "selectedEvents.includes",
+          "lineNumber": 149
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "navigator.clipboard.writeText",
+          "lineNumber": 172
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toast.success",
+          "lineNumber": 173
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setCreatedSecret",
+          "lineNumber": 174
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "endpoints.map",
+          "lineNumber": 204
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "setOpenDeliveriesId",
+          "lineNumber": 210
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "toggleActive.mutate",
+          "lineNumber": 212
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "removeEndpoint.mutate",
+          "lineNumber": 213
+        },
+        {
+          "caller": "IntegrationsPanel",
+          "callee": "replay.mutate",
+          "lineNumber": 215
+        },
+        {
+          "caller": "EndpointRow",
+          "callee": "endpoint.events.map",
+          "lineNumber": 255
+        },
+        {
+          "caller": "EndpointRow",
+          "callee": "onToggleActive",
+          "lineNumber": 263
+        },
+        {
+          "caller": "DeliveriesList",
+          "callee": "useQuery",
+          "lineNumber": 301
+        },
+        {
+          "caller": "DeliveriesList",
+          "callee": "api.get",
+          "lineNumber": 303
+        },
+        {
+          "caller": "DeliveriesList",
+          "callee": "rows.map",
+          "lineNumber": 329
+        },
+        {
+          "caller": "DeliveriesList",
+          "callee": "new Date(delivery.createdAt).toLocaleString",
+          "lineNumber": 342
+        },
+        {
+          "caller": "DeliveriesList",
+          "callee": "onReplay",
+          "lineNumber": 349
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/leads-table.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 275,
+      "nonEmptyLines": 256,
+      "functions": [
+        {
+          "name": "statusVariant",
+          "startLine": 29,
+          "endLine": 42,
+          "params": [
+            "status"
+          ]
+        },
+        {
+          "name": "leadDisplayName",
+          "startLine": 57,
+          "endLine": 59,
+          "params": [
+            "lead"
+          ]
+        },
+        {
+          "name": "Avatar",
+          "startLine": 61,
+          "endLine": 69,
+          "params": [
+            "{ name }"
+          ]
+        },
+        {
+          "name": "StatCard",
+          "startLine": 80,
+          "endLine": 112,
+          "params": [
+            "{\n  label,\n  value,\n  hint,\n  icon: Icon,\n  tone = \"primary\",\n}"
+          ]
+        },
+        {
+          "name": "DashboardStats",
+          "startLine": 114,
+          "endLine": 152,
+          "params": [
+            "{ leads }"
+          ]
+        },
+        {
+          "name": "LeadsTable",
+          "startLine": 154,
+          "endLine": 275,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "leadDisplayName",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "StatCard",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "DashboardStats",
+          "line": 114,
+          "isDefault": false
+        },
+        {
+          "name": "LeadsTable",
+          "line": 154,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "leadDisplayName",
+          "callee": "[lead.firstName, lead.lastName].filter(Boolean).join(\" \").trim",
+          "lineNumber": 58
+        },
+        {
+          "caller": "leadDisplayName",
+          "callee": "[lead.firstName, lead.lastName].filter(Boolean).join",
+          "lineNumber": 58
+        },
+        {
+          "caller": "leadDisplayName",
+          "callee": "[lead.firstName, lead.lastName].filter",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Avatar",
+          "callee": "name.split",
+          "lineNumber": 62
+        },
+        {
+          "caller": "Avatar",
+          "callee": "text.toUpperCase",
+          "lineNumber": 66
+        },
+        {
+          "caller": "StatCard",
+          "callee": "cn",
+          "lineNumber": 102
+        },
+        {
+          "caller": "DashboardStats",
+          "callee": "leads?.filter",
+          "lineNumber": 116
+        },
+        {
+          "caller": "DashboardStats",
+          "callee": "leads?.filter",
+          "lineNumber": 117
+        },
+        {
+          "caller": "DashboardStats",
+          "callee": "Math.round",
+          "lineNumber": 118
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "useQueryClient",
+          "lineNumber": 155
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "useQuery",
+          "lineNumber": 157
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "api.get",
+          "lineNumber": 159
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "useMutation",
+          "lineNumber": 162
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "api.patch",
+          "lineNumber": 164
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 165
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "toast.error",
+          "lineNumber": 166
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "Array.from({ length: 4 }).map",
+          "lineNumber": 172
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "Array.from",
+          "lineNumber": 172
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "leads.map",
+          "lineNumber": 213
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "leadDisplayName",
+          "lineNumber": 215
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "lead.id.slice",
+          "lineNumber": 215
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "lead.id.slice",
+          "lineNumber": 227
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "statusVariant",
+          "lineNumber": 241
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "new Date(lead.createdAt).toLocaleDateString",
+          "lineNumber": 246
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "updateStatus.mutate",
+          "lineNumber": 254
+        },
+        {
+          "caller": "LeadsTable",
+          "callee": "STATUS_OPTIONS.map",
+          "lineNumber": 260
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 4,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/page-header.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "PageHeader",
+          "startLine": 3,
+          "endLine": 23,
+          "params": [
+            "{\n  title,\n  description,\n  children,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PageHeader",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/pricing-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 125,
+      "nonEmptyLines": 117,
+      "functions": [
+        {
+          "name": "PricingPanel",
+          "startLine": 22,
+          "endLine": 125,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PricingPanel",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PricingPanel",
+          "callee": "useQueryClient",
+          "lineNumber": 23
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "useQuery",
+          "lineNumber": 27
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "api.get",
+          "lineNumber": 29
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "useMutation",
+          "lineNumber": 32
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "api.post",
+          "lineNumber": 34
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 36
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "toast.success",
+          "lineNumber": 37
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "toast.error",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "event.preventDefault",
+          "lineNumber": 43
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "upsert.mutate",
+          "lineNumber": 44
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "Math.round",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "parseFloat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "(rules ?? []).map",
+          "lineNumber": 74
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "(rule.priceCents / 100).toFixed",
+          "lineNumber": 93
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "setInsuranceType",
+          "lineNumber": 108
+        },
+        {
+          "caller": "PricingPanel",
+          "callee": "setPrice",
+          "lineNumber": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/dashboard/sidebar.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 141,
+      "nonEmptyLines": 131,
+      "functions": [
+        {
+          "name": "initials",
+          "startLine": 42,
+          "endLine": 47,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "Sidebar",
+          "startLine": 49,
+          "endLine": 141,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Sidebar",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "initials",
+          "callee": "`${a ?? \"\"}${b ?? \"\"}`.toUpperCase",
+          "lineNumber": 45
+        },
+        {
+          "caller": "initials",
+          "callee": "user.email?.slice(0, 2).toUpperCase",
+          "lineNumber": 46
+        },
+        {
+          "caller": "initials",
+          "callee": "user.email?.slice",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "useAuth",
+          "lineNumber": 50
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "usePathname",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "[user.firstName, user.lastName].filter(Boolean).join(\" \").trim",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "[user.firstName, user.lastName].filter(Boolean).join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "[user.firstName, user.lastName].filter",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "navSections.map",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "section.items.map",
+          "lineNumber": 77
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "pathname.startsWith",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "cn",
+          "lineNumber": 87
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "cn",
+          "lineNumber": 95
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "cn",
+          "lineNumber": 101
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "initials",
+          "lineNumber": 120
+        },
+        {
+          "caller": "Sidebar",
+          "callee": "logout",
+          "lineNumber": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/badge.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "Badge",
+          "startLine": 30,
+          "endLine": 47,
+          "params": [
+            "{\n  className,\n  variant = \"default\",\n  asChild = false,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Badge",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "badgeVariants",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Badge",
+          "callee": "cn",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Badge",
+          "callee": "badgeVariants",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/button.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 67,
+      "nonEmptyLines": 62,
+      "functions": [
+        {
+          "name": "Button",
+          "startLine": 44,
+          "endLine": 65,
+          "params": [
+            "{\n  className,\n  variant = \"default\",\n  size = \"default\",\n  asChild = false,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Button",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "buttonVariants",
+          "line": 67,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Button",
+          "callee": "cn",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Button",
+          "callee": "buttonVariants",
+          "lineNumber": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/card.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 103,
+      "nonEmptyLines": 94,
+      "functions": [
+        {
+          "name": "Card",
+          "startLine": 5,
+          "endLine": 21,
+          "params": [
+            "{\n  className,\n  size = \"default\",\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "CardHeader",
+          "startLine": 23,
+          "endLine": 34,
+          "params": [
+            "{ className, ...props }"
+          ]
+        },
+        {
+          "name": "CardTitle",
+          "startLine": 36,
+          "endLine": 47,
+          "params": [
+            "{ className, ...props }"
+          ]
+        },
+        {
+          "name": "CardDescription",
+          "startLine": 49,
+          "endLine": 57,
+          "params": [
+            "{ className, ...props }"
+          ]
+        },
+        {
+          "name": "CardAction",
+          "startLine": 59,
+          "endLine": 70,
+          "params": [
+            "{ className, ...props }"
+          ]
+        },
+        {
+          "name": "CardContent",
+          "startLine": 72,
+          "endLine": 80,
+          "params": [
+            "{ className, ...props }"
+          ]
+        },
+        {
+          "name": "CardFooter",
+          "startLine": 82,
+          "endLine": 93,
+          "params": [
+            "{ className, ...props }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Card",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "CardHeader",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "CardFooter",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "CardTitle",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "CardAction",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "CardDescription",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "CardContent",
+          "line": 95,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Card",
+          "callee": "cn",
+          "lineNumber": 14
+        },
+        {
+          "caller": "CardHeader",
+          "callee": "cn",
+          "lineNumber": 27
+        },
+        {
+          "caller": "CardTitle",
+          "callee": "cn",
+          "lineNumber": 40
+        },
+        {
+          "caller": "CardDescription",
+          "callee": "cn",
+          "lineNumber": 53
+        },
+        {
+          "caller": "CardAction",
+          "callee": "cn",
+          "lineNumber": 63
+        },
+        {
+          "caller": "CardContent",
+          "callee": "cn",
+          "lineNumber": 76
+        },
+        {
+          "caller": "CardFooter",
+          "callee": "cn",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/input.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "Input",
+          "startLine": 5,
+          "endLine": 17,
+          "params": [
+            "{ className, type, ...props }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Input",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Input",
+          "callee": "cn",
+          "lineNumber": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/label.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "Label",
+          "startLine": 8,
+          "endLine": 22,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Label",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Label",
+          "callee": "cn",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/progress.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 29,
+      "exports": [
+        {
+          "name": "Progress",
+          "line": 33,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/separator.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "Separator",
+          "startLine": 8,
+          "endLine": 26,
+          "params": [
+            "{\n  className,\n  orientation = \"horizontal\",\n  decorative = true,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Separator",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Separator",
+          "callee": "cn",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/skeleton.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 11,
+      "functions": [
+        {
+          "name": "Skeleton",
+          "startLine": 3,
+          "endLine": 11,
+          "params": [
+            "{ className, ...props }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Skeleton",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Skeleton",
+          "callee": "cn",
+          "lineNumber": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/tabs.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 48,
+      "exports": [
+        {
+          "name": "Tabs",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "TabsList",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "TabsTrigger",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "TabsContent",
+          "line": 54,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/components/ui/textarea.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "exports": [
+        {
+          "name": "Textarea",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/lib/api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 142,
+      "nonEmptyLines": 123,
+      "functions": [
+        {
+          "name": "getStoredTokens",
+          "startLine": 7,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "storeTokens",
+          "startLine": 22,
+          "endLine": 24,
+          "params": [
+            "tokens"
+          ]
+        },
+        {
+          "name": "clearTokens",
+          "startLine": 26,
+          "endLine": 28,
+          "params": []
+        },
+        {
+          "name": "request",
+          "startLine": 48,
+          "endLine": 88,
+          "params": [
+            "path",
+            "options"
+          ]
+        },
+        {
+          "name": "getApiUrl",
+          "startLine": 90,
+          "endLine": 92,
+          "params": []
+        },
+        {
+          "name": "postForm",
+          "startLine": 104,
+          "endLine": 142,
+          "params": [
+            "path",
+            "formData",
+            "options"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "startLine": 30,
+          "endLine": 39,
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "status",
+            "detail"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TOKEN_STORAGE_KEY",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "getStoredTokens",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "storeTokens",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "clearTokens",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "ApiError",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "api",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "postForm",
+          "line": 104,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getStoredTokens",
+          "callee": "window.localStorage.getItem",
+          "lineNumber": 11
+        },
+        {
+          "caller": "getStoredTokens",
+          "callee": "JSON.parse",
+          "lineNumber": 16
+        },
+        {
+          "caller": "storeTokens",
+          "callee": "window.localStorage.setItem",
+          "lineNumber": 23
+        },
+        {
+          "caller": "storeTokens",
+          "callee": "JSON.stringify",
+          "lineNumber": 23
+        },
+        {
+          "caller": "clearTokens",
+          "callee": "window.localStorage.removeItem",
+          "lineNumber": 27
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 35
+        },
+        {
+          "caller": "request",
+          "callee": "getStoredTokens",
+          "lineNumber": 53
+        },
+        {
+          "caller": "request",
+          "callee": "fetch",
+          "lineNumber": 59
+        },
+        {
+          "caller": "request",
+          "callee": "JSON.stringify",
+          "lineNumber": 62
+        },
+        {
+          "caller": "request",
+          "callee": "response.json",
+          "lineNumber": 70
+        },
+        {
+          "caller": "request",
+          "callee": "Array.isArray",
+          "lineNumber": 74
+        },
+        {
+          "caller": "request",
+          "callee": "data.message.join",
+          "lineNumber": 75
+        },
+        {
+          "caller": "request",
+          "callee": "response.json",
+          "lineNumber": 87
+        },
+        {
+          "caller": "postForm",
+          "callee": "getStoredTokens",
+          "lineNumber": 109
+        },
+        {
+          "caller": "postForm",
+          "callee": "fetch",
+          "lineNumber": 114
+        },
+        {
+          "caller": "postForm",
+          "callee": "getApiUrl",
+          "lineNumber": 114
+        },
+        {
+          "caller": "postForm",
+          "callee": "res.json",
+          "lineNumber": 125
+        },
+        {
+          "caller": "postForm",
+          "callee": "Array.isArray",
+          "lineNumber": 129
+        },
+        {
+          "caller": "postForm",
+          "callee": "data.message.join",
+          "lineNumber": 130
+        },
+        {
+          "caller": "postForm",
+          "callee": "res.json",
+          "lineNumber": 141
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/web/src/lib/auth-context.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 127,
+      "nonEmptyLines": 115,
+      "functions": [
+        {
+          "name": "AuthProvider",
+          "startLine": 31,
+          "endLine": 119,
+          "params": [
+            "{ children }"
+          ]
+        },
+        {
+          "name": "useAuth",
+          "startLine": 121,
+          "endLine": 127,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthProvider",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "useAuth",
+          "line": 121,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AuthProvider",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useState",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "Boolean",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useEffect",
+          "lineNumber": 36
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "api\n      .get<MeResponse>('/users/me')\n      .then((me) => {\n        if (cancelled) return;\n        setUser({\n          id: me.id,\n          email: me.email,\n          role: me.role,\n          organizationId: me.organizationId,\n          firstName: me.firstName,\n          lastName: me.lastName,\n        });\n      })\n      .catch(() => {\n        if (cancelled) return;\n        clearTokens();\n      })\n      .finally",
+          "lineNumber": 41
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "api\n      .get<MeResponse>('/users/me')\n      .then((me) => {\n        if (cancelled) return;\n        setUser({\n          id: me.id,\n          email: me.email,\n          role: me.role,\n          organizationId: me.organizationId,\n          firstName: me.firstName,\n          lastName: me.lastName,\n        });\n      })\n      .catch",
+          "lineNumber": 41
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "api\n      .get<MeResponse>('/users/me')\n      .then",
+          "lineNumber": 41
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "api\n      .get",
+          "lineNumber": 41
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "setUser",
+          "lineNumber": 45
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "clearTokens",
+          "lineNumber": 56
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "setLoading",
+          "lineNumber": 60
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useCallback",
+          "lineNumber": 68
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "storeTokens",
+          "lineNumber": 69
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "setUser",
+          "lineNumber": 70
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useCallback",
+          "lineNumber": 73
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "await api.post",
+          "lineNumber": 75
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "applySession",
+          "lineNumber": 80
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useCallback",
+          "lineNumber": 85
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "await api.post",
+          "lineNumber": 93
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "applySession",
+          "lineNumber": 98
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useCallback",
+          "lineNumber": 103
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "await api.post",
+          "lineNumber": 105
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "clearTokens",
+          "lineNumber": 109
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "setUser",
+          "lineNumber": 110
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useMemo",
+          "lineNumber": 113
+        },
+        {
+          "caller": "useAuth",
+          "callee": "useContext",
+          "lineNumber": 122
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/lib/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 99,
+      "nonEmptyLines": 97,
+      "exports": [
+        {
+          "name": "AuthResponse",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "AuthTokens",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "AuthUser",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "AuditAction",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "AuditEntry",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerApplication",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerApplicationDetail",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerCall",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerCallMessage",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerDocument",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "Call",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "CallDirection",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "CallMessageRole",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "CallStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "ConsistencyCheck",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "ConsistencyIssue",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "CreateOrganizationResult",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "ApplicationStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "DocumentExtraction",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "DocumentStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "DocumentVerification",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "FollowUpChannel",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "FollowUpLog",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "Lead",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "LeadSource",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "LeadStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "Organization",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "OrganizationAdmin",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "OrganizationConfig",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "OrganizationVoiceSettings",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "OrganizationVoiceStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "OcrStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "PricingRule",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "SecureLinkInfo",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "UserRole",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "VerificationStatus",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "RoiAnalytics",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerWebhookEndpoint",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerWebhookDelivery",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "WebhookEventType",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "WebhookDeliveryStatus",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "BrokerCallQuality",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "CallQualityCriterion",
+          "line": 78,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 43,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/lib/utils.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "exports": [
+        {
+          "name": "cn",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

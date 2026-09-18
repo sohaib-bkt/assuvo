@@ -1,0 +1,610 @@
+{
+ "nodes": [
+  {
+   "id": "config:apps/api/prisma/migrations/migration_lock.toml",
+   "type": "config",
+   "name": "migration_lock.toml",
+   "summary": "Prisma migration lock pinning the database provider to postgresql; committed to version control and never edited manually.",
+   "tags": [
+    "configuration",
+    "prisma",
+    "database-migration",
+    "postgresql"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/migrations/migration_lock.toml"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/client.d.ts",
+   "type": "file",
+   "name": "client.d.ts",
+   "summary": "One-line generated type re-export shim forwarding to the sibling index declarations of the Prisma client.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "type-definition",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/client.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/client.js",
+   "type": "file",
+   "name": "client.js",
+   "summary": "Generated Prisma client entry shim that spreads the package root module into its own exports.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "entry-point",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/client.js"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/default.d.ts",
+   "type": "file",
+   "name": "default.d.ts",
+   "summary": "One-line generated type re-export shim forwarding to the Prisma client index declarations.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "type-definition",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/default.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/default.js",
+   "type": "file",
+   "name": "default.js",
+   "summary": "Generated Prisma client entry shim spreading the main entry point module into its own exports.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "entry-point",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/default.js"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/edge.d.ts",
+   "type": "file",
+   "name": "edge.d.ts",
+   "summary": "One-line generated type re-export shim forwarding to the edge-runtime Prisma client declarations.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "type-definition",
+    "edge-runtime"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/edge.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/client.d.ts",
+   "type": "file",
+   "name": "client.d.ts",
+   "summary": "One-line generated type re-export shim forwarding to the sibling index declarations of the Prisma client.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "type-definition",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/src/generated/prisma/client.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/client.js",
+   "type": "file",
+   "name": "client.js",
+   "summary": "Generated Prisma client entry shim that spreads the package root module into its own exports.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "entry-point",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/src/generated/prisma/client.js"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/default.d.ts",
+   "type": "file",
+   "name": "default.d.ts",
+   "summary": "One-line generated type re-export shim forwarding to the Prisma client index declarations.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "type-definition",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/src/generated/prisma/default.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/default.js",
+   "type": "file",
+   "name": "default.js",
+   "summary": "Generated Prisma client entry shim spreading the main entry point module into its own exports.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "entry-point",
+    "re-export"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/src/generated/prisma/default.js"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/edge.d.ts",
+   "type": "file",
+   "name": "edge.d.ts",
+   "summary": "One-line generated type re-export shim forwarding to the edge-runtime Prisma client declarations.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "type-definition",
+    "edge-runtime"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/src/generated/prisma/edge.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "type": "file",
+   "name": "index-browser.js",
+   "summary": "Generated browser-entry Prisma client exposing model enums and a stub PrismaClient that throws on any access, directing users to Accelerate or driver adapters.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "browser-stub",
+    "orm"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "languageNotes": "Browser fallback build: real query engine is Node-only, so the client is a throwing Proxy."
+  },
+  {
+   "id": "class:apps/api/prisma/prisma/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "class",
+   "name": "PrismaClient",
+   "summary": "Browser stub of PrismaClient whose constructor returns a Proxy that throws with Accelerate and driver-adapter guidance on any property access.",
+   "tags": [
+    "stub",
+    "prisma-client",
+    "browser",
+    "generated"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    554,
+    576
+   ]
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/index-browser.js",
+   "type": "file",
+   "name": "index-browser.js",
+   "summary": "Generated browser-entry Prisma client exposing model enums and a stub PrismaClient that throws on any access, directing users to Accelerate or driver adapters.",
+   "tags": [
+    "generated",
+    "prisma-client",
+    "browser-stub",
+    "orm"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/src/generated/prisma/index-browser.js",
+   "languageNotes": "Browser fallback build: real query engine is Node-only, so the client is a throwing Proxy."
+  },
+  {
+   "id": "class:apps/api/prisma/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "class",
+   "name": "PrismaClient",
+   "summary": "Browser stub of PrismaClient whose constructor returns a Proxy that throws with Accelerate and driver-adapter guidance on any property access.",
+   "tags": [
+    "stub",
+    "prisma-client",
+    "browser",
+    "generated"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    554,
+    576
+   ]
+  },
+  {
+   "id": "config:apps/api/prisma/prisma/src/generated/prisma/package.json",
+   "type": "config",
+   "name": "package.json",
+   "summary": "Generated package manifest for the Prisma client bundle declaring Node, edge-light, workerd, and browser entry points plus runtime dependencies.",
+   "tags": [
+    "configuration",
+    "generated",
+    "prisma-client",
+    "build-system"
+   ],
+   "complexity": "moderate",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/package.json"
+  },
+  {
+   "id": "config:apps/api/prisma/src/generated/prisma/package.json",
+   "type": "config",
+   "name": "package.json",
+   "summary": "Generated package manifest for the Prisma client bundle declaring Node, edge-light, workerd, and browser entry points plus runtime dependencies.",
+   "tags": [
+    "configuration",
+    "generated",
+    "prisma-client",
+    "build-system"
+   ],
+   "complexity": "moderate",
+   "filePath": "apps/api/prisma/src/generated/prisma/package.json"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "type": "file",
+   "name": "query_compiler_fast_bg.wasm",
+   "summary": "Compiled Prisma query-compiler WebAssembly binary linked by the generated client; opaque binary with no parseable source structure.",
+   "tags": [
+    "binary",
+    "webassembly",
+    "prisma",
+    "query-compiler"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "languageNotes": "Binary artifact: line counts reflect raw bytes, not source complexity."
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "type": "file",
+   "name": "query_compiler_fast_bg.wasm",
+   "summary": "Compiled Prisma query-compiler WebAssembly binary linked by the generated client; opaque binary with no parseable source structure.",
+   "tags": [
+    "binary",
+    "webassembly",
+    "prisma",
+    "query-compiler"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "languageNotes": "Binary artifact: line counts reflect raw bytes, not source complexity."
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts",
+   "type": "file",
+   "name": "client.d.ts",
+   "summary": "Generated TypeScript declarations for the Prisma client runtime: null sentinels, error classes, Decimal, Sql/raw helpers, and extension utility types.",
+   "tags": [
+    "type-definition",
+    "prisma",
+    "generated",
+    "typescript"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+   "type": "file",
+   "name": "index-browser.d.ts",
+   "summary": "Browser-subset TypeScript declarations for the Prisma runtime covering null sentinels, Decimal, and enum-guard helpers.",
+   "tags": [
+    "type-definition",
+    "prisma",
+    "generated",
+    "browser"
+   ],
+   "complexity": "moderate",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js",
+   "type": "file",
+   "name": "index-browser.js",
+   "summary": "Minified browser runtime bundle for the Prisma client providing export helpers, enum guards, and edge/browser/Node runtime detection.",
+   "tags": [
+    "generated",
+    "minified",
+    "runtime",
+    "browser"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js",
+   "languageNotes": "Single-line minified bundle: single-letter helpers carry no standalone meaning."
+  },
+  {
+   "id": "schema:apps/api/prisma/prisma/src/generated/prisma/schema.prisma",
+   "type": "schema",
+   "name": "schema.prisma",
+   "summary": "Snapshot copy of the Assuvo Prisma schema embedded in a stale generated-client output directory (512 lines), mirroring the canonical schema with a different generator output path.",
+   "tags": [
+    "schema-definition",
+    "prisma",
+    "database",
+    "snapshot"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/schema.prisma"
+  },
+  {
+   "id": "schema:apps/api/prisma/schema.prisma",
+   "type": "schema",
+   "name": "schema.prisma",
+   "summary": "Canonical Assuvo Prisma data model with 14 enums and 23 models covering organizations, users, leads, clients, applications, calls, documents, pricing, webhooks, audit, and knowledge base.",
+   "tags": [
+    "schema-definition",
+    "prisma",
+    "database",
+    "data-model"
+   ],
+   "complexity": "complex",
+   "filePath": "apps/api/prisma/schema.prisma"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+   "type": "file",
+   "name": "wasm-edge-light-loader.mjs",
+   "summary": "Generated loader re-exporting the query-compiler wasm as a ?module URL for edge-light runtimes.",
+   "tags": [
+    "generated",
+    "prisma",
+    "edge-runtime",
+    "loader"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs"
+  },
+  {
+   "id": "file:apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+   "type": "file",
+   "name": "wasm-worker-loader.mjs",
+   "summary": "Generated loader re-exporting the query-compiler wasm for worker runtimes.",
+   "tags": [
+    "generated",
+    "prisma",
+    "worker-runtime",
+    "loader"
+   ],
+   "complexity": "simple",
+   "filePath": "apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs"
+  },
+  {
+   "id": "file:apps/api/prisma/seed.ts",
+   "type": "file",
+   "name": "seed.ts",
+   "summary": "Idempotent database seed creating the Assuvo SaaS platform org with a SUPER_ADMIN plus two demo broker orgs with courtier users, API keys, AUTO pricing rules, and document requirements.",
+   "tags": [
+    "seed",
+    "database",
+    "bootstrap",
+    "prisma"
+   ],
+   "complexity": "moderate",
+   "filePath": "apps/api/prisma/seed.ts"
+  },
+  {
+   "id": "function:apps/api/prisma/seed.ts:ensureApiKey",
+   "type": "function",
+   "name": "ensureApiKey",
+   "summary": "Issues a random sk_live API key stored as a sha256 hash for an org, skipping issuance when a key already exists.",
+   "tags": [
+    "seed",
+    "api-key",
+    "idempotent"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    30,
+    47
+   ]
+  },
+  {
+   "id": "function:apps/api/prisma/seed.ts:ensurePlatformOrganization",
+   "type": "function",
+   "name": "ensurePlatformOrganization",
+   "summary": "Finds or creates the Assuvo SaaS platform organization and returns its id.",
+   "tags": [
+    "seed",
+    "bootstrap",
+    "organization"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    49,
+    58
+   ]
+  },
+  {
+   "id": "function:apps/api/prisma/seed.ts:ensureUser",
+   "type": "function",
+   "name": "ensureUser",
+   "summary": "Creates an org user with a bcrypt-hashed password unless the email already exists.",
+   "tags": [
+    "seed",
+    "user-management",
+    "authentication"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    60,
+    77
+   ]
+  },
+  {
+   "id": "function:apps/api/prisma/seed.ts:ensurePricingRule",
+   "type": "function",
+   "name": "ensurePricingRule",
+   "summary": "Creates the AUTO insurance pricing rule for an org, skipping when the rule already exists.",
+   "tags": [
+    "seed",
+    "pricing",
+    "idempotent"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    79,
+    95
+   ]
+  },
+  {
+   "id": "function:apps/api/prisma/seed.ts:ensureDocumentRequirements",
+   "type": "function",
+   "name": "ensureDocumentRequirements",
+   "summary": "Seeds the four standard AUTO document requirements: carte grise, permis de conduire, releve information, and justificatif de domicile.",
+   "tags": [
+    "seed",
+    "documentation",
+    "bootstrap"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    104,
+    122
+   ]
+  },
+  {
+   "id": "function:apps/api/prisma/seed.ts:main",
+   "type": "function",
+   "name": "main",
+   "summary": "Orchestrates platform and demo-broker seeding in order then prints all login credentials to stdout.",
+   "tags": [
+    "entry-point",
+    "seed",
+    "orchestration"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    124,
+    162
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "target": "file:apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/prisma/src/generated/prisma/index-browser.js",
+   "target": "file:apps/api/prisma/src/generated/prisma/runtime/index-browser.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/prisma/seed.ts",
+   "target": "function:apps/api/prisma/seed.ts:ensureApiKey",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/seed.ts",
+   "target": "function:apps/api/prisma/seed.ts:ensurePlatformOrganization",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/seed.ts",
+   "target": "function:apps/api/prisma/seed.ts:ensureUser",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/seed.ts",
+   "target": "function:apps/api/prisma/seed.ts:ensurePricingRule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/seed.ts",
+   "target": "function:apps/api/prisma/seed.ts:ensureDocumentRequirements",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/seed.ts",
+   "target": "function:apps/api/prisma/seed.ts:main",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "target": "class:apps/api/prisma/prisma/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "target": "class:apps/api/prisma/prisma/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/prisma/src/generated/prisma/index-browser.js",
+   "target": "class:apps/api/prisma/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/prisma/src/generated/prisma/index-browser.js",
+   "target": "class:apps/api/prisma/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "config:apps/api/prisma/migrations/migration_lock.toml",
+   "target": "schema:apps/api/prisma/schema.prisma",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "schema:apps/api/prisma/schema.prisma",
+   "target": "schema:apps/api/prisma/prisma/src/generated/prisma/schema.prisma",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "schema:apps/api/prisma/schema.prisma",
+   "target": "file:apps/api/prisma/seed.ts",
+   "type": "defines_schema",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "config:apps/api/prisma/prisma/src/generated/prisma/package.json",
+   "target": "file:apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "config:apps/api/prisma/src/generated/prisma/package.json",
+   "target": "file:apps/api/prisma/src/generated/prisma/index-browser.js",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

@@ -1,0 +1,1185 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 21,
+  "filesSkipped": [
+    "apps/api/prisma/src/generated/prisma/schema.prisma",
+    "apps/src/generated/prisma/query_compiler_fast_bg.wasm",
+    "apps/src/generated/prisma/schema.prisma",
+    "apps/web/src/app/globals.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 21,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 20,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3433,
+      "nonEmptyLines": 3042,
+      "exports": [
+        {
+          "name": "AnyNull",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "AnyNullClass",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "DbNull",
+          "line": 409,
+          "isDefault": false
+        },
+        {
+          "name": "DbNullClass",
+          "line": 411,
+          "isDefault": false
+        },
+        {
+          "name": "Decimal",
+          "line": 439,
+          "isDefault": false
+        },
+        {
+          "name": "empty",
+          "line": 751,
+          "isDefault": false
+        },
+        {
+          "name": "Extensions",
+          "line": 940,
+          "isDefault": false
+        },
+        {
+          "name": "isAnyNull",
+          "line": 1552,
+          "isDefault": false
+        },
+        {
+          "name": "isDbNull",
+          "line": 1554,
+          "isDefault": false
+        },
+        {
+          "name": "isJsonNull",
+          "line": 1556,
+          "isDefault": false
+        },
+        {
+          "name": "isObjectEnumValue",
+          "line": 1558,
+          "isDefault": false
+        },
+        {
+          "name": "join",
+          "line": 1582,
+          "isDefault": false
+        },
+        {
+          "name": "JsonNull",
+          "line": 1629,
+          "isDefault": false
+        },
+        {
+          "name": "JsonNullClass",
+          "line": 1631,
+          "isDefault": false
+        },
+        {
+          "name": "NullTypes",
+          "line": 1883,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectEnumValue",
+          "line": 1885,
+          "isDefault": false
+        },
+        {
+          "name": "Omit",
+          "line": 1894,
+          "isDefault": false
+        },
+        {
+          "name": "Pick",
+          "line": 1995,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientInitializationError",
+          "line": 2082,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientKnownRequestError",
+          "line": 2084,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientRustPanicError",
+          "line": 2146,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientUnknownRequestError",
+          "line": 2148,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientValidationError",
+          "line": 2150,
+          "isDefault": false
+        },
+        {
+          "name": "Public",
+          "line": 2253,
+          "isDefault": false
+        },
+        {
+          "name": "raw",
+          "line": 2478,
+          "isDefault": false
+        },
+        {
+          "name": "RawValue",
+          "line": 2498,
+          "isDefault": false
+        },
+        {
+          "name": "Record",
+          "line": 2511,
+          "isDefault": false
+        },
+        {
+          "name": "RequiredExtensionArgs",
+          "line": 2570,
+          "isDefault": false
+        },
+        {
+          "name": "UserArgs",
+          "line": 2571,
+          "isDefault": false
+        },
+        {
+          "name": "Selection",
+          "line": 2722,
+          "isDefault": false
+        },
+        {
+          "name": "Sql",
+          "line": 3010,
+          "isDefault": false
+        },
+        {
+          "name": "sqltag",
+          "line": 3171,
+          "isDefault": false
+        },
+        {
+          "name": "Types",
+          "line": 3314,
+          "isDefault": false
+        },
+        {
+          "name": "Value",
+          "line": 3429,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 34,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 90,
+      "nonEmptyLines": 68,
+      "exports": [
+        {
+          "name": "AnyNull",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "DbNull",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "Decimal",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "isAnyNull",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "isDbNull",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "isJsonNull",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "isObjectEnumValue",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "JsonNull",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "NullTypes",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "Public",
+          "line": 80,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "a",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "e",
+            "t"
+          ]
+        },
+        {
+          "name": "y",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "e",
+            "t",
+            "n",
+            "r"
+          ]
+        },
+        {
+          "name": "x",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "d",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "...e"
+          ]
+        },
+        {
+          "name": "u",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "e"
+          ]
+        },
+        {
+          "name": "N",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "E",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "S",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "R",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "h",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "C",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "k",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "c",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "a",
+          "callee": "s",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "p",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "f.call",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "s",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "g",
+          "lineNumber": 5
+        },
+        {
+          "caller": "x",
+          "callee": "y",
+          "lineNumber": 5
+        },
+        {
+          "caller": "x",
+          "callee": "s",
+          "lineNumber": 5
+        },
+        {
+          "caller": "get",
+          "callee": "b.has",
+          "lineNumber": 5
+        },
+        {
+          "caller": "get",
+          "callee": "\"Invalid enum value: \".concat",
+          "lineNumber": 5
+        },
+        {
+          "caller": "get",
+          "callee": "String",
+          "lineNumber": 5
+        },
+        {
+          "caller": "k",
+          "callee": "[[R,\"netlify\"],[h,\"edge-light\"],[C,\"workerd\"],[S,\"deno\"],[E,\"bun\"],[N,\"node\"]].flatMap(r=>r[0]()?[r[1]]:[]).at",
+          "lineNumber": 5
+        },
+        {
+          "caller": "k",
+          "callee": "[[R,\"netlify\"],[h,\"edge-light\"],[C,\"workerd\"],[S,\"deno\"],[E,\"bun\"],[N,\"node\"]].flatMap",
+          "lineNumber": 5
+        },
+        {
+          "caller": "k",
+          "callee": "r[0]",
+          "lineNumber": 5
+        },
+        {
+          "caller": "c",
+          "callee": "k",
+          "lineNumber": 5
+        },
+        {
+          "caller": "c",
+          "callee": "[\"workerd\",\"deno\",\"netlify\",\"edge-light\"].includes",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/client.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/default.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/default.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/edge.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 580,
+      "nonEmptyLines": 516,
+      "classes": [
+        {
+          "name": "PrismaClient",
+          "startLine": 554,
+          "endLine": 576,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get",
+          "callee": "getRuntime",
+          "lineNumber": 559
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 139,
+      "nonEmptyLines": 139,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "main",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "types",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "browser",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "exports",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 107
+        },
+        {
+          "heading": "sideEffects",
+          "level": 1,
+          "line": 108
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 109
+        },
+        {
+          "heading": "imports",
+          "level": 1,
+          "line": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3433,
+      "nonEmptyLines": 3042,
+      "exports": [
+        {
+          "name": "AnyNull",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "AnyNullClass",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "DbNull",
+          "line": 409,
+          "isDefault": false
+        },
+        {
+          "name": "DbNullClass",
+          "line": 411,
+          "isDefault": false
+        },
+        {
+          "name": "Decimal",
+          "line": 439,
+          "isDefault": false
+        },
+        {
+          "name": "empty",
+          "line": 751,
+          "isDefault": false
+        },
+        {
+          "name": "Extensions",
+          "line": 940,
+          "isDefault": false
+        },
+        {
+          "name": "isAnyNull",
+          "line": 1552,
+          "isDefault": false
+        },
+        {
+          "name": "isDbNull",
+          "line": 1554,
+          "isDefault": false
+        },
+        {
+          "name": "isJsonNull",
+          "line": 1556,
+          "isDefault": false
+        },
+        {
+          "name": "isObjectEnumValue",
+          "line": 1558,
+          "isDefault": false
+        },
+        {
+          "name": "join",
+          "line": 1582,
+          "isDefault": false
+        },
+        {
+          "name": "JsonNull",
+          "line": 1629,
+          "isDefault": false
+        },
+        {
+          "name": "JsonNullClass",
+          "line": 1631,
+          "isDefault": false
+        },
+        {
+          "name": "NullTypes",
+          "line": 1883,
+          "isDefault": false
+        },
+        {
+          "name": "ObjectEnumValue",
+          "line": 1885,
+          "isDefault": false
+        },
+        {
+          "name": "Omit",
+          "line": 1894,
+          "isDefault": false
+        },
+        {
+          "name": "Pick",
+          "line": 1995,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientInitializationError",
+          "line": 2082,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientKnownRequestError",
+          "line": 2084,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientRustPanicError",
+          "line": 2146,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientUnknownRequestError",
+          "line": 2148,
+          "isDefault": false
+        },
+        {
+          "name": "PrismaClientValidationError",
+          "line": 2150,
+          "isDefault": false
+        },
+        {
+          "name": "Public",
+          "line": 2253,
+          "isDefault": false
+        },
+        {
+          "name": "raw",
+          "line": 2478,
+          "isDefault": false
+        },
+        {
+          "name": "RawValue",
+          "line": 2498,
+          "isDefault": false
+        },
+        {
+          "name": "Record",
+          "line": 2511,
+          "isDefault": false
+        },
+        {
+          "name": "RequiredExtensionArgs",
+          "line": 2570,
+          "isDefault": false
+        },
+        {
+          "name": "UserArgs",
+          "line": 2571,
+          "isDefault": false
+        },
+        {
+          "name": "Selection",
+          "line": 2722,
+          "isDefault": false
+        },
+        {
+          "name": "Sql",
+          "line": 3010,
+          "isDefault": false
+        },
+        {
+          "name": "sqltag",
+          "line": 3171,
+          "isDefault": false
+        },
+        {
+          "name": "Types",
+          "line": 3314,
+          "isDefault": false
+        },
+        {
+          "name": "Value",
+          "line": 3429,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 34,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/index-browser.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 90,
+      "nonEmptyLines": 68,
+      "exports": [
+        {
+          "name": "AnyNull",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "DbNull",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "Decimal",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "isAnyNull",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "isDbNull",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "isJsonNull",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "isObjectEnumValue",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "JsonNull",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "NullTypes",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "Public",
+          "line": 80,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "a",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "e",
+            "t"
+          ]
+        },
+        {
+          "name": "y",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "e",
+            "t",
+            "n",
+            "r"
+          ]
+        },
+        {
+          "name": "x",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "d",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "...e"
+          ]
+        },
+        {
+          "name": "u",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "e"
+          ]
+        },
+        {
+          "name": "N",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "E",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "S",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "R",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "h",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "C",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "k",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        },
+        {
+          "name": "c",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "a",
+          "callee": "s",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "p",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "f.call",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "s",
+          "lineNumber": 5
+        },
+        {
+          "caller": "y",
+          "callee": "g",
+          "lineNumber": 5
+        },
+        {
+          "caller": "x",
+          "callee": "y",
+          "lineNumber": 5
+        },
+        {
+          "caller": "x",
+          "callee": "s",
+          "lineNumber": 5
+        },
+        {
+          "caller": "get",
+          "callee": "b.has",
+          "lineNumber": 5
+        },
+        {
+          "caller": "get",
+          "callee": "\"Invalid enum value: \".concat",
+          "lineNumber": 5
+        },
+        {
+          "caller": "get",
+          "callee": "String",
+          "lineNumber": 5
+        },
+        {
+          "caller": "k",
+          "callee": "[[R,\"netlify\"],[h,\"edge-light\"],[C,\"workerd\"],[S,\"deno\"],[E,\"bun\"],[N,\"node\"]].flatMap(r=>r[0]()?[r[1]]:[]).at",
+          "lineNumber": 5
+        },
+        {
+          "caller": "k",
+          "callee": "[[R,\"netlify\"],[h,\"edge-light\"],[C,\"workerd\"],[S,\"deno\"],[E,\"bun\"],[N,\"node\"]].flatMap",
+          "lineNumber": 5
+        },
+        {
+          "caller": "k",
+          "callee": "r[0]",
+          "lineNumber": 5
+        },
+        {
+          "caller": "c",
+          "callee": "k",
+          "lineNumber": 5
+        },
+        {
+          "caller": "c",
+          "callee": "[\"workerd\",\"deno\",\"netlify\",\"edge-light\"].includes",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/wasm-edge-light-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/src/generated/prisma/wasm-worker-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "callGraph": [
+        {
+          "caller": "rewrites",
+          "callee": "api.replace",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/postcss.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/web/src/app/(auth)/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "AuthLayout",
+          "startLine": 21,
+          "endLine": 73,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthLayout",
+          "line": 21,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AuthLayout",
+          "callee": "features.map",
+          "lineNumber": 49
+        },
+        {
+          "caller": "AuthLayout",
+          "callee": "new Date().getFullYear",
+          "lineNumber": 64
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,3233 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 28,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 28,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 28,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "apps/api/src/applications/applications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "ApplicationsModule",
+          "startLine": 28,
+          "endLine": 28,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApplicationsModule",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/applications/applications.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 922,
+      "nonEmptyLines": 820,
+      "functions": [
+        {
+          "name": "compareStatus",
+          "startLine": 103,
+          "endLine": 110,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "isPaymentStageBlocked",
+          "startLine": 113,
+          "endLine": 128,
+          "params": [
+            "from",
+            "to"
+          ]
+        },
+        {
+          "name": "isStatusTransitionAllowed",
+          "startLine": 130,
+          "endLine": 147,
+          "params": [
+            "from",
+            "to"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApplicationsService",
+          "startLine": 211,
+          "endLine": 922,
+          "methods": [
+            "constructor",
+            "issueSecureLink",
+            "resolveValidToken",
+            "getDossierByToken",
+            "updateDossierByToken",
+            "addDocumentByToken",
+            "ensureApplicationForLead",
+            "loadApplicationByToken",
+            "buildDossier",
+            "recomputeDocumentStatus",
+            "listForOrganization",
+            "getDetailForOrganization",
+            "updateStatus",
+            "reviewDocument",
+            "createPaymentLink",
+            "uploadAndSendContract",
+            "listAuditForOrganization",
+            "recomputeReviewStatus",
+            "assertOwned"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApplicationsService",
+          "line": 210,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "compareStatus",
+          "callee": "STATUS_INDEX.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "compareStatus",
+          "callee": "STATUS_INDEX.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "isStatusTransitionAllowed",
+          "callee": "compareStatus",
+          "lineNumber": 138
+        },
+        {
+          "caller": "isStatusTransitionAllowed",
+          "callee": "isPaymentStageBlocked",
+          "lineNumber": 142
+        },
+        {
+          "caller": "isStatusTransitionAllowed",
+          "callee": "REOPEN_STATUSES.has",
+          "lineNumber": 146
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 223
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.prisma.lead.findFirst",
+          "lineNumber": 232
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.ensureApplicationForLead",
+          "lineNumber": 239
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "randomBytes(32).toString",
+          "lineNumber": 241
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "randomBytes",
+          "lineNumber": 241
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "Number",
+          "lineNumber": 242
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.config.get",
+          "lineNumber": 242
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "Date.now",
+          "lineNumber": 243
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.prisma.secureLink.create",
+          "lineNumber": 245
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.config.get",
+          "lineNumber": 249
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "webUrl.replace",
+          "lineNumber": 250
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.notifications.sendSecureLink",
+          "lineNumber": 252
+        },
+        {
+          "caller": "issueSecureLink",
+          "callee": "this.logger.log",
+          "lineNumber": 260
+        },
+        {
+          "caller": "resolveValidToken",
+          "callee": "this.prisma.secureLink.findUnique",
+          "lineNumber": 271
+        },
+        {
+          "caller": "resolveValidToken",
+          "callee": "secureLink.expiresAt.getTime",
+          "lineNumber": 278
+        },
+        {
+          "caller": "resolveValidToken",
+          "callee": "Date.now",
+          "lineNumber": 278
+        },
+        {
+          "caller": "getDossierByToken",
+          "callee": "this.loadApplicationByToken",
+          "lineNumber": 289
+        },
+        {
+          "caller": "getDossierByToken",
+          "callee": "this.resolveValidToken",
+          "lineNumber": 292
+        },
+        {
+          "caller": "getDossierByToken",
+          "callee": "this.prisma.secureLink.update",
+          "lineNumber": 293
+        },
+        {
+          "caller": "getDossierByToken",
+          "callee": "this.buildDossier",
+          "lineNumber": 298
+        },
+        {
+          "caller": "updateDossierByToken",
+          "callee": "this.loadApplicationByToken",
+          "lineNumber": 302
+        },
+        {
+          "caller": "updateDossierByToken",
+          "callee": "this.prisma.client.upsert",
+          "lineNumber": 306
+        },
+        {
+          "caller": "updateDossierByToken",
+          "callee": "input.email?.toLowerCase",
+          "lineNumber": 313
+        },
+        {
+          "caller": "updateDossierByToken",
+          "callee": "input.email?.toLowerCase",
+          "lineNumber": 319
+        },
+        {
+          "caller": "updateDossierByToken",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 326
+        },
+        {
+          "caller": "updateDossierByToken",
+          "callee": "this.buildDossier",
+          "lineNumber": 333
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.loadApplicationByToken",
+          "lineNumber": 348
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.prisma.documentRequirement.findFirst",
+          "lineNumber": 351
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.storage.save",
+          "lineNumber": 364
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.prisma.document.create",
+          "lineNumber": 366
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.recomputeDocumentStatus",
+          "lineNumber": 378
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.documentOcrQueue\n      .add('analyze', { documentId: document.id })\n      .catch",
+          "lineNumber": 381
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.documentOcrQueue\n      .add",
+          "lineNumber": 381
+        },
+        {
+          "caller": "addDocumentByToken",
+          "callee": "this.logger.error",
+          "lineNumber": 384
+        },
+        {
+          "caller": "ensureApplicationForLead",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 393
+        },
+        {
+          "caller": "ensureApplicationForLead",
+          "callee": "this.prisma.client.upsert",
+          "lineNumber": 398
+        },
+        {
+          "caller": "ensureApplicationForLead",
+          "callee": "this.prisma.application.create",
+          "lineNumber": 404
+        },
+        {
+          "caller": "loadApplicationByToken",
+          "callee": "this.resolveValidToken",
+          "lineNumber": 410
+        },
+        {
+          "caller": "loadApplicationByToken",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 412
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "this.prisma.documentRequirement.findMany",
+          "lineNumber": 425
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "application.documents.map((d) => d.requirementName).filter",
+          "lineNumber": 435
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "application.documents.map",
+          "lineNumber": 435
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "Boolean",
+          "lineNumber": 435
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "requirements.map",
+          "lineNumber": 450
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "uploadedNames.has",
+          "lineNumber": 453
+        },
+        {
+          "caller": "buildDossier",
+          "callee": "application.documents.map",
+          "lineNumber": 455
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 469
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.leadScore.computeForLead(application.leadId).catch",
+          "lineNumber": 482
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.leadScore.computeForLead",
+          "lineNumber": 482
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.prisma.documentRequirement.findMany",
+          "lineNumber": 493
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "application.documents.map((d) => d.requirementName).filter",
+          "lineNumber": 503
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "application.documents.map",
+          "lineNumber": 503
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "Boolean",
+          "lineNumber": 503
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "requirements.every",
+          "lineNumber": 507
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "uploadedNames.has",
+          "lineNumber": 507
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 509
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.leadScore.computeForLead(application.leadId).catch",
+          "lineNumber": 518
+        },
+        {
+          "caller": "recomputeDocumentStatus",
+          "callee": "this.leadScore.computeForLead",
+          "lineNumber": 518
+        },
+        {
+          "caller": "listForOrganization",
+          "callee": "this.prisma.application.findMany",
+          "lineNumber": 525
+        },
+        {
+          "caller": "listForOrganization",
+          "callee": "applications.map",
+          "lineNumber": 547
+        },
+        {
+          "caller": "listForOrganization",
+          "callee": "[application.lead?.client?.firstName ?? application.lead?.firstName, application.lead?.client?.lastName ?? application.lead?.lastName]\n          .filter(Boolean)\n          .join",
+          "lineNumber": 552
+        },
+        {
+          "caller": "listForOrganization",
+          "callee": "[application.lead?.client?.firstName ?? application.lead?.firstName, application.lead?.client?.lastName ?? application.lead?.lastName]\n          .filter",
+          "lineNumber": 552
+        },
+        {
+          "caller": "listForOrganization",
+          "callee": "application.documents.filter",
+          "lineNumber": 558
+        },
+        {
+          "caller": "listForOrganization",
+          "callee": "application.documents.filter",
+          "lineNumber": 559
+        },
+        {
+          "caller": "getDetailForOrganization",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 571
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 587
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "isStatusTransitionAllowed",
+          "lineNumber": 595
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "this.prisma.application.updateMany",
+          "lineNumber": 606
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "this.audit.log",
+          "lineNumber": 614
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "this.outboundWebhooks\n      .emit(organizationId, 'application.status_changed', {\n        applicationId: id,\n        status,\n        leadId: current.leadId,\n      })\n      .catch",
+          "lineNumber": 623
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "this.outboundWebhooks\n      .emit",
+          "lineNumber": 623
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 631
+        },
+        {
+          "caller": "reviewDocument",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 648
+        },
+        {
+          "caller": "reviewDocument",
+          "callee": "this.prisma.document.findFirst",
+          "lineNumber": 656
+        },
+        {
+          "caller": "reviewDocument",
+          "callee": "this.prisma.document.update",
+          "lineNumber": 663
+        },
+        {
+          "caller": "reviewDocument",
+          "callee": "this.audit.log",
+          "lineNumber": 668
+        },
+        {
+          "caller": "reviewDocument",
+          "callee": "this.recomputeReviewStatus",
+          "lineNumber": 678
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 688
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.prisma.pricingRule.findUnique",
+          "lineNumber": 711
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "[application.lead?.firstName, application.lead?.lastName].filter(Boolean).join",
+          "lineNumber": 719
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "[application.lead?.firstName, application.lead?.lastName].filter",
+          "lineNumber": 719
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.payments.createPaymentLink",
+          "lineNumber": 722
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 734
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.notifications.sendPaymentLink",
+          "lineNumber": 740
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "new Intl.NumberFormat('fr-FR', {\n        style: 'currency',\n        currency: pricingRule.currency,\n      }).format",
+          "lineNumber": 749
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.logger.log",
+          "lineNumber": 755
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.audit.log",
+          "lineNumber": 759
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "file.originalname.toLowerCase().endsWith",
+          "lineNumber": 792
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "file.originalname.toLowerCase",
+          "lineNumber": 792
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 800
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "isStatusTransitionAllowed",
+          "lineNumber": 814
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "this.storage.save",
+          "lineNumber": 823
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "this.audit.log",
+          "lineNumber": 825
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "this.notifications.sendContractEmail",
+          "lineNumber": 835
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "file.buffer.toString",
+          "lineNumber": 843
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "this.audit.log",
+          "lineNumber": 847
+        },
+        {
+          "caller": "uploadAndSendContract",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 857
+        },
+        {
+          "caller": "listAuditForOrganization",
+          "callee": "this.audit.listForApplication",
+          "lineNumber": 870
+        },
+        {
+          "caller": "recomputeReviewStatus",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 880
+        },
+        {
+          "caller": "recomputeReviewStatus",
+          "callee": "application.documents.some",
+          "lineNumber": 895
+        },
+        {
+          "caller": "recomputeReviewStatus",
+          "callee": "application.documents.every",
+          "lineNumber": 896
+        },
+        {
+          "caller": "recomputeReviewStatus",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 906
+        },
+        {
+          "caller": "assertOwned",
+          "callee": "this.prisma.application.findFirst",
+          "lineNumber": 914
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/audit/audit.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "AuditModule",
+          "startLine": 10,
+          "endLine": 10,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditModule",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/audit/audit.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 45,
+      "classes": [
+        {
+          "name": "AuditService",
+          "startLine": 21,
+          "endLine": 50,
+          "methods": [
+            "constructor",
+            "log",
+            "listForApplication"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditService",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "log",
+          "callee": "this.prisma.auditLog.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "log",
+          "callee": "this.logger.error",
+          "lineNumber": 40
+        },
+        {
+          "caller": "listForApplication",
+          "callee": "this.prisma.auditLog.findMany",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/followups/follow-up.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "FollowUpScanProcessor",
+          "startLine": 11,
+          "endLine": 21,
+          "methods": [
+            "constructor",
+            "process"
+          ],
+          "properties": [
+            "logger"
+          ]
+        },
+        {
+          "name": "FollowUpScheduler",
+          "startLine": 25,
+          "endLine": 39,
+          "methods": [
+            "constructor",
+            "onModuleInit"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FOLLOW_UP_SCAN_QUEUE",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "FollowUpScanProcessor",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "FollowUpScheduler",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 15
+        },
+        {
+          "caller": "process",
+          "callee": "this.followUpService.scan",
+          "lineNumber": 19
+        },
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 28
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.queue.upsertJobScheduler",
+          "lineNumber": 32
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.logger.log",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "apps/api/src/followups/follow-up.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 160,
+      "nonEmptyLines": 143,
+      "classes": [
+        {
+          "name": "FollowUpService",
+          "startLine": 26,
+          "endLine": 160,
+          "methods": [
+            "constructor",
+            "scan",
+            "maybeSend",
+            "latestLink",
+            "messageFor"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FOLLOW_UP_STAGES",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "FollowUpService",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "scan",
+          "callee": "this.prisma.application.findMany",
+          "lineNumber": 38
+        },
+        {
+          "caller": "scan",
+          "callee": "this.maybeSend",
+          "lineNumber": 52
+        },
+        {
+          "caller": "scan",
+          "callee": "this.logger.error",
+          "lineNumber": 56
+        },
+        {
+          "caller": "scan",
+          "callee": "this.logger.log",
+          "lineNumber": 62
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "FOLLOW_UP_STAGES.find",
+          "lineNumber": 74
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "Date.now",
+          "lineNumber": 79
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "application.updatedAt.getTime",
+          "lineNumber": 79
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.latestLink",
+          "lineNumber": 85
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.messageFor",
+          "lineNumber": 86
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.voice.startOutboundCall",
+          "lineNumber": 90
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.notifications.sendReminder",
+          "lineNumber": 92
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.prisma.$transaction",
+          "lineNumber": 105
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.prisma.followUpLog.create",
+          "lineNumber": 106
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 115
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.audit\n      .log({\n        organizationId: application.organizationId,\n        applicationId: application.id,\n        action: AuditAction.FOLLOW_UP_SENT,\n        entityType: 'Application',\n        entityId: application.id,\n        metadata: { stage: nextStage.stage, channel: nextStage.channel, delivery: deliveryNote },\n      })\n      .catch",
+          "lineNumber": 121
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.audit\n      .log",
+          "lineNumber": 121
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.leadScore.computeForLead(application.lead.id).catch",
+          "lineNumber": 133
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.leadScore.computeForLead",
+          "lineNumber": 133
+        },
+        {
+          "caller": "maybeSend",
+          "callee": "this.logger.log",
+          "lineNumber": 136
+        },
+        {
+          "caller": "latestLink",
+          "callee": "this.prisma.secureLink.findFirst",
+          "lineNumber": 143
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/followups/followups.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 24,
+      "classes": [
+        {
+          "name": "FollowUpsModule",
+          "startLine": 25,
+          "endLine": 25,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "FollowUpsModule",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/notifications/notifications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "classes": [
+        {
+          "name": "NotificationsModule",
+          "startLine": 10,
+          "endLine": 10,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationsModule",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/notifications/notifications.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 272,
+      "nonEmptyLines": 244,
+      "classes": [
+        {
+          "name": "NotificationsService",
+          "startLine": 36,
+          "endLine": 272,
+          "methods": [
+            "constructor",
+            "loadOrgConfig",
+            "sendSecureLink",
+            "buildMessage",
+            "sendContractEmail",
+            "sendReminder",
+            "sendPaymentLink",
+            "sendSms",
+            "sendEmail",
+            "sendEmailTo"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "NotificationsService",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadOrgConfig",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 53
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "this.buildMessage",
+          "lineNumber": 64
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "this.loadOrgConfig",
+          "lineNumber": 65
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "Promise.all",
+          "lineNumber": 67
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "this.sendSms",
+          "lineNumber": 68
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "Promise.resolve",
+          "lineNumber": 68
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "this.sendEmail",
+          "lineNumber": 69
+        },
+        {
+          "caller": "sendSecureLink",
+          "callee": "Promise.resolve",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buildMessage",
+          "callee": "expiresAt.toLocaleDateString",
+          "lineNumber": 76
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.loadOrgConfig",
+          "lineNumber": 92
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.config.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.logger.warn",
+          "lineNumber": 95
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "fetch",
+          "lineNumber": 100
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "JSON.stringify",
+          "lineNumber": 106
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.config.get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "response.text",
+          "lineNumber": 127
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.logger.error",
+          "lineNumber": 128
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "detail.slice",
+          "lineNumber": 128
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.logger.log",
+          "lineNumber": 132
+        },
+        {
+          "caller": "sendContractEmail",
+          "callee": "this.logger.error",
+          "lineNumber": 135
+        },
+        {
+          "caller": "sendReminder",
+          "callee": "this.loadOrgConfig",
+          "lineNumber": 151
+        },
+        {
+          "caller": "sendReminder",
+          "callee": "Promise.all",
+          "lineNumber": 152
+        },
+        {
+          "caller": "sendReminder",
+          "callee": "this.sendSms",
+          "lineNumber": 153
+        },
+        {
+          "caller": "sendReminder",
+          "callee": "Promise.resolve",
+          "lineNumber": 153
+        },
+        {
+          "caller": "sendReminder",
+          "callee": "this.sendEmailTo",
+          "lineNumber": 155
+        },
+        {
+          "caller": "sendReminder",
+          "callee": "Promise.resolve",
+          "lineNumber": 156
+        },
+        {
+          "caller": "sendPaymentLink",
+          "callee": "this.loadOrgConfig",
+          "lineNumber": 180
+        },
+        {
+          "caller": "sendPaymentLink",
+          "callee": "Promise.all",
+          "lineNumber": 181
+        },
+        {
+          "caller": "sendPaymentLink",
+          "callee": "this.sendSms",
+          "lineNumber": 182
+        },
+        {
+          "caller": "sendPaymentLink",
+          "callee": "Promise.resolve",
+          "lineNumber": 182
+        },
+        {
+          "caller": "sendPaymentLink",
+          "callee": "this.sendEmailTo",
+          "lineNumber": 184
+        },
+        {
+          "caller": "sendPaymentLink",
+          "callee": "Promise.resolve",
+          "lineNumber": 185
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.config.get",
+          "lineNumber": 191
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.config.get",
+          "lineNumber": 192
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.config.get",
+          "lineNumber": 193
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.logger.warn",
+          "lineNumber": 196
+        },
+        {
+          "caller": "sendSms",
+          "callee": "Buffer.from(`${sid}:${token}`).toString",
+          "lineNumber": 201
+        },
+        {
+          "caller": "sendSms",
+          "callee": "Buffer.from",
+          "lineNumber": 201
+        },
+        {
+          "caller": "sendSms",
+          "callee": "fetch",
+          "lineNumber": 202
+        },
+        {
+          "caller": "sendSms",
+          "callee": "response.text",
+          "lineNumber": 212
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.logger.error",
+          "lineNumber": 213
+        },
+        {
+          "caller": "sendSms",
+          "callee": "detail.slice",
+          "lineNumber": 213
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.logger.log",
+          "lineNumber": 217
+        },
+        {
+          "caller": "sendSms",
+          "callee": "this.logger.error",
+          "lineNumber": 220
+        },
+        {
+          "caller": "sendEmail",
+          "callee": "this.sendEmailTo",
+          "lineNumber": 226
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "this.config.get",
+          "lineNumber": 235
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "this.logger.warn",
+          "lineNumber": 237
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "fetch",
+          "lineNumber": 242
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "JSON.stringify",
+          "lineNumber": 248
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "this.config.get",
+          "lineNumber": 251
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "response.text",
+          "lineNumber": 260
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "this.logger.error",
+          "lineNumber": 261
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "detail.slice",
+          "lineNumber": 261
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "this.logger.log",
+          "lineNumber": 265
+        },
+        {
+          "caller": "sendEmailTo",
+          "callee": "this.logger.error",
+          "lineNumber": 268
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/payments/payments.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "classes": [
+        {
+          "name": "PaymentsModule",
+          "startLine": 17,
+          "endLine": 17,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentsModule",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/payments/payments.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 72,
+      "nonEmptyLines": 61,
+      "classes": [
+        {
+          "name": "PaymentsNotConfiguredError",
+          "startLine": 17,
+          "endLine": 22,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "StripePaymentProvider",
+          "startLine": 36,
+          "endLine": 72,
+          "methods": [
+            "constructor",
+            "createPaymentLink"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentsNotConfiguredError",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "PAYMENT_PROVIDER",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "StripePaymentProvider",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "params.set",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "params.set",
+          "lineNumber": 44
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "input.currency.toLowerCase",
+          "lineNumber": 44
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "params.set",
+          "lineNumber": 45
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "String",
+          "lineNumber": 45
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "params.set",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "Object.entries",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "params.set",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "fetch",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "response.text",
+          "lineNumber": 61
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.logger.error",
+          "lineNumber": 62
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "detail.slice",
+          "lineNumber": 62
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "response.json",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "apps/api/src/payments/payments.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 49,
+      "classes": [
+        {
+          "name": "PaymentsService",
+          "startLine": 13,
+          "endLine": 55,
+          "methods": [
+            "constructor",
+            "isConfigured",
+            "resolveSecretKey",
+            "createPaymentLink"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentsService",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 19
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "Boolean",
+          "lineNumber": 23
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "this.config.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "resolveSecretKey",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 33
+        },
+        {
+          "caller": "resolveSecretKey",
+          "callee": "org?.stripeSecretKey?.trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "resolveSecretKey",
+          "callee": "this.config.get<string>('STRIPE_SECRET_KEY')?.trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "resolveSecretKey",
+          "callee": "this.config.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.resolveSecretKey",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.provider.createPaymentLink",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createPaymentLink",
+          "callee": "this.logger.log",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/prisma/prisma.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "PrismaModule",
+          "startLine": 9,
+          "endLine": 9,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrismaModule",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/prisma/prisma.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "PrismaService",
+          "startLine": 7,
+          "endLine": 23,
+          "methods": [
+            "constructor",
+            "onModuleInit",
+            "onModuleDestroy"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrismaService",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "config.getOrThrow",
+          "lineNumber": 10
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 12
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.$connect",
+          "lineNumber": 16
+        },
+        {
+          "caller": "onModuleInit",
+          "callee": "this.$executeRawUnsafe",
+          "lineNumber": 17
+        },
+        {
+          "caller": "onModuleDestroy",
+          "callee": "this.$disconnect",
+          "lineNumber": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/public/applications/public-applications.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 66,
+      "classes": [
+        {
+          "name": "UpdateDossierDto",
+          "startLine": 16,
+          "endLine": 36,
+          "methods": [],
+          "properties": [
+            "firstName",
+            "lastName",
+            "email",
+            "phone",
+            "formData"
+          ]
+        },
+        {
+          "name": "PublicApplicationsController",
+          "startLine": 47,
+          "endLine": 76,
+          "methods": [
+            "constructor",
+            "getDossier",
+            "updateDossier",
+            "uploadDocument"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateDossierDto",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "PublicApplicationsController",
+          "line": 45,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getDossier",
+          "callee": "Param",
+          "lineNumber": 54
+        },
+        {
+          "caller": "getDossier",
+          "callee": "this.applicationsService.getDossierByToken",
+          "lineNumber": 55
+        },
+        {
+          "caller": "updateDossier",
+          "callee": "Param",
+          "lineNumber": 59
+        },
+        {
+          "caller": "updateDossier",
+          "callee": "Body",
+          "lineNumber": 59
+        },
+        {
+          "caller": "updateDossier",
+          "callee": "this.applicationsService.updateDossierByToken",
+          "lineNumber": 60
+        },
+        {
+          "caller": "uploadDocument",
+          "callee": "Param",
+          "lineNumber": 70
+        },
+        {
+          "caller": "uploadDocument",
+          "callee": "UploadedFile",
+          "lineNumber": 71
+        },
+        {
+          "caller": "uploadDocument",
+          "callee": "Body",
+          "lineNumber": 72
+        },
+        {
+          "caller": "uploadDocument",
+          "callee": "this.applicationsService.addDocumentByToken",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "apps/api/src/public/applications/public-applications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "PublicApplicationsModule",
+          "startLine": 9,
+          "endLine": 9,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PublicApplicationsModule",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/scoring/call-quality.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 185,
+      "nonEmptyLines": 167,
+      "classes": [
+        {
+          "name": "CallQualityService",
+          "startLine": 57,
+          "endLine": 185,
+          "methods": [
+            "constructor",
+            "analyzeCall",
+            "parseResponse"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CallQualityService",
+          "line": 56,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "analyzeCall",
+          "callee": "this.config.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "this.prisma.call.findUnique",
+          "lineNumber": 71
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "call.messages\n      .map(\n        (message) =>\n          `${message.role === CallMessageRole.CUSTOMER ? 'Client' : 'Agent'} : ${message.content}`,\n      )\n      .join",
+          "lineNumber": 83
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "call.messages\n      .map",
+          "lineNumber": 83
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "fetch",
+          "lineNumber": 91
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "JSON.stringify",
+          "lineNumber": 97
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "transcript.slice",
+          "lineNumber": 103
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "response.text",
+          "lineNumber": 108
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "detail.slice",
+          "lineNumber": 109
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "response.json",
+          "lineNumber": 112
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "payload.choices?.[0]?.message?.content?.trim",
+          "lineNumber": 115
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "this.parseResponse",
+          "lineNumber": 119
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "raw.slice",
+          "lineNumber": 121
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "CRITERIA_GRID.map",
+          "lineNumber": 124
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "parsed.criteria?.find",
+          "lineNumber": 125
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "Boolean",
+          "lineNumber": 129
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "criteria.reduce",
+          "lineNumber": 135
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "Math.round",
+          "lineNumber": 136
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "criteria.reduce",
+          "lineNumber": 137
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "SENTIMENTS.includes",
+          "lineNumber": 140
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "this.prisma.callQuality.upsert",
+          "lineNumber": 145
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "this.logger.log",
+          "lineNumber": 161
+        },
+        {
+          "caller": "analyzeCall",
+          "callee": "this.logger.error",
+          "lineNumber": 164
+        },
+        {
+          "caller": "parseResponse",
+          "callee": "JSON.parse",
+          "lineNumber": 171
+        },
+        {
+          "caller": "parseResponse",
+          "callee": "raw.match",
+          "lineNumber": 174
+        },
+        {
+          "caller": "parseResponse",
+          "callee": "JSON.parse",
+          "lineNumber": 179
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/scoring/call-summary.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 84,
+      "nonEmptyLines": 75,
+      "classes": [
+        {
+          "name": "CallSummaryService",
+          "startLine": 12,
+          "endLine": 84,
+          "methods": [
+            "constructor",
+            "summarizeCall"
+          ],
+          "properties": [
+            "PROMPT",
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CallSummaryService",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "summarizeCall",
+          "callee": "this.config.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "this.prisma.call.findUnique",
+          "lineNumber": 29
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "call.messages\n      .map(\n        (message) =>\n          `${message.role === CallMessageRole.CUSTOMER ? 'Client' : 'Agent'} : ${message.content}`,\n      )\n      .join",
+          "lineNumber": 40
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "call.messages\n      .map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "fetch",
+          "lineNumber": 48
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "JSON.stringify",
+          "lineNumber": 54
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "transcript.slice",
+          "lineNumber": 59
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "response.text",
+          "lineNumber": 64
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "detail.slice",
+          "lineNumber": 65
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "response.json",
+          "lineNumber": 68
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "payload.choices?.[0]?.message?.content?.trim",
+          "lineNumber": 71
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 76
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "this.logger.log",
+          "lineNumber": 77
+        },
+        {
+          "caller": "summarizeCall",
+          "callee": "this.logger.error",
+          "lineNumber": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/scoring/lead-score.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 121,
+      "classes": [
+        {
+          "name": "LeadScoreService",
+          "startLine": 28,
+          "endLine": 134,
+          "methods": [
+            "constructor",
+            "computeForLead",
+            "evaluate"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LeadScoreService",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "computeForLead",
+          "callee": "this.prisma.lead.findUnique",
+          "lineNumber": 34
+        },
+        {
+          "caller": "computeForLead",
+          "callee": "this.evaluate",
+          "lineNumber": 57
+        },
+        {
+          "caller": "computeForLead",
+          "callee": "Math.min",
+          "lineNumber": 63
+        },
+        {
+          "caller": "computeForLead",
+          "callee": "Math.max",
+          "lineNumber": 67
+        },
+        {
+          "caller": "computeForLead",
+          "callee": "Math.min",
+          "lineNumber": 67
+        },
+        {
+          "caller": "computeForLead",
+          "callee": "this.prisma.leadScore.upsert",
+          "lineNumber": 69
+        },
+        {
+          "caller": "computeForLead",
+          "callee": "this.logger.log",
+          "lineNumber": 82
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Math.round",
+          "lineNumber": 98
+        },
+        {
+          "caller": "evaluate",
+          "callee": "lastCall.endedAt.getTime",
+          "lineNumber": 98
+        },
+        {
+          "caller": "evaluate",
+          "callee": "lastCall.startedAt.getTime",
+          "lineNumber": 98
+        },
+        {
+          "caller": "evaluate",
+          "callee": "docs.filter",
+          "lineNumber": 102
+        },
+        {
+          "caller": "evaluate",
+          "callee": "(['PAID', 'CONTRACT_SENT', 'COMPLETED'] as const).includes",
+          "lineNumber": 110
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Date.now",
+          "lineNumber": 117
+        },
+        {
+          "caller": "evaluate",
+          "callee": "application.updatedAt.getTime",
+          "lineNumber": 117
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Date.now",
+          "lineNumber": 118
+        },
+        {
+          "caller": "evaluate",
+          "callee": "lastCall?.startedAt?.getTime",
+          "lineNumber": 118
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Date.now",
+          "lineNumber": 118
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Boolean",
+          "lineNumber": 121
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Math.min",
+          "lineNumber": 122
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Math.floor",
+          "lineNumber": 122
+        },
+        {
+          "caller": "evaluate",
+          "callee": "Boolean",
+          "lineNumber": 127
+        },
+        {
+          "caller": "evaluate",
+          "callee": "docs.every",
+          "lineNumber": 129
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/scoring/scoring.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "ScoringModule",
+          "startLine": 11,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ScoringModule",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/voice/voice.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "VoiceModule",
+          "startLine": 19,
+          "endLine": 19,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "VoiceModule",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/voice/voice.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 51,
+      "classes": [
+        {
+          "name": "VoiceProviderNotConfiguredError",
+          "startLine": 21,
+          "endLine": 25,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "VapiVoiceProvider",
+          "startLine": 28,
+          "endLine": 61,
+          "methods": [
+            "initiateCall"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VOICE_CALL_PROVIDER",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "VoiceProviderNotConfiguredError",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "VapiVoiceProvider",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 23
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "input.apiKey?.trim",
+          "lineNumber": 32
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "fetch",
+          "lineNumber": 36
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "input.apiKey.trim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "JSON.stringify",
+          "lineNumber": 42
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "response.text().catch",
+          "lineNumber": 53
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "response.text",
+          "lineNumber": 53
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "this.logger.error",
+          "lineNumber": 54
+        },
+        {
+          "caller": "initiateCall",
+          "callee": "response.json",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "apps/api/src/voice/voice.service.spec.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 178,
+      "nonEmptyLines": 155,
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/voice/voice.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 213,
+      "nonEmptyLines": 195,
+      "classes": [
+        {
+          "name": "VoiceService",
+          "startLine": 22,
+          "endLine": 213,
+          "methods": [
+            "constructor",
+            "startOutboundCall",
+            "handleVapiWebhook",
+            "mapStatus",
+            "isTerminal",
+            "storeMessages",
+            "updateLeadStatus"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VoiceService",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 27
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.prisma.lead.findFirst",
+          "lineNumber": 35
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.logger.warn",
+          "lineNumber": 40
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.logger.warn",
+          "lineNumber": 44
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.updateLeadStatus",
+          "lineNumber": 45
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "lead.organization.vapiAssistantId?.trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "lead.organization.vapiApiKey?.trim",
+          "lineNumber": 50
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "lead.organization.twilioNumber?.trim",
+          "lineNumber": 51
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.prisma.call.create",
+          "lineNumber": 53
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 64
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.logger.warn",
+          "lineNumber": 68
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.provider.initiateCall",
+          "lineNumber": 76
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 84
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.updateLeadStatus",
+          "lineNumber": 88
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.logger.log",
+          "lineNumber": 89
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 92
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.logger.warn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 102
+        },
+        {
+          "caller": "startOutboundCall",
+          "callee": "this.logger.error",
+          "lineNumber": 106
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.logger.debug",
+          "lineNumber": 114
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.prisma.call.findFirst",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.logger.warn",
+          "lineNumber": 123
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.mapStatus",
+          "lineNumber": 127
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.isTerminal",
+          "lineNumber": 129
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.isTerminal",
+          "lineNumber": 135
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.storeMessages",
+          "lineNumber": 139
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 141
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.updateLeadStatus",
+          "lineNumber": 143
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.leadScore.computeForLead(call.leadId).catch",
+          "lineNumber": 144
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.leadScore.computeForLead",
+          "lineNumber": 144
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.callSummary.summarizeCall(call.id).catch",
+          "lineNumber": 145
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.callSummary.summarizeCall",
+          "lineNumber": 145
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.callQuality.analyzeCall(call.id).catch",
+          "lineNumber": 146
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.callQuality.analyzeCall",
+          "lineNumber": 146
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.outboundWebhooks\n          .emit(call.organizationId, 'call.completed', {\n            callId: call.id,\n            leadId: call.leadId,\n            applicationId: call.applicationId ?? null,\n            durationSeconds:\n              call.startedAt != null\n                ? Math.round(\n                    ((data.endedAt as Date).getTime() - call.startedAt.getTime()) /\n                      1000,\n                  )\n                : null,\n          })\n          .catch",
+          "lineNumber": 147
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.outboundWebhooks\n          .emit",
+          "lineNumber": 147
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "Math.round",
+          "lineNumber": 154
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "(data.endedAt as Date).getTime",
+          "lineNumber": 155
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "call.startedAt.getTime",
+          "lineNumber": 155
+        },
+        {
+          "caller": "handleVapiWebhook",
+          "callee": "this.prisma.call.update",
+          "lineNumber": 165
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "transcript\n      .filter((m): m is Record<string, unknown> => typeof m === 'object' && m !== null)\n      .filter((m) => typeof m.content === 'string' && m.content.trim().length > 0)\n      .map",
+          "lineNumber": 191
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "transcript\n      .filter((m): m is Record<string, unknown> => typeof m === 'object' && m !== null)\n      .filter",
+          "lineNumber": 191
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "transcript\n      .filter",
+          "lineNumber": 191
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "m.content.trim",
+          "lineNumber": 193
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "String(m.role).toUpperCase().includes",
+          "lineNumber": 196
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "String(m.role).toUpperCase",
+          "lineNumber": 196
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "String",
+          "lineNumber": 196
+        },
+        {
+          "caller": "storeMessages",
+          "callee": "this.prisma.callMessage.createMany",
+          "lineNumber": 204
+        },
+        {
+          "caller": "updateLeadStatus",
+          "callee": "this.prisma.lead.update",
+          "lineNumber": 208
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhook.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 107,
+      "nonEmptyLines": 97,
+      "classes": [
+        {
+          "name": "OutboundWebhookService",
+          "startLine": 15,
+          "endLine": 107,
+          "methods": [
+            "constructor",
+            "emit",
+            "replay",
+            "generateSecret",
+            "queueAttempts"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WEBHOOK_DELIVERY_QUEUE",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "OutboundWebhookService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "InjectQueue",
+          "lineNumber": 20
+        },
+        {
+          "caller": "emit",
+          "callee": "this.prisma.webhookEndpoint.findMany",
+          "lineNumber": 35
+        },
+        {
+          "caller": "emit",
+          "callee": "new Date().toISOString",
+          "lineNumber": 45
+        },
+        {
+          "caller": "emit",
+          "callee": "this.prisma.webhookDelivery.create",
+          "lineNumber": 50
+        },
+        {
+          "caller": "emit",
+          "callee": "this.queue.add",
+          "lineNumber": 57
+        },
+        {
+          "caller": "emit",
+          "callee": "this.logger.log",
+          "lineNumber": 68
+        },
+        {
+          "caller": "emit",
+          "callee": "this.logger.warn",
+          "lineNumber": 70
+        },
+        {
+          "caller": "emit",
+          "callee": "String",
+          "lineNumber": 71
+        },
+        {
+          "caller": "replay",
+          "callee": "this.prisma.webhookDelivery.findUnique",
+          "lineNumber": 78
+        },
+        {
+          "caller": "replay",
+          "callee": "this.prisma.webhookDelivery.update",
+          "lineNumber": 84
+        },
+        {
+          "caller": "replay",
+          "callee": "this.queue.add",
+          "lineNumber": 88
+        },
+        {
+          "caller": "generateSecret",
+          "callee": "randomBytes(32).toString",
+          "lineNumber": 101
+        },
+        {
+          "caller": "generateSecret",
+          "callee": "randomBytes",
+          "lineNumber": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 19,
+      "classes": [
+        {
+          "name": "OutboundWebhooksModule",
+          "startLine": 20,
+          "endLine": 20,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OutboundWebhooksModule",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/stripe-webhook.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 215,
+      "nonEmptyLines": 195,
+      "classes": [
+        {
+          "name": "StripeWebhookController",
+          "startLine": 25,
+          "endLine": 215,
+          "methods": [
+            "constructor",
+            "handleStripeEvent",
+            "handleCheckoutCompleted",
+            "verifySignature"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StripeWebhookController",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "handleStripeEvent",
+          "callee": "Req",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "Headers",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "[\n      this.config.get<string>('STRIPE_WEBHOOK_SECRET'),\n      ...(\n        await this.prisma.organization.findMany({\n          where: { stripeWebhookSecret: { not: null } },\n          select: { stripeWebhookSecret: true },\n        })\n      )\n        .map((org) => org.stripeWebhookSecret)\n        .filter((secret): secret is string => Boolean(secret?.trim())),\n    ]\n      .map((secret) => secret?.trim())\n      .filter",
+          "lineNumber": 45
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "[\n      this.config.get<string>('STRIPE_WEBHOOK_SECRET'),\n      ...(\n        await this.prisma.organization.findMany({\n          where: { stripeWebhookSecret: { not: null } },\n          select: { stripeWebhookSecret: true },\n        })\n      )\n        .map((org) => org.stripeWebhookSecret)\n        .filter((secret): secret is string => Boolean(secret?.trim())),\n    ]\n      .map",
+          "lineNumber": 45
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "this.config.get",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "(\n        await this.prisma.organization.findMany({\n          where: { stripeWebhookSecret: { not: null } },\n          select: { stripeWebhookSecret: true },\n        })\n      )\n        .map((org) => org.stripeWebhookSecret)\n        .filter",
+          "lineNumber": 47
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "(\n        await this.prisma.organization.findMany({\n          where: { stripeWebhookSecret: { not: null } },\n          select: { stripeWebhookSecret: true },\n        })\n      )\n        .map",
+          "lineNumber": 47
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "this.prisma.organization.findMany",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "Boolean",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "secret?.trim",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "secret?.trim",
+          "lineNumber": 56
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "Boolean",
+          "lineNumber": 57
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "this.logger.warn",
+          "lineNumber": 62
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "candidates.some",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "this.verifySignature",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "this.logger.warn",
+          "lineNumber": 66
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "JSON.parse",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "(request.rawBody ?? Buffer.from('{}')).toString",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "Buffer.from",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleStripeEvent",
+          "callee": "this.handleCheckoutCompleted",
+          "lineNumber": 78
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.logger.warn",
+          "lineNumber": 88
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 92
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.logger.warn",
+          "lineNumber": 97
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.logger.log",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.prisma.pricingRule.findUnique",
+          "lineNumber": 109
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.logger.warn",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.audit.log",
+          "lineNumber": 121
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 139
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.audit.log",
+          "lineNumber": 150
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.logger.log",
+          "lineNumber": 163
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.outboundWebhooks\n      .emit(application.organizationId, 'application.paid', {\n        applicationId: application.id,\n        leadId: application.leadId,\n        stripeSessionId: session?.id ?? null,\n        amountTotalCents: session?.amount_total ?? null,\n      })\n      .catch",
+          "lineNumber": 165
+        },
+        {
+          "caller": "handleCheckoutCompleted",
+          "callee": "this.outboundWebhooks\n      .emit",
+          "lineNumber": 165
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "header.split(',').reduce",
+          "lineNumber": 188
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "header.split",
+          "lineNumber": 188
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "part.split",
+          "lineNumber": 189
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "key.trim",
+          "lineNumber": 191
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "value.trim",
+          "lineNumber": 191
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "Math.abs",
+          "lineNumber": 202
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "Date.now",
+          "lineNumber": 202
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "Number",
+          "lineNumber": 202
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "Number.isFinite",
+          "lineNumber": 203
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "createHmac('sha256', secret)\n      .update(`${timestamp}.${rawBody.toString('utf8')}`)\n      .digest",
+          "lineNumber": 207
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "createHmac('sha256', secret)\n      .update",
+          "lineNumber": 207
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "createHmac",
+          "lineNumber": 207
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "rawBody.toString",
+          "lineNumber": 208
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "Buffer.from",
+          "lineNumber": 211
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "Buffer.from",
+          "lineNumber": 212
+        },
+        {
+          "caller": "verifySignature",
+          "callee": "timingSafeEqual",
+          "lineNumber": 213
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/webhooks/webhook-delivery.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 91,
+      "classes": [
+        {
+          "name": "WebhookDeliveryProcessor",
+          "startLine": 16,
+          "endLine": 102,
+          "methods": [
+            "constructor",
+            "process"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WebhookDeliveryProcessor",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 20
+        },
+        {
+          "caller": "process",
+          "callee": "this.prisma.webhookDelivery.findUnique",
+          "lineNumber": 26
+        },
+        {
+          "caller": "process",
+          "callee": "this.prisma.webhookDelivery.update",
+          "lineNumber": 34
+        },
+        {
+          "caller": "process",
+          "callee": "JSON.stringify",
+          "lineNumber": 41
+        },
+        {
+          "caller": "process",
+          "callee": "Math.floor",
+          "lineNumber": 42
+        },
+        {
+          "caller": "process",
+          "callee": "Date.now",
+          "lineNumber": 42
+        },
+        {
+          "caller": "process",
+          "callee": "createHmac('sha256', delivery.endpoint.secret)\n      .update(`${timestamp}.${body}`)\n      .digest",
+          "lineNumber": 43
+        },
+        {
+          "caller": "process",
+          "callee": "createHmac('sha256', delivery.endpoint.secret)\n      .update",
+          "lineNumber": 43
+        },
+        {
+          "caller": "process",
+          "callee": "createHmac",
+          "lineNumber": 43
+        },
+        {
+          "caller": "process",
+          "callee": "fetch",
+          "lineNumber": 50
+        },
+        {
+          "caller": "process",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 60
+        },
+        {
+          "caller": "process",
+          "callee": "this.prisma.webhookDelivery.update",
+          "lineNumber": 67
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.log",
+          "lineNumber": 77
+        },
+        {
+          "caller": "process",
+          "callee": "String",
+          "lineNumber": 81
+        },
+        {
+          "caller": "process",
+          "callee": "this.prisma.webhookDelivery.update",
+          "lineNumber": 83
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.warn",
+          "lineNumber": 87
+        },
+        {
+          "caller": "process",
+          "callee": "this.prisma.webhookDelivery\n        .update({\n          where: { id: deliveryId },\n          data: { attempts: job.attemptsMade + 1, error: message },\n        })\n        .catch",
+          "lineNumber": 93
+        },
+        {
+          "caller": "process",
+          "callee": "this.prisma.webhookDelivery\n        .update",
+          "lineNumber": 93
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

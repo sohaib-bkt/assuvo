@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/api.md",
+      "type": "document",
+      "name": "api.md",
+      "filePath": "docs/api.md",
+      "summary": "Sprint 1 API reference covering auth (register/login/refresh/logout), current-user, lead creation and status updates, and health check, with request/response examples and enum values.",
+      "tags": ["documentation", "api-reference", "backend"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/architecture.md",
+      "type": "document",
+      "name": "architecture.md",
+      "filePath": "docs/architecture.md",
+      "summary": "System architecture overview describing the Next.js/NestJS stack, pnpm monorepo layout, service interactions, deployments, Sprint 1 data model, and local development setup.",
+      "tags": ["documentation", "architecture", "overview"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/developer-guide.md",
+      "type": "document",
+      "name": "developer-guide.md",
+      "filePath": "docs/developer-guide.md",
+      "summary": "Comprehensive from-zero onboarding guide (46 sections) explaining every tool in the stack — Next.js, NestJS, Prisma/Postgres, Redis/BullMQ, JWT auth, Tailwind, TanStack Query, Docker, and Vercel/Railway deployment — with an end-to-end request walkthrough and command cheatsheet.",
+      "tags": ["documentation", "onboarding", "development"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/test.md",
+      "type": "document",
+      "name": "test.md",
+      "filePath": "docs/test.md",
+      "summary": "Manual testing guide (in French) for Sprints 1 and 2 covering prerequisites, seed accounts, automated and end-to-end lead-to-AI-call flows, direct database verification, browser checks, and external-credential limitations.",
+      "tags": ["documentation", "testing", "e2e"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/developer-guide.md",
+      "target": "document:docs/architecture.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/developer-guide.md",
+      "target": "document:docs/api.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/test.md",
+      "target": "document:docs/developer-guide.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

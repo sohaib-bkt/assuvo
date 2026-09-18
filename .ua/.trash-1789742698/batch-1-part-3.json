@@ -1,0 +1,648 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "type": "file",
+   "name": "page-header.tsx",
+   "filePath": "apps/web/src/components/dashboard/page-header.tsx",
+   "summary": "Reusable dashboard page header displaying a title and description.",
+   "tags": [
+    "ui-component",
+    "page-header",
+    "presentational"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "type": "file",
+   "name": "pricing-panel.tsx",
+   "filePath": "apps/web/src/components/dashboard/pricing-panel.tsx",
+   "summary": "Pricing rules panel for creating and toggling insurance pricing rules.",
+   "tags": [
+    "pricing",
+    "rules-management",
+    "client-component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/components/dashboard/sidebar.tsx",
+   "type": "file",
+   "name": "sidebar.tsx",
+   "filePath": "apps/web/src/components/dashboard/sidebar.tsx",
+   "summary": "Dashboard sidebar navigation with role-aware links and user session controls.",
+   "tags": [
+    "navigation",
+    "sidebar",
+    "session-controls"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "file",
+   "name": "badge.tsx",
+   "filePath": "apps/web/src/components/ui/badge.tsx",
+   "summary": "Badge primitive with variant styles for status labels across the dashboard.",
+   "tags": [
+    "ui-primitive",
+    "badge",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/button.tsx",
+   "type": "file",
+   "name": "button.tsx",
+   "filePath": "apps/web/src/components/ui/button.tsx",
+   "summary": "Button primitive with size and variant styles used across forms and panels.",
+   "tags": [
+    "ui-primitive",
+    "button",
+    "design-system"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/card.tsx",
+   "type": "file",
+   "name": "card.tsx",
+   "filePath": "apps/web/src/components/ui/card.tsx",
+   "summary": "Card layout primitives including header, title, content, and footer for dashboard panels.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/input.tsx",
+   "type": "file",
+   "name": "input.tsx",
+   "filePath": "apps/web/src/components/ui/input.tsx",
+   "summary": "Styled text input primitive for forms throughout the dashboard.",
+   "tags": [
+    "ui-primitive",
+    "form-input",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/label.tsx",
+   "type": "file",
+   "name": "label.tsx",
+   "filePath": "apps/web/src/components/ui/label.tsx",
+   "summary": "Accessible form label primitive built on Radix Label.",
+   "tags": [
+    "ui-primitive",
+    "form-label",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/progress.tsx",
+   "type": "file",
+   "name": "progress.tsx",
+   "filePath": "apps/web/src/components/ui/progress.tsx",
+   "summary": "Progress bar primitive for async operations and upload indicators.",
+   "tags": [
+    "ui-primitive",
+    "progress-bar",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/page-header.tsx:PageHeader",
+   "type": "function",
+   "name": "PageHeader",
+   "summary": "Renders the dashboard section title with supporting description.",
+   "tags": [
+    "ui-component",
+    "page-header",
+    "presentational"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    3,
+    23
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/pricing-panel.tsx:PricingPanel",
+   "type": "function",
+   "name": "PricingPanel",
+   "summary": "Pricing rule list with create form and active-status toggles.",
+   "tags": [
+    "pricing",
+    "rules-management",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    22,
+    125
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/dashboard/sidebar.tsx:Sidebar",
+   "type": "function",
+   "name": "Sidebar",
+   "summary": "Role-aware sidebar with navigation links, user info, and logout.",
+   "tags": [
+    "navigation",
+    "sidebar",
+    "session-controls"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    49,
+    141
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/badge.tsx:Badge",
+   "type": "function",
+   "name": "Badge",
+   "summary": "Polymorphic badge rendering status pills with variant styles.",
+   "tags": [
+    "ui-primitive",
+    "badge",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    30,
+    47
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/button.tsx:Button",
+   "type": "function",
+   "name": "Button",
+   "summary": "Themed button supporting variants, sizes, and as-child composition.",
+   "tags": [
+    "ui-primitive",
+    "button",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    44,
+    65
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:Card",
+   "type": "function",
+   "name": "Card",
+   "summary": "Container card providing padded surface for panel content.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    5,
+    21
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:CardHeader",
+   "type": "function",
+   "name": "CardHeader",
+   "summary": "Card top section arranging title, description, and actions.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    23,
+    34
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:CardTitle",
+   "type": "function",
+   "name": "CardTitle",
+   "summary": "Card heading text element.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    36,
+    47
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:CardDescription",
+   "type": "function",
+   "name": "CardDescription",
+   "summary": "Subdued descriptive text under the card title.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    49,
+    57
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:CardAction",
+   "type": "function",
+   "name": "CardAction",
+   "summary": "Slot for header-level actions inside a card.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    59,
+    70
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:CardContent",
+   "type": "function",
+   "name": "CardContent",
+   "summary": "Main padded content area of a card.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    72,
+    80
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/card.tsx:CardFooter",
+   "type": "function",
+   "name": "CardFooter",
+   "summary": "Card bottom section for secondary actions and metadata.",
+   "tags": [
+    "ui-primitive",
+    "card-layout",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    82,
+    93
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/input.tsx:Input",
+   "type": "function",
+   "name": "Input",
+   "summary": "Themed single-line input with focus and validation styling.",
+   "tags": [
+    "ui-primitive",
+    "form-input",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    5,
+    17
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/label.tsx:Label",
+   "type": "function",
+   "name": "Label",
+   "summary": "Accessible label bound to form controls with disabled styling.",
+   "tags": [
+    "ui-primitive",
+    "form-label",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    8,
+    22
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "target": "function:apps/web/src/components/dashboard/page-header.tsx:PageHeader",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/page-header.tsx",
+   "target": "function:apps/web/src/components/dashboard/page-header.tsx:PageHeader",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/pricing-panel.tsx:PricingPanel",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "function:apps/web/src/components/dashboard/pricing-panel.tsx:PricingPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/sidebar.tsx",
+   "target": "function:apps/web/src/components/dashboard/sidebar.tsx:Sidebar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/sidebar.tsx",
+   "target": "function:apps/web/src/components/dashboard/sidebar.tsx:Sidebar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/badge.tsx",
+   "target": "function:apps/web/src/components/ui/badge.tsx:Badge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/badge.tsx",
+   "target": "function:apps/web/src/components/ui/badge.tsx:Badge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/button.tsx",
+   "target": "function:apps/web/src/components/ui/button.tsx:Button",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/button.tsx",
+   "target": "function:apps/web/src/components/ui/button.tsx:Button",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:Card",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:Card",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardHeader",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardHeader",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardTitle",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardTitle",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardDescription",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardDescription",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardAction",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardAction",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardContent",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardContent",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardFooter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "function:apps/web/src/components/ui/card.tsx:CardFooter",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/input.tsx",
+   "target": "function:apps/web/src/components/ui/input.tsx:Input",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/input.tsx",
+   "target": "function:apps/web/src/components/ui/input.tsx:Input",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/label.tsx",
+   "target": "function:apps/web/src/components/ui/label.tsx:Label",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/label.tsx",
+   "target": "function:apps/web/src/components/ui/label.tsx:Label",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/sidebar.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/dashboard/sidebar.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/badge.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/button.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/card.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/input.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/label.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/progress.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  }
+ ]
+}

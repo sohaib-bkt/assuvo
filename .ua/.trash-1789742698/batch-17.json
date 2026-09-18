@@ -1,0 +1,1027 @@
+{
+  "nodes": [
+    {
+      "id": "file:.npmrc",
+      "type": "file",
+      "name": ".npmrc",
+      "filePath": ".npmrc",
+      "summary": "npm/pnpm client configuration disabling shameful hoisting, relaxing strict peer dependencies, and auto-installing peers for the monorepo.",
+      "tags": [
+        "configuration",
+        "package-manager",
+        "monorepo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Understand-Anything pipeline configuration pinning generated analysis output language to English.",
+      "tags": [
+        "configuration",
+        "pipeline",
+        "code-analysis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/backfill-quality.js",
+      "type": "file",
+      "name": "backfill-quality.js",
+      "filePath": "apps/api/backfill-quality.js",
+      "summary": "One-off backfill script that finds COMPLETED calls missing quality analysis and runs them through CallQualityService.",
+      "tags": [
+        "script",
+        "backfill",
+        "call-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/backfill-quality2.js",
+      "type": "file",
+      "name": "backfill-quality2.js",
+      "filePath": "apps/api/backfill-quality2.js",
+      "summary": "Diagnostic script that lists COMPLETED calls with messages and reports whether each has a quality record.",
+      "tags": [
+        "script",
+        "diagnostics",
+        "call-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/eslint.config.mjs",
+      "type": "file",
+      "name": "eslint.config.mjs",
+      "filePath": "apps/api/eslint.config.mjs",
+      "summary": "Flat ESLint configuration combining recommended JS/TS rules with Prettier, ignoring build output and generated Prisma code.",
+      "tags": [
+        "configuration",
+        "linting",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/jest.config.js",
+      "type": "file",
+      "name": "jest.config.js",
+      "filePath": "apps/api/jest.config.js",
+      "summary": "Jest test runner configuration using ts-jest for spec files with coverage collection enabled.",
+      "tags": [
+        "configuration",
+        "testing",
+        "jest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/prisma.config.ts",
+      "type": "file",
+      "name": "prisma.config.ts",
+      "filePath": "apps/api/prisma.config.ts",
+      "summary": "Prisma toolchain configuration pointing at the schema file, migrations directory, seed script, and database URL.",
+      "tags": [
+        "configuration",
+        "database",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:apps/api/backfill-quality.js:backfill",
+      "type": "function",
+      "name": "backfill",
+      "filePath": "apps/api/backfill-quality.js",
+      "lineRange": [
+        12,
+        32
+      ],
+      "summary": "Queries COMPLETED calls lacking quality rows and invokes CallQualityService.analyzeCall for each in chronological order.",
+      "tags": [
+        "script",
+        "backfill",
+        "call-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:apps/api/backfill-quality2.js:check",
+      "type": "function",
+      "name": "check",
+      "filePath": "apps/api/backfill-quality2.js",
+      "lineRange": [
+        8,
+        19
+      ],
+      "summary": "Fetches COMPLETED calls with their quality relations and logs each call's score and sentiment or flags it missing.",
+      "tags": [
+        "script",
+        "diagnostics",
+        "call-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "type": "table",
+      "name": "20260818113127_init",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "summary": "Initial database schema creating Organization, User, Lead, and Customer tables with org-scoped indexes.",
+      "tags": [
+        "database",
+        "migration",
+        "initial-schema"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Organization",
+      "type": "table",
+      "name": "Organization",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "summary": "Root tenant table holding organization identity with creation and update timestamps.",
+      "tags": [
+        "database",
+        "migration",
+        "organizations"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:User",
+      "type": "table",
+      "name": "User",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "summary": "Application users with credentials, roles, org membership, and refresh-token tracking.",
+      "tags": [
+        "database",
+        "migration",
+        "users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Lead",
+      "type": "table",
+      "name": "Lead",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "summary": "Sales leads with contact details, source, status, and org-scoped external-id uniqueness.",
+      "tags": [
+        "database",
+        "migration",
+        "leads"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Customer",
+      "type": "table",
+      "name": "Customer",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "summary": "Converted customers linked one-to-one to their originating lead per organization.",
+      "tags": [
+        "database",
+        "migration",
+        "customers"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "type": "table",
+      "name": "20260818162517_api_keys_and_lead_source",
+      "filePath": "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "summary": "Adds the ApiKey table for organization-scoped API key authentication with hash uniqueness and lookup indexes.",
+      "tags": [
+        "database",
+        "migration",
+        "api-keys"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql:ApiKey",
+      "type": "table",
+      "name": "ApiKey",
+      "filePath": "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "summary": "Hashed API keys scoped to organizations with active flags and last-used tracking.",
+      "tags": [
+        "database",
+        "migration",
+        "api-keys"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "type": "table",
+      "name": "20260819000000_sprint1_v2",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Major sprint-1 schema expansion adding Client, Application, SecureLink, Call, CallMessage, Document, and PricingRule tables.",
+      "tags": [
+        "database",
+        "migration",
+        "applications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Client",
+      "type": "table",
+      "name": "Client",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "End-insured clients linked to leads and organizations with lifecycle status.",
+      "tags": [
+        "database",
+        "migration",
+        "clients"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Application",
+      "type": "table",
+      "name": "Application",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Insurance applications tying a lead to an organization with status and notes.",
+      "tags": [
+        "database",
+        "migration",
+        "applications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:SecureLink",
+      "type": "table",
+      "name": "SecureLink",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Single-use secure dossier links with token, expiry, usage, and revocation tracking.",
+      "tags": [
+        "database",
+        "migration",
+        "secure-links"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Call",
+      "type": "table",
+      "name": "Call",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Voice call records with Vapi IDs, transcripts, direction, status, and lead/application links.",
+      "tags": [
+        "database",
+        "migration",
+        "calls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:CallMessage",
+      "type": "table",
+      "name": "CallMessage",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Individual transcript messages within a call ordered by role and creation time.",
+      "tags": [
+        "database",
+        "migration",
+        "calls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Document",
+      "type": "table",
+      "name": "Document",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Application documents with storage URLs, content types, and verification status.",
+      "tags": [
+        "database",
+        "migration",
+        "documents"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:PricingRule",
+      "type": "table",
+      "name": "PricingRule",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "summary": "Per-organization insurance pricing rules with amounts, currency, and active flags.",
+      "tags": [
+        "database",
+        "migration",
+        "pricing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "type": "table",
+      "name": "20260821124010_sprint3_document_requirements",
+      "filePath": "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "summary": "Adds the DocumentRequirement table defining per-organization, per-insurance-type document checklists.",
+      "tags": [
+        "database",
+        "migration",
+        "documents"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql:DocumentRequirement",
+      "type": "table",
+      "name": "DocumentRequirement",
+      "filePath": "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "summary": "Required-document templates scoped by organization and insurance type.",
+      "tags": [
+        "database",
+        "migration",
+        "documents"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql",
+      "type": "table",
+      "name": "20260821124211_document_requirement_name",
+      "filePath": "apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql",
+      "summary": "Alters the Document table to add a requirementName column linking uploads to checklist items.",
+      "tags": [
+        "database",
+        "migration",
+        "documents"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "type": "table",
+      "name": "20260821155238_sprint5_payments_audit",
+      "filePath": "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "summary": "Adds the AuditLog table providing an application-scoped audit trail with entity lookup indexes.",
+      "tags": [
+        "database",
+        "migration",
+        "audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql:AuditLog",
+      "type": "table",
+      "name": "AuditLog",
+      "filePath": "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "summary": "Immutable audit events recording actor actions on entities within applications.",
+      "tags": [
+        "database",
+        "migration",
+        "audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "type": "table",
+      "name": "20260821172021_sprint6_document_ocr",
+      "filePath": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "summary": "Adds DocumentExtraction and DocumentVerification tables storing OCR pipeline output and verification results.",
+      "tags": [
+        "database",
+        "migration",
+        "ocr"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentExtraction",
+      "type": "table",
+      "name": "DocumentExtraction",
+      "filePath": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "summary": "Raw OCR output per document with provider, extracted text, fields, and warnings.",
+      "tags": [
+        "database",
+        "migration",
+        "ocr"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentVerification",
+      "type": "table",
+      "name": "DocumentVerification",
+      "filePath": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "summary": "Verification verdicts per document with confidence scores and auto-validation flags.",
+      "tags": [
+        "database",
+        "migration",
+        "verification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql",
+      "type": "table",
+      "name": "20260821174857_document_original_name",
+      "filePath": "apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql",
+      "summary": "Alters the Document table to add an originalName column preserving the uploaded filename.",
+      "tags": [
+        "database",
+        "migration",
+        "documents"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "type": "table",
+      "name": "20260821220709_sprint7_consistency_followups",
+      "filePath": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "summary": "Adds ConsistencyCheck and FollowUpLog tables for dossier consistency audits and follow-up history.",
+      "tags": [
+        "database",
+        "migration",
+        "follow-ups"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:ConsistencyCheck",
+      "type": "table",
+      "name": "ConsistencyCheck",
+      "filePath": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "summary": "Dossier consistency audit results with issue payloads and checked counts.",
+      "tags": [
+        "database",
+        "migration",
+        "consistency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:FollowUpLog",
+      "type": "table",
+      "name": "FollowUpLog",
+      "filePath": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "summary": "History of follow-up messages sent per application by channel and stage.",
+      "tags": [
+        "database",
+        "migration",
+        "follow-ups"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql",
+      "type": "table",
+      "name": "20260821221008_audit_consistency_followup",
+      "filePath": "apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql",
+      "summary": "Extends the AuditAction enum with CONSISTENCY_CHECKED and FOLLOW_UP_SENT values for new audit events.",
+      "tags": [
+        "database",
+        "migration",
+        "audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "type": "table",
+      "name": "20260822132415_sprint8_scoring_summaries",
+      "filePath": "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "summary": "Adds the LeadScore table storing computed lead scores with contributing factors.",
+      "tags": [
+        "database",
+        "migration",
+        "scoring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql:LeadScore",
+      "type": "table",
+      "name": "LeadScore",
+      "filePath": "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "summary": "Computed lead scores with factor breakdowns for prioritization.",
+      "tags": [
+        "database",
+        "migration",
+        "scoring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "type": "table",
+      "name": "20260822195308_sprint9_outbound_webhooks",
+      "filePath": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "summary": "Adds WebhookEndpoint and WebhookDelivery tables for outbound webhook subscriptions and delivery tracking.",
+      "tags": [
+        "database",
+        "migration",
+        "webhooks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookEndpoint",
+      "type": "table",
+      "name": "WebhookEndpoint",
+      "filePath": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "summary": "Subscriber webhook endpoints with URLs, secrets, and event subscriptions.",
+      "tags": [
+        "database",
+        "migration",
+        "webhooks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookDelivery",
+      "type": "table",
+      "name": "WebhookDelivery",
+      "filePath": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "summary": "Per-event delivery attempts with status, retry counts, and response details.",
+      "tags": [
+        "database",
+        "migration",
+        "webhooks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "type": "table",
+      "name": "20260823212508_sprint11_call_quality",
+      "filePath": "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "summary": "Adds the CallQuality table recording per-call quality scores, sentiment, criteria, and review flags.",
+      "tags": [
+        "database",
+        "migration",
+        "call-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql:CallQuality",
+      "type": "table",
+      "name": "CallQuality",
+      "filePath": "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "summary": "Quality assessments per call with scores, sentiment analysis, and needs-review flags.",
+      "tags": [
+        "database",
+        "migration",
+        "call-quality"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "type": "table",
+      "name": "20260824152930_sprint10_knowledge_base_pinecone",
+      "filePath": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "summary": "Adds KnowledgeDoc and KnowledgeChunk tables backing the Pinecone knowledge base with chunk metadata.",
+      "tags": [
+        "database",
+        "migration",
+        "knowledge-base"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeDoc",
+      "type": "table",
+      "name": "KnowledgeDoc",
+      "filePath": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "summary": "Ingested knowledge documents with source, status, and chunk counts per organization.",
+      "tags": [
+        "database",
+        "migration",
+        "knowledge-base"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeChunk",
+      "type": "table",
+      "name": "KnowledgeChunk",
+      "filePath": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "summary": "Text chunks of knowledge documents with Pinecone vector IDs for retrieval.",
+      "tags": [
+        "database",
+        "migration",
+        "knowledge-base"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql",
+      "type": "table",
+      "name": "20260829151402_add_payment_rejected_audit",
+      "filePath": "apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql",
+      "summary": "Extends the AuditAction enum with APPLICATION_PAYMENT_REJECTED for payment rejection events.",
+      "tags": [
+        "database",
+        "migration",
+        "audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql",
+      "type": "table",
+      "name": "20260829182243_add_org_stripe_config",
+      "filePath": "apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql",
+      "summary": "Alters the Organization table to add Stripe secret and webhook-secret columns for per-org billing.",
+      "tags": [
+        "database",
+        "migration",
+        "payments"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql",
+      "type": "table",
+      "name": "20260829234116_add_org_notification_config",
+      "filePath": "apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql",
+      "summary": "Alters the Organization table to add Resend and Twilio sender configuration columns.",
+      "tags": [
+        "database",
+        "migration",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql",
+      "type": "table",
+      "name": "20260906162544_per_org_vapi_key",
+      "filePath": "apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql",
+      "summary": "Alters the Organization table to add a per-organization Vapi API key column for voice calls.",
+      "tags": [
+        "database",
+        "migration",
+        "voice"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:apps/api/backfill-quality.js",
+      "target": "function:apps/api/backfill-quality.js:backfill",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/backfill-quality2.js",
+      "target": "function:apps/api/backfill-quality2.js:check",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Organization",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Organization",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:User",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:User",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Lead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Lead",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Customer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Customer",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql:ApiKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql:ApiKey",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Client",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Client",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Application",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Application",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:SecureLink",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:SecureLink",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Call",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Call",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:CallMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:CallMessage",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Document",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Document",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:PricingRule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:PricingRule",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql:DocumentRequirement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql:DocumentRequirement",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql:AuditLog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql:AuditLog",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentExtraction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentExtraction",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentVerification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentVerification",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:ConsistencyCheck",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:ConsistencyCheck",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:FollowUpLog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:FollowUpLog",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql:LeadScore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql:LeadScore",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookEndpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookEndpoint",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookDelivery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookDelivery",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql:CallQuality",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql:CallQuality",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeDoc",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeDoc",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeChunk",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "target": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeChunk",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

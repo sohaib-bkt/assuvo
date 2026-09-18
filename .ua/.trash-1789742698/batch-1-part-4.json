@@ -1,0 +1,452 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/web/src/components/ui/separator.tsx",
+   "type": "file",
+   "name": "separator.tsx",
+   "filePath": "apps/web/src/components/ui/separator.tsx",
+   "summary": "Horizontal and vertical separator primitive for panel section dividers.",
+   "tags": [
+    "ui-primitive",
+    "separator",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "file",
+   "name": "skeleton.tsx",
+   "filePath": "apps/web/src/components/ui/skeleton.tsx",
+   "summary": "Loading skeleton placeholder shown while panels fetch data.",
+   "tags": [
+    "ui-primitive",
+    "loading-state",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/tabs.tsx",
+   "type": "file",
+   "name": "tabs.tsx",
+   "filePath": "apps/web/src/components/ui/tabs.tsx",
+   "summary": "Tabbed navigation primitives for multi-view panels such as assistant configuration.",
+   "tags": [
+    "ui-primitive",
+    "tabs",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/components/ui/textarea.tsx",
+   "type": "file",
+   "name": "textarea.tsx",
+   "filePath": "apps/web/src/components/ui/textarea.tsx",
+   "summary": "Multiline text input primitive for prompts and notes fields.",
+   "tags": [
+    "ui-primitive",
+    "form-input",
+    "design-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/lib/api.ts",
+   "type": "file",
+   "name": "api.ts",
+   "filePath": "apps/web/src/lib/api.ts",
+   "summary": "Central API client with JWT token storage, an authenticated request helper, and multipart form uploads.",
+   "tags": [
+    "api-client",
+    "authentication",
+    "http-helper"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "file",
+   "name": "auth-context.tsx",
+   "filePath": "apps/web/src/lib/auth-context.tsx",
+   "summary": "React auth context providing login, register, logout, and session state to the dashboard.",
+   "tags": [
+    "authentication",
+    "react-context",
+    "session-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/lib/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "apps/web/src/lib/types.ts",
+   "summary": "Shared frontend TypeScript types for leads, applications, calls, documents, pricing, and webhooks.",
+   "tags": [
+    "type-definition",
+    "shared-types",
+    "domain-model"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/lib/utils.ts",
+   "type": "file",
+   "name": "utils.ts",
+   "filePath": "apps/web/src/lib/utils.ts",
+   "summary": "Single class-name merge helper combining clsx with tailwind-merge.",
+   "tags": [
+    "utility",
+    "styling",
+    "class-names"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:apps/web/src/components/ui/separator.tsx:Separator",
+   "type": "function",
+   "name": "Separator",
+   "summary": "Decorative divider supporting horizontal and vertical orientation.",
+   "tags": [
+    "ui-primitive",
+    "separator",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    8,
+    26
+   ]
+  },
+  {
+   "id": "function:apps/web/src/components/ui/skeleton.tsx:Skeleton",
+   "type": "function",
+   "name": "Skeleton",
+   "summary": "Animated placeholder block for loading content.",
+   "tags": [
+    "ui-primitive",
+    "loading-state",
+    "design-system"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/api.ts:getStoredTokens",
+   "type": "function",
+   "name": "getStoredTokens",
+   "summary": "Reads persisted JWT tokens from browser local storage.",
+   "tags": [
+    "api-client",
+    "token-storage",
+    "authentication"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    7,
+    20
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/api.ts:storeTokens",
+   "type": "function",
+   "name": "storeTokens",
+   "summary": "Persists JWT access and refresh tokens to local storage.",
+   "tags": [
+    "api-client",
+    "token-storage",
+    "authentication"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    22,
+    24
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/api.ts:clearTokens",
+   "type": "function",
+   "name": "clearTokens",
+   "summary": "Removes stored JWT tokens on logout.",
+   "tags": [
+    "api-client",
+    "token-storage",
+    "authentication"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    26,
+    28
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/api.ts:request",
+   "type": "function",
+   "name": "request",
+   "summary": "Authenticated fetch wrapper injecting bearer tokens and normalizing API errors.",
+   "tags": [
+    "api-client",
+    "http-helper",
+    "error-handling"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    48,
+    88
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/api.ts:postForm",
+   "type": "function",
+   "name": "postForm",
+   "summary": "Multipart form uploader with auth headers for document submission.",
+   "tags": [
+    "api-client",
+    "file-upload",
+    "http-helper"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    104,
+    142
+   ]
+  },
+  {
+   "id": "class:apps/web/src/lib/api.ts:ApiError",
+   "type": "class",
+   "name": "ApiError",
+   "summary": "Typed API error carrying HTTP status and detail message.",
+   "tags": [
+    "api-client",
+    "error-handling",
+    "type-definition"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    30,
+    39
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/auth-context.tsx:AuthProvider",
+   "type": "function",
+   "name": "AuthProvider",
+   "summary": "Provides session state plus login, register, and logout actions to the app.",
+   "tags": [
+    "authentication",
+    "react-context",
+    "session-management"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    31,
+    119
+   ]
+  },
+  {
+   "id": "function:apps/web/src/lib/auth-context.tsx:useAuth",
+   "type": "function",
+   "name": "useAuth",
+   "summary": "Hook exposing the current auth session and auth actions.",
+   "tags": [
+    "authentication",
+    "react-hook",
+    "session-management"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    121,
+    127
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/web/src/components/ui/separator.tsx",
+   "target": "function:apps/web/src/components/ui/separator.tsx:Separator",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/separator.tsx",
+   "target": "function:apps/web/src/components/ui/separator.tsx:Separator",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/skeleton.tsx",
+   "target": "function:apps/web/src/components/ui/skeleton.tsx:Skeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/components/ui/skeleton.tsx",
+   "target": "function:apps/web/src/components/ui/skeleton.tsx:Skeleton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:getStoredTokens",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:getStoredTokens",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:storeTokens",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:storeTokens",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:clearTokens",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:clearTokens",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:request",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:postForm",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "function:apps/web/src/lib/api.ts:postForm",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "class:apps/web/src/lib/api.ts:ApiError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "class:apps/web/src/lib/api.ts:ApiError",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/auth-context.tsx",
+   "target": "function:apps/web/src/lib/auth-context.tsx:AuthProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/auth-context.tsx",
+   "target": "function:apps/web/src/lib/auth-context.tsx:AuthProvider",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/lib/auth-context.tsx",
+   "target": "function:apps/web/src/lib/auth-context.tsx:useAuth",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/lib/auth-context.tsx",
+   "target": "function:apps/web/src/lib/auth-context.tsx:useAuth",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/components/ui/separator.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/skeleton.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/tabs.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/components/ui/textarea.tsx",
+   "target": "file:apps/web/src/lib/utils.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/lib/api.ts",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/lib/auth-context.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/lib/auth-context.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  }
+ ]
+}

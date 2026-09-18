@@ -1,0 +1,17 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {"path": "apps/api/.env.example", "language": "config", "sizeLines": 24, "fileCategory": "config"},
+    {"path": "apps/api/nest-cli.json", "language": "json", "sizeLines": 9, "fileCategory": "config"},
+    {"path": "apps/api/package.json", "language": "json", "sizeLines": 72, "fileCategory": "config"},
+    {"path": "apps/api/tsconfig.build.json", "language": "json", "sizeLines": 6, "fileCategory": "config"},
+    {"path": "apps/api/tsconfig.json", "language": "json", "sizeLines": 26, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    "apps/api/.env.example": [],
+    "apps/api/nest-cli.json": [],
+    "apps/api/package.json": [],
+    "apps/api/tsconfig.build.json": [],
+    "apps/api/tsconfig.json": []
+  }
+}

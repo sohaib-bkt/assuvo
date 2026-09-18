@@ -1,0 +1,631 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/(auth)/login/page.tsx",
+   "summary": "Login form page that authenticates brokers via the auth context and redirects to the dashboard on success.",
+   "tags": [
+    "authentication",
+    "login-form",
+    "client-component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/(auth)/register/page.tsx",
+   "summary": "Registration form page that creates a new organization account and signs the user in via the auth context.",
+   "tags": [
+    "authentication",
+    "registration-form",
+    "client-component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/app/client/[token]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/client/[token]/page.tsx",
+   "summary": "Public client dossier page where policyholders review application data and upload documents through a secure token link.",
+   "tags": [
+    "client-portal",
+    "dossier-view",
+    "document-upload"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "summary": "Super-admin organization configuration page managing voice settings, Stripe setup, and active status.",
+   "tags": [
+    "admin",
+    "organization-config",
+    "client-component"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/analytics/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/analytics/page.tsx",
+   "summary": "Dashboard route wrapper that gates the analytics panel behind authentication.",
+   "tags": [
+    "dashboard",
+    "analytics",
+    "route-wrapper"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/applications/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/applications/page.tsx",
+   "summary": "Dashboard route wrapper gating the broker applications panel behind authentication.",
+   "tags": [
+    "dashboard",
+    "applications",
+    "route-wrapper"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/assistants/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/assistants/page.tsx",
+   "summary": "Dashboard route rendering the voice assistants management panel.",
+   "tags": [
+    "dashboard",
+    "voice-assistant",
+    "route-wrapper"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/integrations/page.tsx",
+   "type": "file",
+   "name": "page.tsx",
+   "filePath": "apps/web/src/app/dashboard/integrations/page.tsx",
+   "summary": "Dashboard route rendering the webhooks and integrations panel.",
+   "tags": [
+    "dashboard",
+    "integrations",
+    "route-wrapper"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/app/dashboard/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "apps/web/src/app/dashboard/layout.tsx",
+   "summary": "Dashboard shell layout composing the auth guard with the sidebar navigation.",
+   "tags": [
+    "dashboard",
+    "layout",
+    "navigation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:apps/web/src/app/(auth)/login/page.tsx:LoginPage",
+   "type": "function",
+   "name": "LoginPage",
+   "summary": "Renders the broker login form and signs in through the auth context.",
+   "tags": [
+    "authentication",
+    "login-form",
+    "client-component"
+   ],
+   "complexity": "moderate",
+   "lineRange": [
+    15,
+    101
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/(auth)/register/page.tsx:RegisterPage",
+   "type": "function",
+   "name": "RegisterPage",
+   "summary": "Renders the organization registration form and creates the initial account.",
+   "tags": [
+    "authentication",
+    "registration-form",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    15,
+    134
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/client/[token]/page.tsx:ClientDossierPage",
+   "type": "function",
+   "name": "ClientDossierPage",
+   "summary": "Public dossier view letting clients inspect data, track documents, and upload files.",
+   "tags": [
+    "client-portal",
+    "dossier-view",
+    "document-upload"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    60,
+    389
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx:OrganizationConfigPage",
+   "type": "function",
+   "name": "OrganizationConfigPage",
+   "summary": "Super-admin editor for an organization's voice, billing, and activation settings.",
+   "tags": [
+    "admin",
+    "organization-config",
+    "client-component"
+   ],
+   "complexity": "complex",
+   "lineRange": [
+    18,
+    302
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/analytics/page.tsx:AnalyticsPage",
+   "type": "function",
+   "name": "AnalyticsPage",
+   "summary": "Authenticated route entry rendering the ROI analytics panel.",
+   "tags": [
+    "dashboard",
+    "analytics",
+    "route-wrapper"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    8,
+    23
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/applications/page.tsx:ApplicationsPage",
+   "type": "function",
+   "name": "ApplicationsPage",
+   "summary": "Authenticated route entry rendering the broker applications panel.",
+   "tags": [
+    "dashboard",
+    "applications",
+    "route-wrapper"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    8,
+    23
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/assistants/page.tsx:AssistantsPage",
+   "type": "function",
+   "name": "AssistantsPage",
+   "summary": "Route entry rendering the voice assistants panel.",
+   "tags": [
+    "dashboard",
+    "voice-assistant",
+    "route-wrapper"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/integrations/page.tsx:IntegrationsPage",
+   "type": "function",
+   "name": "IntegrationsPage",
+   "summary": "Route entry rendering the integrations panel.",
+   "tags": [
+    "dashboard",
+    "integrations",
+    "route-wrapper"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "function:apps/web/src/app/dashboard/layout.tsx:DashboardLayout",
+   "type": "function",
+   "name": "DashboardLayout",
+   "summary": "Wraps dashboard routes with authentication and sidebar navigation.",
+   "tags": [
+    "dashboard",
+    "layout",
+    "navigation"
+   ],
+   "complexity": "simple",
+   "lineRange": [
+    4,
+    13
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "function:apps/web/src/app/(auth)/login/page.tsx:LoginPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "function:apps/web/src/app/(auth)/login/page.tsx:LoginPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "function:apps/web/src/app/(auth)/register/page.tsx:RegisterPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "function:apps/web/src/app/(auth)/register/page.tsx:RegisterPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "function:apps/web/src/app/client/[token]/page.tsx:ClientDossierPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "function:apps/web/src/app/client/[token]/page.tsx:ClientDossierPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx:OrganizationConfigPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx:OrganizationConfigPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/analytics/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/analytics/page.tsx:AnalyticsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/analytics/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/analytics/page.tsx:AnalyticsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/applications/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/applications/page.tsx:ApplicationsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/applications/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/applications/page.tsx:ApplicationsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/assistants/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/assistants/page.tsx:AssistantsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/assistants/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/assistants/page.tsx:AssistantsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/integrations/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/integrations/page.tsx:IntegrationsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/integrations/page.tsx",
+   "target": "function:apps/web/src/app/dashboard/integrations/page.tsx:IntegrationsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/layout.tsx",
+   "target": "function:apps/web/src/app/dashboard/layout.tsx:DashboardLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/layout.tsx",
+   "target": "function:apps/web/src/app/dashboard/layout.tsx:DashboardLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/login/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/register/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/client/[token]/page.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/components/ui/badge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/components/ui/button.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/components/ui/card.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/components/ui/input.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/components/ui/label.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/components/ui/skeleton.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+   "target": "file:apps/web/src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/analytics/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/analytics-panel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/analytics/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/applications/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/applications/page.tsx",
+   "target": "file:apps/web/src/lib/auth-context.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/assistants/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/integrations/page.tsx",
+   "target": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/layout.tsx",
+   "target": "file:apps/web/src/components/auth/require-auth.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/web/src/app/dashboard/layout.tsx",
+   "target": "file:apps/web/src/components/dashboard/sidebar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  }
+ ]
+}

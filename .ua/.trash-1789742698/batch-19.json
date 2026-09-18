@@ -1,0 +1,439 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/runtime/client.d.ts",
+   "type": "file",
+   "name": "client.d.ts",
+   "filePath": "apps/api/prisma/src/generated/prisma/runtime/client.d.ts",
+   "summary": "Generated Prisma client runtime type declarations exposing null-type helpers, error classes, Decimal, and raw SQL utilities.",
+   "tags": [
+    "type-definition",
+    "generated",
+    "prisma",
+    "database"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Large generated .d.ts with 34 exported utility and error types for the Prisma runtime."
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+   "type": "file",
+   "name": "index-browser.d.ts",
+   "filePath": "apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+   "summary": "Generated browser-safe Prisma runtime type declarations for null sentinels, Decimal, and public helpers.",
+   "tags": [
+    "type-definition",
+    "generated",
+    "prisma",
+    "browser"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/runtime/index-browser.js",
+   "type": "file",
+   "name": "index-browser.js",
+   "filePath": "apps/api/prisma/src/generated/prisma/runtime/index-browser.js",
+   "summary": "Minified generated Prisma browser runtime shim detecting the host runtime (node, bun, deno, workerd, edge-light).",
+   "tags": [
+    "generated",
+    "prisma",
+    "runtime",
+    "browser"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Single-line minified bundle with short mangled helper names."
+  },
+  {
+   "id": "schema:apps/api/prisma/src/generated/prisma/schema.prisma",
+   "type": "schema",
+   "name": "schema.prisma",
+   "filePath": "apps/api/prisma/src/generated/prisma/schema.prisma",
+   "summary": "Generated copy of the Assuvo Prisma schema defining users, leads, applications, calls, documents, pricing, and audit models.",
+   "tags": [
+    "schema-definition",
+    "database",
+    "prisma",
+    "generated"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+   "type": "file",
+   "name": "wasm-edge-light-loader.mjs",
+   "filePath": "apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+   "summary": "Generated Prisma loader importing the query-compiler WASM module for edge-light runtimes.",
+   "tags": [
+    "generated",
+    "prisma",
+    "wasm",
+    "loader"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+   "type": "file",
+   "name": "wasm-worker-loader.mjs",
+   "filePath": "apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+   "summary": "Generated Prisma loader importing the query-compiler WASM bundle for worker runtimes.",
+   "tags": [
+    "generated",
+    "prisma",
+    "wasm",
+    "loader"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/client.d.ts",
+   "type": "file",
+   "name": "client.d.ts",
+   "filePath": "apps/src/generated/prisma/client.d.ts",
+   "summary": "Empty placeholder stub for the generated Prisma client types at the legacy output path.",
+   "tags": [
+    "generated",
+    "prisma",
+    "stub",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/client.js",
+   "type": "file",
+   "name": "client.js",
+   "filePath": "apps/src/generated/prisma/client.js",
+   "summary": "Generated Prisma client re-export shim forwarding to the package root entry point.",
+   "tags": [
+    "generated",
+    "prisma",
+    "barrel",
+    "re-export"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/default.d.ts",
+   "type": "file",
+   "name": "default.d.ts",
+   "filePath": "apps/src/generated/prisma/default.d.ts",
+   "summary": "Empty placeholder stub for the generated Prisma default browser entry types.",
+   "tags": [
+    "generated",
+    "prisma",
+    "stub",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/default.js",
+   "type": "file",
+   "name": "default.js",
+   "filePath": "apps/src/generated/prisma/default.js",
+   "summary": "Generated Prisma default-entry re-export shim forwarding to the package root.",
+   "tags": [
+    "generated",
+    "prisma",
+    "barrel",
+    "re-export"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/edge.d.ts",
+   "type": "file",
+   "name": "edge.d.ts",
+   "filePath": "apps/src/generated/prisma/edge.d.ts",
+   "summary": "Empty placeholder stub for the generated Prisma edge entry types.",
+   "tags": [
+    "generated",
+    "prisma",
+    "stub",
+    "type-definition"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/index-browser.js",
+   "type": "file",
+   "name": "index-browser.js",
+   "filePath": "apps/src/generated/prisma/index-browser.js",
+   "summary": "Generated Prisma browser client bundle exporting a stub PrismaClient that throws outside Node with Decimal and null helpers.",
+   "tags": [
+    "generated",
+    "prisma",
+    "browser",
+    "client"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "config:apps/src/generated/prisma/package.json",
+   "type": "config",
+   "name": "package.json",
+   "filePath": "apps/src/generated/prisma/package.json",
+   "summary": "Generated Prisma client package manifest mapping node, edge, browser, and runtime entry points for version 7.9.1.",
+   "tags": [
+    "configuration",
+    "generated",
+    "prisma",
+    "build-system"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "type": "file",
+   "name": "query_compiler_fast_bg.wasm",
+   "filePath": "apps/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "summary": "Compiled Prisma query-compiler WebAssembly binary used by generated client loaders.",
+   "tags": [
+    "generated",
+    "prisma",
+    "wasm",
+    "binary"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/runtime/client.d.ts",
+   "type": "file",
+   "name": "client.d.ts",
+   "filePath": "apps/src/generated/prisma/runtime/client.d.ts",
+   "summary": "Generated Prisma client runtime type declarations exposing null-type helpers, error classes, Decimal, and raw SQL utilities.",
+   "tags": [
+    "type-definition",
+    "generated",
+    "prisma",
+    "database"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Large generated .d.ts with 34 exported utility and error types for the Prisma runtime."
+  },
+  {
+   "id": "file:apps/src/generated/prisma/runtime/index-browser.d.ts",
+   "type": "file",
+   "name": "index-browser.d.ts",
+   "filePath": "apps/src/generated/prisma/runtime/index-browser.d.ts",
+   "summary": "Generated browser-safe Prisma runtime type declarations for null sentinels, Decimal, and public helpers.",
+   "tags": [
+    "type-definition",
+    "generated",
+    "prisma",
+    "browser"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/runtime/index-browser.js",
+   "type": "file",
+   "name": "index-browser.js",
+   "filePath": "apps/src/generated/prisma/runtime/index-browser.js",
+   "summary": "Minified generated Prisma browser runtime shim detecting the host runtime (node, bun, deno, workerd, edge-light).",
+   "tags": [
+    "generated",
+    "prisma",
+    "runtime",
+    "browser"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Single-line minified bundle with short mangled helper names."
+  },
+  {
+   "id": "schema:apps/src/generated/prisma/schema.prisma",
+   "type": "schema",
+   "name": "schema.prisma",
+   "filePath": "apps/src/generated/prisma/schema.prisma",
+   "summary": "Generated copy of the Assuvo Prisma schema defining users, leads, applications, calls, documents, pricing, and audit models.",
+   "tags": [
+    "schema-definition",
+    "database",
+    "prisma",
+    "generated"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/wasm-edge-light-loader.mjs",
+   "type": "file",
+   "name": "wasm-edge-light-loader.mjs",
+   "filePath": "apps/src/generated/prisma/wasm-edge-light-loader.mjs",
+   "summary": "Generated Prisma loader importing the query-compiler WASM module for edge-light runtimes.",
+   "tags": [
+    "generated",
+    "prisma",
+    "wasm",
+    "loader"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/src/generated/prisma/wasm-worker-loader.mjs",
+   "type": "file",
+   "name": "wasm-worker-loader.mjs",
+   "filePath": "apps/src/generated/prisma/wasm-worker-loader.mjs",
+   "summary": "Generated Prisma loader importing the query-compiler WASM bundle for worker runtimes.",
+   "tags": [
+    "generated",
+    "prisma",
+    "wasm",
+    "loader"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/eslint.config.mjs",
+   "type": "file",
+   "name": "eslint.config.mjs",
+   "filePath": "apps/web/eslint.config.mjs",
+   "summary": "ESLint flat config extending Next.js core-web-vitals and TypeScript rules with build-output ignores.",
+   "tags": [
+    "configuration",
+    "linting",
+    "nextjs",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/next.config.ts",
+   "type": "file",
+   "name": "next.config.ts",
+   "filePath": "apps/web/next.config.ts",
+   "summary": "Next.js configuration transpiling monorepo packages and proxying /files requests to the API host for stored documents.",
+   "tags": [
+    "configuration",
+    "nextjs",
+    "routing",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/postcss.config.mjs",
+   "type": "file",
+   "name": "postcss.config.mjs",
+   "filePath": "apps/web/postcss.config.mjs",
+   "summary": "PostCSS configuration enabling the Tailwind CSS v4 plugin for the web app.",
+   "tags": [
+    "configuration",
+    "styling",
+    "tailwind",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/web/src/app/(auth)/layout.tsx",
+   "type": "file",
+   "name": "layout.tsx",
+   "filePath": "apps/web/src/app/(auth)/layout.tsx",
+   "summary": "Marketing split-screen layout for login and register pages presenting Assuvo AI voice, document, and follow-up features.",
+   "tags": [
+    "component",
+    "layout",
+    "auth",
+    "marketing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/web/src/app/globals.css",
+   "type": "file",
+   "name": "globals.css",
+   "filePath": "apps/web/src/app/globals.css",
+   "summary": "Global Tailwind v4 stylesheet defining light/dark oklch theme tokens, sidebar and chart variables, and card utilities.",
+   "tags": [
+    "styling",
+    "theming",
+    "tailwind",
+    "global"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Tailwind v4 @theme inline tokens with custom card-shadow and glass utilities."
+  },
+  {
+   "id": "class:apps/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "class",
+   "name": "PrismaClient",
+   "filePath": "apps/src/generated/prisma/index-browser.js",
+   "lineRange": [
+    554,
+    576
+   ],
+   "summary": "Generated browser stub of PrismaClient whose constructor throws, directing users to the Node runtime.",
+   "tags": [
+    "generated",
+    "prisma",
+    "client",
+    "stub"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:apps/web/src/app/(auth)/layout.tsx:AuthLayout",
+   "type": "function",
+   "name": "AuthLayout",
+   "filePath": "apps/web/src/app/(auth)/layout.tsx",
+   "lineRange": [
+    21,
+    73
+   ],
+   "summary": "Default-exported auth layout rendering the branded feature panel beside the login or register form.",
+   "tags": [
+    "component",
+    "layout",
+    "auth",
+    "entry-point"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/src/generated/prisma/index-browser.js",
+   "target": "file:apps/src/generated/prisma/runtime/index-browser.js",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/src/generated/prisma/index-browser.js",
+   "target": "class:apps/src/generated/prisma/index-browser.js:PrismaClient",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/layout.tsx",
+   "target": "function:apps/web/src/app/(auth)/layout.tsx:AuthLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/web/src/app/(auth)/layout.tsx",
+   "target": "function:apps/web/src/app/(auth)/layout.tsx:AuthLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/web/src/app/globals.css",
+   "target": "file:apps/web/src/app/layout.tsx",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:apps/api/prisma/src/generated/prisma/runtime/index-browser.js",
+   "target": "file:apps/api/prisma/src/generated/prisma/index-browser.js",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

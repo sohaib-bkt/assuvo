@@ -1,0 +1,1947 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 26,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 26,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 26,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "apps/api/src/api-keys/api-keys.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "ApiKeysModule",
+          "startLine": 11,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiKeysModule",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/api-keys/api-keys.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 54,
+      "classes": [
+        {
+          "name": "ApiKeysService",
+          "startLine": 12,
+          "endLine": 62,
+          "methods": [
+            "constructor",
+            "hash",
+            "generate",
+            "issue",
+            "verify",
+            "listByOrganization",
+            "revoke"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiKeysService",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hash",
+          "callee": "createHash('sha256').update(key).digest",
+          "lineNumber": 16
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash('sha256').update",
+          "lineNumber": 16
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash",
+          "lineNumber": 16
+        },
+        {
+          "caller": "generate",
+          "callee": "randomBytes(24).toString",
+          "lineNumber": 20
+        },
+        {
+          "caller": "generate",
+          "callee": "randomBytes",
+          "lineNumber": 20
+        },
+        {
+          "caller": "issue",
+          "callee": "ApiKeysService.generate",
+          "lineNumber": 24
+        },
+        {
+          "caller": "issue",
+          "callee": "this.prisma.apiKey.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "issue",
+          "callee": "ApiKeysService.hash",
+          "lineNumber": 29
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.apiKey.findUnique",
+          "lineNumber": 36
+        },
+        {
+          "caller": "verify",
+          "callee": "ApiKeysService.hash",
+          "lineNumber": 37
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.apiKey\n      .update({ where: { id: record.id }, data: { lastUsedAt: new Date() } })\n      .catch",
+          "lineNumber": 42
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.apiKey\n      .update",
+          "lineNumber": 42
+        },
+        {
+          "caller": "listByOrganization",
+          "callee": "this.prisma.apiKey.findMany",
+          "lineNumber": 49
+        },
+        {
+          "caller": "revoke",
+          "callee": "this.prisma.apiKey.updateMany",
+          "lineNumber": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/app.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 63,
+      "classes": [
+        {
+          "name": "AppModule",
+          "startLine": 64,
+          "endLine": 64,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppModule",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 22,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/auth.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 41,
+      "classes": [
+        {
+          "name": "AuthController",
+          "startLine": 20,
+          "endLine": 46,
+          "methods": [
+            "constructor",
+            "register",
+            "login",
+            "refresh",
+            "logout"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthController",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "register",
+          "callee": "Body",
+          "lineNumber": 24
+        },
+        {
+          "caller": "register",
+          "callee": "this.authService.register",
+          "lineNumber": 25
+        },
+        {
+          "caller": "login",
+          "callee": "Body",
+          "lineNumber": 30
+        },
+        {
+          "caller": "login",
+          "callee": "this.authService.login",
+          "lineNumber": 31
+        },
+        {
+          "caller": "refresh",
+          "callee": "Body",
+          "lineNumber": 36
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.authService.refresh",
+          "lineNumber": 37
+        },
+        {
+          "caller": "logout",
+          "callee": "CurrentUser",
+          "lineNumber": 43
+        },
+        {
+          "caller": "logout",
+          "callee": "this.authService.logout",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/auth.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "AuthModule",
+          "startLine": 30,
+          "endLine": 30,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthModule",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/auth.service.spec.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 140,
+      "nonEmptyLines": 125,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/auth/auth.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 191,
+      "nonEmptyLines": 168,
+      "classes": [
+        {
+          "name": "AuthService",
+          "startLine": 44,
+          "endLine": 191,
+          "methods": [
+            "constructor",
+            "register",
+            "login",
+            "refresh",
+            "logout",
+            "issueTokens",
+            "storeRefreshToken",
+            "toAuthUser"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthService",
+          "line": 43,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "register",
+          "callee": "dto.email.toLowerCase",
+          "lineNumber": 53
+        },
+        {
+          "caller": "register",
+          "callee": "this.prisma.user.findUnique",
+          "lineNumber": 55
+        },
+        {
+          "caller": "register",
+          "callee": "bcrypt.hash",
+          "lineNumber": 60
+        },
+        {
+          "caller": "register",
+          "callee": "this.prisma.organization.create",
+          "lineNumber": 62
+        },
+        {
+          "caller": "register",
+          "callee": "this.apiKeys.issue",
+          "lineNumber": 66
+        },
+        {
+          "caller": "register",
+          "callee": "this.prisma.user.create",
+          "lineNumber": 68
+        },
+        {
+          "caller": "register",
+          "callee": "this.issueTokens",
+          "lineNumber": 79
+        },
+        {
+          "caller": "register",
+          "callee": "this.storeRefreshToken",
+          "lineNumber": 85
+        },
+        {
+          "caller": "register",
+          "callee": "this.toAuthUser",
+          "lineNumber": 87
+        },
+        {
+          "caller": "login",
+          "callee": "this.prisma.user.findUnique",
+          "lineNumber": 91
+        },
+        {
+          "caller": "login",
+          "callee": "dto.email.toLowerCase",
+          "lineNumber": 92
+        },
+        {
+          "caller": "login",
+          "callee": "bcrypt.compare",
+          "lineNumber": 98
+        },
+        {
+          "caller": "login",
+          "callee": "this.issueTokens",
+          "lineNumber": 103
+        },
+        {
+          "caller": "login",
+          "callee": "this.storeRefreshToken",
+          "lineNumber": 109
+        },
+        {
+          "caller": "login",
+          "callee": "this.toAuthUser",
+          "lineNumber": 111
+        },
+        {
+          "caller": "refresh",
+          "callee": "await this.jwt.verifyAsync",
+          "lineNumber": 117
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 118
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.prisma.user.findUnique",
+          "lineNumber": 120
+        },
+        {
+          "caller": "refresh",
+          "callee": "bcrypt.compare",
+          "lineNumber": 124
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.issueTokens",
+          "lineNumber": 138
+        },
+        {
+          "caller": "refresh",
+          "callee": "this.storeRefreshToken",
+          "lineNumber": 139
+        },
+        {
+          "caller": "logout",
+          "callee": "this.prisma.user.update",
+          "lineNumber": 144
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "this.jwt.signAsync",
+          "lineNumber": 156
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 157
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "jwtExpiry",
+          "lineNumber": 158
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "this.config.get",
+          "lineNumber": 158
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "this.jwt.signAsync",
+          "lineNumber": 161
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "this.config.getOrThrow",
+          "lineNumber": 162
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "jwtExpiry",
+          "lineNumber": 163
+        },
+        {
+          "caller": "issueTokens",
+          "callee": "this.config.get",
+          "lineNumber": 163
+        },
+        {
+          "caller": "storeRefreshToken",
+          "callee": "bcrypt.hash",
+          "lineNumber": 170
+        },
+        {
+          "caller": "storeRefreshToken",
+          "callee": "this.prisma.user.update",
+          "lineNumber": 171
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/dto/login.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "LoginDto",
+          "startLine": 3,
+          "endLine": 9,
+          "methods": [],
+          "properties": [
+            "email",
+            "password"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/dto/refresh.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "RefreshDto",
+          "startLine": 3,
+          "endLine": 6,
+          "methods": [],
+          "properties": [
+            "refreshToken"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RefreshDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/dto/register.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 17,
+      "classes": [
+        {
+          "name": "RegisterDto",
+          "startLine": 3,
+          "endLine": 22,
+          "methods": [],
+          "properties": [
+            "organizationName",
+            "email",
+            "password",
+            "firstName",
+            "lastName"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "RegisterDto",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/auth/jwt-expiry.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "jwtExpiry",
+          "startLine": 3,
+          "endLine": 5,
+          "params": [
+            "value",
+            "fallback"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "jwtExpiry",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/auth/strategies/jwt.strategy.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 29,
+      "classes": [
+        {
+          "name": "JwtStrategy",
+          "startLine": 15,
+          "endLine": 32,
+          "methods": [
+            "constructor",
+            "validate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "JwtStrategy",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 17
+        },
+        {
+          "caller": "constructor",
+          "callee": "ExtractJwt.fromAuthHeaderAsBearerToken",
+          "lineNumber": 18
+        },
+        {
+          "caller": "constructor",
+          "callee": "config.getOrThrow",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/common/decorators/roles.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "Roles",
+          "startLine": 5,
+          "endLine": 5,
+          "params": [
+            "...roles"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ROLES_KEY",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "Roles",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Roles",
+          "callee": "SetMetadata",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/common/guards/roles.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 24,
+      "classes": [
+        {
+          "name": "RolesGuard",
+          "startLine": 8,
+          "endLine": 29,
+          "methods": [
+            "constructor",
+            "canActivate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RolesGuard",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "canActivate",
+          "callee": "this.reflector.getAllAndOverride",
+          "lineNumber": 12
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.getHandler",
+          "lineNumber": 13
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.getClass",
+          "lineNumber": 14
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp().getRequest",
+          "lineNumber": 21
+        },
+        {
+          "caller": "canActivate",
+          "callee": "context.switchToHttp",
+          "lineNumber": 21
+        },
+        {
+          "caller": "canActivate",
+          "callee": "requiredRoles.includes",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/config/env.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 90,
+      "functions": [
+        {
+          "name": "validateEnv",
+          "startLine": 108,
+          "endLine": 118,
+          "params": [
+            "config"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "EnvironmentVariables",
+          "startLine": 10,
+          "endLine": 106,
+          "methods": [],
+          "properties": [
+            "NODE_ENV",
+            "PORT",
+            "DATABASE_URL",
+            "REDIS_URL",
+            "JWT_ACCESS_SECRET",
+            "JWT_ACCESS_EXPIRES_IN",
+            "JWT_REFRESH_SECRET",
+            "JWT_REFRESH_EXPIRES_IN",
+            "WEB_URL",
+            "API_BASE_URL",
+            "VAPI_WEBHOOK_SECRET",
+            "DEFAULT_TWILIO_NUMBER",
+            "SECURE_LINK_TTL_DAYS",
+            "UPLOAD_DIR",
+            "TWILIO_ACCOUNT_SID",
+            "TWILIO_AUTH_TOKEN",
+            "TWILIO_SMS_FROM",
+            "RESEND_API_KEY",
+            "RESEND_FROM",
+            "STRIPE_SECRET_KEY",
+            "STRIPE_WEBHOOK_SECRET",
+            "MISTRAL_API_KEY",
+            "PINECONE_API_KEY",
+            "PINECONE_INDEX",
+            "PINECONE_HOST"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "validateEnv",
+          "line": 108,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validateEnv",
+          "callee": "plainToInstance",
+          "lineNumber": 109
+        },
+        {
+          "caller": "validateEnv",
+          "callee": "validateSync",
+          "lineNumber": 113
+        },
+        {
+          "caller": "validateEnv",
+          "callee": "errors.toString",
+          "lineNumber": 115
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/health/health.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "HealthController",
+          "startLine": 7,
+          "endLine": 15,
+          "methods": [
+            "constructor",
+            "check"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HealthController",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "check",
+          "callee": "this.prisma.$executeRawUnsafe",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/health/health.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "classes": [
+        {
+          "name": "HealthModule",
+          "startLine": 7,
+          "endLine": 7,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HealthModule",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/organizations/dto/assistant-config.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "classes": [
+        {
+          "name": "UpdateAssistantConfigDto",
+          "startLine": 4,
+          "endLine": 23,
+          "methods": [],
+          "properties": [
+            "vapiApiKey",
+            "vapiAssistantId",
+            "twilioNumber"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "UpdateAssistantConfigDto",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/organizations/organizations.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 50,
+      "classes": [
+        {
+          "name": "OrganizationsController",
+          "startLine": 13,
+          "endLine": 59,
+          "methods": [
+            "constructor",
+            "me",
+            "getAssistantConfig",
+            "updateAssistantConfig",
+            "getVoiceStatus",
+            "verifyVoice",
+            "updateVoice",
+            "getStripe",
+            "updateStripe"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrganizationsController",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "me",
+          "callee": "CurrentUser",
+          "lineNumber": 17
+        },
+        {
+          "caller": "me",
+          "callee": "this.organizationsService.getOwn",
+          "lineNumber": 18
+        },
+        {
+          "caller": "getAssistantConfig",
+          "callee": "CurrentUser",
+          "lineNumber": 22
+        },
+        {
+          "caller": "getAssistantConfig",
+          "callee": "this.organizationsService.getAssistantConfig",
+          "lineNumber": 23
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "CurrentUser",
+          "lineNumber": 28
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "Body",
+          "lineNumber": 29
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "this.organizationsService.updateAssistantConfig",
+          "lineNumber": 31
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "CurrentUser",
+          "lineNumber": 35
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "this.organizationsService.getVoiceStatus",
+          "lineNumber": 36
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "CurrentUser",
+          "lineNumber": 40
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "this.organizationsService.verifyVoice",
+          "lineNumber": 41
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "CurrentUser",
+          "lineNumber": 46
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "Body",
+          "lineNumber": 46
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "this.organizationsService.updateVoice",
+          "lineNumber": 47
+        },
+        {
+          "caller": "getStripe",
+          "callee": "CurrentUser",
+          "lineNumber": 51
+        },
+        {
+          "caller": "getStripe",
+          "callee": "this.organizationsService.getStripe",
+          "lineNumber": 52
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "CurrentUser",
+          "lineNumber": 56
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "Body",
+          "lineNumber": 56
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "this.organizationsService.updateStripe",
+          "lineNumber": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/organizations/organizations.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "OrganizationsModule",
+          "startLine": 9,
+          "endLine": 9,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrganizationsModule",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/organizations/organizations.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 194,
+      "nonEmptyLines": 178,
+      "classes": [
+        {
+          "name": "OrganizationsService",
+          "startLine": 7,
+          "endLine": 194,
+          "methods": [
+            "constructor",
+            "getOwn",
+            "getAssistantConfig",
+            "updateAssistantConfig",
+            "getVoiceStatus",
+            "verifyVoice",
+            "updateVoice",
+            "getStripe",
+            "updateStripe",
+            "maskKey"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrganizationsService",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getOwn",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 11
+        },
+        {
+          "caller": "getAssistantConfig",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 28
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "dto.twilioNumber.trim",
+          "lineNumber": 51
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "dto.vapiAssistantId.trim",
+          "lineNumber": 54
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "dto.vapiApiKey.trim",
+          "lineNumber": 57
+        },
+        {
+          "caller": "updateAssistantConfig",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 73
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "Boolean",
+          "lineNumber": 82
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "organization.vapiApiKey?.trim",
+          "lineNumber": 82
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "organization.vapiAssistantId?.trim",
+          "lineNumber": 82
+        },
+        {
+          "caller": "getVoiceStatus",
+          "callee": "this.maskKey",
+          "lineNumber": 85
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 90
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "organization.vapiApiKey?.trim",
+          "lineNumber": 97
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "organization.vapiAssistantId?.trim",
+          "lineNumber": 98
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "setTimeout",
+          "lineNumber": 103
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "controller.abort",
+          "lineNumber": 103
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "fetch",
+          "lineNumber": 105
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "encodeURIComponent",
+          "lineNumber": 105
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "response.json",
+          "lineNumber": 112
+        },
+        {
+          "caller": "verifyVoice",
+          "callee": "clearTimeout",
+          "lineNumber": 117
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "dto.twilioNumber.trim",
+          "lineNumber": 124
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "dto.vapiAssistantId.trim",
+          "lineNumber": 127
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 130
+        },
+        {
+          "caller": "getStripe",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 143
+        },
+        {
+          "caller": "getStripe",
+          "callee": "Boolean",
+          "lineNumber": 156
+        },
+        {
+          "caller": "getStripe",
+          "callee": "this.maskKey",
+          "lineNumber": 158
+        },
+        {
+          "caller": "getStripe",
+          "callee": "Boolean",
+          "lineNumber": 160
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "dto.stripeSecretKey.trim",
+          "lineNumber": 167
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "dto.stripeWebhookSecret.trim",
+          "lineNumber": 170
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 173
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "Boolean",
+          "lineNumber": 180
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "this.maskKey",
+          "lineNumber": 182
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "Boolean",
+          "lineNumber": 184
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 190
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 192
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/platform/dto/organization.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 115,
+      "nonEmptyLines": 90,
+      "classes": [
+        {
+          "name": "CreateOrganizationDto",
+          "startLine": 3,
+          "endLine": 54,
+          "methods": [],
+          "properties": [
+            "name",
+            "brokerEmail",
+            "brokerPassword",
+            "twilioNumber",
+            "vapiAssistantId",
+            "vapiApiKey",
+            "autoPriceCents",
+            "stripeSecretKey",
+            "stripeWebhookSecret",
+            "resendApiKey",
+            "resendFrom",
+            "twilioSmsFrom"
+          ]
+        },
+        {
+          "name": "UpdateOrganizationActiveDto",
+          "startLine": 56,
+          "endLine": 59,
+          "methods": [],
+          "properties": [
+            "isActive"
+          ]
+        },
+        {
+          "name": "UpdateOrganizationVoiceDto",
+          "startLine": 61,
+          "endLine": 70,
+          "methods": [],
+          "properties": [
+            "twilioNumber",
+            "vapiAssistantId"
+          ]
+        },
+        {
+          "name": "UpdateOrganizationStripeDto",
+          "startLine": 72,
+          "endLine": 80,
+          "methods": [],
+          "properties": [
+            "stripeSecretKey",
+            "stripeWebhookSecret"
+          ]
+        },
+        {
+          "name": "UpdateOrganizationConfigDto",
+          "startLine": 82,
+          "endLine": 115,
+          "methods": [],
+          "properties": [
+            "twilioNumber",
+            "vapiAssistantId",
+            "vapiApiKey",
+            "stripeSecretKey",
+            "stripeWebhookSecret",
+            "resendApiKey",
+            "resendFrom",
+            "twilioSmsFrom"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateOrganizationDto",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "UpdateOrganizationActiveDto",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "UpdateOrganizationVoiceDto",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "UpdateOrganizationStripeDto",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "UpdateOrganizationConfigDto",
+          "line": 82,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 0,
+        "classCount": 5
+      }
+    },
+    {
+      "path": "apps/api/src/platform/platform.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 49,
+      "classes": [
+        {
+          "name": "PlatformOrganizationsController",
+          "startLine": 20,
+          "endLine": 57,
+          "methods": [
+            "constructor",
+            "list",
+            "create",
+            "setActive",
+            "updateVoice",
+            "updateStripe",
+            "getConfig",
+            "updateConfig"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PlatformOrganizationsController",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "list",
+          "callee": "this.platformService.listOrganizations",
+          "lineNumber": 25
+        },
+        {
+          "caller": "create",
+          "callee": "Body",
+          "lineNumber": 29
+        },
+        {
+          "caller": "create",
+          "callee": "this.platformService.createOrganization",
+          "lineNumber": 30
+        },
+        {
+          "caller": "setActive",
+          "callee": "Param",
+          "lineNumber": 34
+        },
+        {
+          "caller": "setActive",
+          "callee": "Body",
+          "lineNumber": 34
+        },
+        {
+          "caller": "setActive",
+          "callee": "this.platformService.setActive",
+          "lineNumber": 35
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "Param",
+          "lineNumber": 39
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "Body",
+          "lineNumber": 39
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "this.platformService.updateVoice",
+          "lineNumber": 40
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "Param",
+          "lineNumber": 44
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "Body",
+          "lineNumber": 44
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "this.platformService.updateStripe",
+          "lineNumber": 45
+        },
+        {
+          "caller": "getConfig",
+          "callee": "Param",
+          "lineNumber": 49
+        },
+        {
+          "caller": "getConfig",
+          "callee": "this.platformService.getConfig",
+          "lineNumber": 50
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "Param",
+          "lineNumber": 54
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "Body",
+          "lineNumber": 54
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "this.platformService.updateConfig",
+          "lineNumber": 55
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/platform/platform.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 10,
+      "classes": [
+        {
+          "name": "PlatformModule",
+          "startLine": 11,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PlatformModule",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/platform/platform.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 246,
+      "nonEmptyLines": 230,
+      "classes": [
+        {
+          "name": "PlatformService",
+          "startLine": 15,
+          "endLine": 246,
+          "methods": [
+            "constructor",
+            "listOrganizations",
+            "toAdminSummary",
+            "maskKey",
+            "getConfig",
+            "updateConfig",
+            "createOrganization",
+            "summaryFromCreated",
+            "setActive",
+            "updateVoice",
+            "updateStripe"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PlatformService",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listOrganizations",
+          "callee": "this.prisma.organization.findMany",
+          "lineNumber": 22
+        },
+        {
+          "caller": "listOrganizations",
+          "callee": "organizations.map",
+          "lineNumber": 30
+        },
+        {
+          "caller": "listOrganizations",
+          "callee": "this.toAdminSummary",
+          "lineNumber": 30
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "Boolean",
+          "lineNumber": 60
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "org.stripeSecretKey?.trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "this.maskKey",
+          "lineNumber": 61
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "Boolean",
+          "lineNumber": 62
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "org.stripeWebhookSecret?.trim",
+          "lineNumber": 62
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "Boolean",
+          "lineNumber": 63
+        },
+        {
+          "caller": "toAdminSummary",
+          "callee": "org.resendApiKey?.trim",
+          "lineNumber": 63
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 74
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 76
+        },
+        {
+          "caller": "maskKey",
+          "callee": "key.slice",
+          "lineNumber": 76
+        },
+        {
+          "caller": "getConfig",
+          "callee": "this.prisma.organization.findUnique",
+          "lineNumber": 80
+        },
+        {
+          "caller": "getConfig",
+          "callee": "this.maskKey",
+          "lineNumber": 103
+        },
+        {
+          "caller": "getConfig",
+          "callee": "Boolean",
+          "lineNumber": 106
+        },
+        {
+          "caller": "getConfig",
+          "callee": "org.stripeSecretKey?.trim",
+          "lineNumber": 106
+        },
+        {
+          "caller": "getConfig",
+          "callee": "this.maskKey",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getConfig",
+          "callee": "Boolean",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getConfig",
+          "callee": "org.stripeWebhookSecret?.trim",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getConfig",
+          "callee": "Boolean",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getConfig",
+          "callee": "org.resendApiKey?.trim",
+          "lineNumber": 109
+        },
+        {
+          "caller": "getConfig",
+          "callee": "this.maskKey",
+          "lineNumber": 110
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.twilioNumber.trim",
+          "lineNumber": 116
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.vapiAssistantId.trim",
+          "lineNumber": 117
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.vapiApiKey.trim",
+          "lineNumber": 118
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.stripeSecretKey.trim",
+          "lineNumber": 119
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.stripeWebhookSecret.trim",
+          "lineNumber": 120
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.resendApiKey.trim",
+          "lineNumber": 121
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.resendFrom.trim",
+          "lineNumber": 122
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "dto.twilioSmsFrom.trim",
+          "lineNumber": 123
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 125
+        },
+        {
+          "caller": "updateConfig",
+          "callee": "this.getConfig",
+          "lineNumber": 126
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.prisma.organization.findFirst",
+          "lineNumber": 130
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.prisma.user.findUnique",
+          "lineNumber": 137
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "dto.brokerEmail.toLowerCase",
+          "lineNumber": 138
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.prisma.organization.create",
+          "lineNumber": 145
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.prisma.user.create",
+          "lineNumber": 160
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "dto.brokerEmail.toLowerCase",
+          "lineNumber": 162
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "bcrypt.hash",
+          "lineNumber": 163
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.prisma.pricingRule.create",
+          "lineNumber": 171
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.apiKeys.issue",
+          "lineNumber": 180
+        },
+        {
+          "caller": "createOrganization",
+          "callee": "this.summaryFromCreated",
+          "lineNumber": 181
+        },
+        {
+          "caller": "summaryFromCreated",
+          "callee": "Boolean",
+          "lineNumber": 202
+        },
+        {
+          "caller": "summaryFromCreated",
+          "callee": "org.stripeSecretKey?.trim",
+          "lineNumber": 202
+        },
+        {
+          "caller": "summaryFromCreated",
+          "callee": "this.maskKey",
+          "lineNumber": 203
+        },
+        {
+          "caller": "setActive",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 208
+        },
+        {
+          "caller": "updateVoice",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 216
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "this.prisma.organization.update",
+          "lineNumber": 234
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "Boolean",
+          "lineNumber": 243
+        },
+        {
+          "caller": "updateStripe",
+          "callee": "organization.stripeSecretKey?.trim",
+          "lineNumber": 243
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "PublicLeadsModule",
+          "startLine": 16,
+          "endLine": 16,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PublicLeadsModule",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

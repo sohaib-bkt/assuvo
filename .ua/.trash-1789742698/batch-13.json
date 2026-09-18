@@ -1,0 +1,59 @@
+{
+  "nodes": [
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Development guide for the assuvo monorepo covering project structure, build and deploy commands, NestJS and Next.js code conventions, and troubleshooting for API, web, and database issues.",
+      "tags": ["documentation", "development-workflow", "code-conventions"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview for the AI insurance sales and onboarding platform describing the monorepo apps, getting-started steps with Docker services, workspace commands, and environment file setup.",
+      "tags": ["documentation", "entry-point", "overview"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:handoff.md",
+      "type": "document",
+      "name": "handoff.md",
+      "filePath": "handoff.md",
+      "summary": "Project handoff reference covering monorepo architecture, local service setup, environment variables, key API endpoints, frontend routes, known gotchas, and current development state.",
+      "tags": ["documentation", "architecture", "onboarding"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Root monorepo manifest pinning pnpm 11 and Node 20, delegating build, dev, lint, typecheck, and test scripts to Turborepo with Prisma database helpers.",
+      "tags": ["configuration", "build-system", "monorepo"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:pnpm-workspace.yaml",
+      "type": "config",
+      "name": "pnpm-workspace.yaml",
+      "filePath": "pnpm-workspace.yaml",
+      "summary": "pnpm workspace definition scoping apps and packages with approved build scripts for Prisma, bcrypt, esbuild, sharp, and related native dependencies.",
+      "tags": ["configuration", "package-management", "monorepo"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:turbo.json",
+      "type": "config",
+      "name": "turbo.json",
+      "filePath": "turbo.json",
+      "summary": "Turborepo pipeline defining ordered build, lint, typecheck, and test tasks plus a persistent non-cached dev task for the monorepo workspaces.",
+      "tags": ["configuration", "build-system", "task-pipeline"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

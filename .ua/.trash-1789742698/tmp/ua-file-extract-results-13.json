@@ -1,0 +1,495 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 6
+    }
+  },
+  "results": [
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 247,
+      "nonEmptyLines": 192,
+      "sections": [
+        {
+          "heading": "AGENTS.md — Development Guide",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Project Structure",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Essential Commands",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Build & Deploy",
+          "level": 3,
+          "line": 12
+        },
+        {
+          "heading": "Database",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "Verification (after changes)",
+          "level": 3,
+          "line": 42
+        },
+        {
+          "heading": "File Organization",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "Code Conventions",
+          "level": 2,
+          "line": 82
+        },
+        {
+          "heading": "Backend (NestJS)",
+          "level": 3,
+          "line": 84
+        },
+        {
+          "heading": "Frontend (Next.js)",
+          "level": 3,
+          "line": 91
+        },
+        {
+          "heading": "Types (packages/types)",
+          "level": 3,
+          "line": 98
+        },
+        {
+          "heading": "Common Tasks",
+          "level": 2,
+          "line": 104
+        },
+        {
+          "heading": "Add a new API endpoint",
+          "level": 3,
+          "line": 106
+        },
+        {
+          "heading": "Add a new frontend page",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "Add a new database field",
+          "level": 3,
+          "line": 120
+        },
+        {
+          "heading": "Testing Approach",
+          "level": 2,
+          "line": 128
+        },
+        {
+          "heading": "Gotchas to Avoid",
+          "level": 2,
+          "line": 136
+        },
+        {
+          "heading": "Troubleshooting",
+          "level": 2,
+          "line": 146
+        },
+        {
+          "heading": "API not responding",
+          "level": 3,
+          "line": 148
+        },
+        {
+          "heading": "Web not compiling",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Database issues",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "Type errors",
+          "level": 3,
+          "line": 183
+        },
+        {
+          "heading": "Environment Setup",
+          "level": 2,
+          "line": 194
+        },
+        {
+          "heading": "Required",
+          "level": 3,
+          "line": 196
+        },
+        {
+          "heading": "Optional",
+          "level": 3,
+          "line": 201
+        },
+        {
+          "heading": "Verification",
+          "level": 3,
+          "line": 205
+        },
+        {
+          "heading": "Development Workflow",
+          "level": 2,
+          "line": 219
+        },
+        {
+          "heading": "Key Files Reference",
+          "level": 2,
+          "line": 232
+        },
+        {
+          "heading": "Contact & Support",
+          "level": 2,
+          "line": 244
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 29
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 42,
+      "nonEmptyLines": 29,
+      "sections": [
+        {
+          "heading": "Assuvo",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Apps",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Getting started",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "Commands",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Env",
+          "level": 2,
+          "line": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "handoff.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 248,
+      "nonEmptyLines": 198,
+      "sections": [
+        {
+          "heading": "Assuvo — Project Handoff",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Quick Overview",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Architecture (Monorepo)",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Running Locally (Services)",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "PostgreSQL (Docker)",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "Environment Variables (Key Files)",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "`apps/api/.env`",
+          "level": 3,
+          "line": 49
+        },
+        {
+          "heading": "`apps/web/.env.local`",
+          "level": 3,
+          "line": 78
+        },
+        {
+          "heading": "Critical Commands",
+          "level": 2,
+          "line": 86
+        },
+        {
+          "heading": "API (NestJS)",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "Web (Next.js)",
+          "level": 3,
+          "line": 98
+        },
+        {
+          "heading": "Database",
+          "level": 3,
+          "line": 106
+        },
+        {
+          "heading": "Demo Credentials",
+          "level": 2,
+          "line": 115
+        },
+        {
+          "heading": "Key API Endpoints (Base: /api)",
+          "level": 2,
+          "line": 124
+        },
+        {
+          "heading": "Auth",
+          "level": 3,
+          "line": 125
+        },
+        {
+          "heading": "Platform (Super Admin only)",
+          "level": 3,
+          "line": 130
+        },
+        {
+          "heading": "Applications",
+          "level": 3,
+          "line": 136
+        },
+        {
+          "heading": "Lead Management",
+          "level": 3,
+          "line": 142
+        },
+        {
+          "heading": "Webhooks",
+          "level": 3,
+          "line": 146
+        },
+        {
+          "heading": "Frontend Routes (Next.js App Router)",
+          "level": 2,
+          "line": 153
+        },
+        {
+          "heading": "Known Issues / Gotchas",
+          "level": 2,
+          "line": 166
+        },
+        {
+          "heading": "Per-Organization Configuration",
+          "level": 2,
+          "line": 176
+        },
+        {
+          "heading": "Active Development (2026-08-30)",
+          "level": 2,
+          "line": 187
+        },
+        {
+          "heading": "Troubleshooting",
+          "level": 2,
+          "line": 199
+        },
+        {
+          "heading": "API not responding",
+          "level": 3,
+          "line": 200
+        },
+        {
+          "heading": "Web not compiling",
+          "level": 3,
+          "line": 210
+        },
+        {
+          "heading": "Database issues",
+          "level": 3,
+          "line": 219
+        },
+        {
+          "heading": "Tunnel health check",
+          "level": 3,
+          "line": 229
+        },
+        {
+          "heading": "Key Files to Read",
+          "level": 2,
+          "line": 237
+        },
+        {
+          "heading": "Current State Summary",
+          "level": 2,
+          "line": 247
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 30
+      }
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 23,
+      "nonEmptyLines": 23,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "packageManager",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "engines",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 15,
+      "nonEmptyLines": 13,
+      "sections": [
+        {
+          "heading": "packages",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "allowBuilds",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "minimumReleaseAge",
+          "level": 1,
+          "line": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "turbo.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 22,
+      "nonEmptyLines": 22,
+      "sections": [
+        {
+          "heading": "$schema",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "tasks",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "apps/api/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 32,
+      "nonEmptyLines": 25,
+      "services": [
+        {
+          "name": "builder",
+          "image": "node:24-alpine",
+          "ports": [],
+          "startLine": 5,
+          "endLine": 19
+        },
+        {
+          "name": "node",
+          "image": "node:24-alpine",
+          "ports": [
+            3001
+          ],
+          "startLine": 20,
+          "endLine": 32
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM node:24-alpine AS builder",
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "RUN corepack enable",
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "RUN pnpm --version",
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "COPY pnpm-workspace.yaml package.json turbo.json pnpm-lock.yaml .",
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "COPY apps/api/package.json ./apps/api/",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "COPY packages ./packages",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "RUN pnpm install --frozen-lockfile=false",
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "COPY apps/api ./apps/api",
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "RUN pnpm --filter @assuvo/api build",
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "FROM node:24-alpine",
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "RUN corepack enable",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "ENV NODE_ENV=production",
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "COPY --from=builder /app/node_modules ./node_modules",
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "COPY --from=builder /app/apps/api/package.json ./apps/api/package",
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "COPY --from=builder /app/apps/api/dist ./apps/api/dist",
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "COPY --from=builder /app/apps/api/prisma ./apps/api/prisma",
+          "startLine": 28,
+          "endLine": 28
+        },
+        {
+          "name": "WORKDIR /app/apps/api",
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "EXPOSE 3001",
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "CMD [\"sh\", \"-c\", \"node_modules/.bin/prisma migrate deploy && nod",
+          "startLine": 32,
+          "endLine": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 2,
+        "stepCount": 21
+      }
+    }
+  ]
+}

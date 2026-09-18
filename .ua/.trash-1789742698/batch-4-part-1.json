@@ -1,0 +1,917 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "type": "file",
+   "name": "api-keys.module.ts",
+   "filePath": "apps/api/src/api-keys/api-keys.module.ts",
+   "summary": "NestJS module wiring the API key guard, controller, and service for organization API key management.",
+   "tags": [
+    "nestjs-module",
+    "api-key",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "type": "file",
+   "name": "api-keys.service.ts",
+   "filePath": "apps/api/src/api-keys/api-keys.service.ts",
+   "summary": "Issues, verifies, lists, and revokes SHA-256-hashed organization API keys backed by Prisma.",
+   "tags": [
+    "api-key",
+    "authentication",
+    "security",
+    "service"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Uses node:crypto randomBytes for key generation and sha256 hashing; plaintext key is returned only once at issuance."
+  },
+  {
+   "id": "file:apps/api/src/app.module.ts",
+   "type": "file",
+   "name": "app.module.ts",
+   "filePath": "apps/api/src/app.module.ts",
+   "summary": "Root NestJS module composing all feature modules with global environment validation.",
+   "tags": [
+    "nestjs-module",
+    "composition",
+    "root-module"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/auth/auth.controller.ts",
+   "type": "file",
+   "name": "auth.controller.ts",
+   "filePath": "apps/api/src/auth/auth.controller.ts",
+   "summary": "Exposes register, login, refresh, and logout REST endpoints delegating to AuthService.",
+   "tags": [
+    "api-handler",
+    "authentication",
+    "controller"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/auth/auth.module.ts",
+   "type": "file",
+   "name": "auth.module.ts",
+   "filePath": "apps/api/src/auth/auth.module.ts",
+   "summary": "Wires the auth controller, service, JWT strategy, and API key module with JWT configuration.",
+   "tags": [
+    "nestjs-module",
+    "authentication",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/auth/auth.service.spec.ts",
+   "type": "file",
+   "name": "auth.service.spec.ts",
+   "filePath": "apps/api/src/auth/auth.service.spec.ts",
+   "summary": "Jest unit tests for AuthService covering registration and login flows with mocked Prisma and API keys.",
+   "tags": [
+    "test",
+    "authentication",
+    "unit-test"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/auth/auth.service.ts",
+   "type": "file",
+   "name": "auth.service.ts",
+   "filePath": "apps/api/src/auth/auth.service.ts",
+   "summary": "Implements user registration with organization creation and API key issuance, bcrypt login, JWT rotation, and logout.",
+   "tags": [
+    "authentication",
+    "jwt",
+    "service",
+    "user-management"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Passwords hashed with bcryptjs; access tokens short-lived (15m) with 7-day refresh tokens stored hashed."
+  },
+  {
+   "id": "file:apps/api/src/auth/dto/login.dto.ts",
+   "type": "file",
+   "name": "login.dto.ts",
+   "filePath": "apps/api/src/auth/dto/login.dto.ts",
+   "summary": "Login request DTO validating email and password fields.",
+   "tags": [
+    "validation",
+    "dto",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/auth/dto/refresh.dto.ts",
+   "type": "file",
+   "name": "refresh.dto.ts",
+   "filePath": "apps/api/src/auth/dto/refresh.dto.ts",
+   "summary": "Refresh-token request DTO carrying the refresh token string.",
+   "tags": [
+    "validation",
+    "dto",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/auth/dto/register.dto.ts",
+   "type": "file",
+   "name": "register.dto.ts",
+   "filePath": "apps/api/src/auth/dto/register.dto.ts",
+   "summary": "Registration DTO validating email, password, names, and organization name.",
+   "tags": [
+    "validation",
+    "dto",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/auth/jwt-expiry.ts",
+   "type": "file",
+   "name": "jwt-expiry.ts",
+   "filePath": "apps/api/src/auth/jwt-expiry.ts",
+   "summary": "Parses JWT expiry configuration values into seconds with a fallback default.",
+   "tags": [
+    "utility",
+    "jwt",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+   "type": "file",
+   "name": "jwt.strategy.ts",
+   "filePath": "apps/api/src/auth/strategies/jwt.strategy.ts",
+   "summary": "Passport JWT strategy validating bearer tokens into authenticated user payloads.",
+   "tags": [
+    "authentication",
+    "jwt",
+    "strategy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/common/decorators/roles.decorator.ts",
+   "type": "file",
+   "name": "roles.decorator.ts",
+   "filePath": "apps/api/src/common/decorators/roles.decorator.ts",
+   "summary": "Defines the ROLES_KEY metadata key and Roles decorator for role-based access control.",
+   "tags": [
+    "authorization",
+    "decorator",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/api-keys/api-keys.module.ts:ApiKeysModule",
+   "type": "class",
+   "name": "ApiKeysModule",
+   "filePath": "apps/api/src/api-keys/api-keys.module.ts",
+   "lineRange": [
+    11,
+    11
+   ],
+   "summary": "Module registering ApiKeysService, controller, and guard for API key auth.",
+   "tags": [
+    "nestjs-module",
+    "api-key",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "type": "class",
+   "name": "ApiKeysService",
+   "filePath": "apps/api/src/api-keys/api-keys.service.ts",
+   "lineRange": [
+    12,
+    62
+   ],
+   "summary": "Service issuing sk_live keys, verifying hashes, and managing key lifecycle per organization.",
+   "tags": [
+    "api-key",
+    "authentication",
+    "security",
+    "service"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/app.module.ts:AppModule",
+   "type": "class",
+   "name": "AppModule",
+   "filePath": "apps/api/src/app.module.ts",
+   "lineRange": [
+    64,
+    64
+   ],
+   "summary": "Root application module composing every feature module of the API.",
+   "tags": [
+    "nestjs-module",
+    "composition",
+    "root-module"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/auth/auth.controller.ts:AuthController",
+   "type": "class",
+   "name": "AuthController",
+   "filePath": "apps/api/src/auth/auth.controller.ts",
+   "lineRange": [
+    20,
+    46
+   ],
+   "summary": "HTTP layer for register, login, token refresh, and logout.",
+   "tags": [
+    "api-handler",
+    "authentication",
+    "controller"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/auth/auth.module.ts:AuthModule",
+   "type": "class",
+   "name": "AuthModule",
+   "filePath": "apps/api/src/auth/auth.module.ts",
+   "lineRange": [
+    30,
+    30
+   ],
+   "summary": "Module bundling auth controller, service, JWT strategy, and JWT setup.",
+   "tags": [
+    "nestjs-module",
+    "authentication",
+    "jwt"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/auth/auth.service.ts:AuthService",
+   "type": "class",
+   "name": "AuthService",
+   "filePath": "apps/api/src/auth/auth.service.ts",
+   "lineRange": [
+    44,
+    191
+   ],
+   "summary": "Core authentication logic: registration, credential validation, JWT issuance/rotation, and logout.",
+   "tags": [
+    "authentication",
+    "jwt",
+    "service",
+    "user-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/auth/dto/login.dto.ts:LoginDto",
+   "type": "class",
+   "name": "LoginDto",
+   "filePath": "apps/api/src/auth/dto/login.dto.ts",
+   "lineRange": [
+    3,
+    9
+   ],
+   "summary": "Validated shape of a login request.",
+   "tags": [
+    "validation",
+    "dto",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/auth/dto/refresh.dto.ts:RefreshDto",
+   "type": "class",
+   "name": "RefreshDto",
+   "filePath": "apps/api/src/auth/dto/refresh.dto.ts",
+   "lineRange": [
+    3,
+    6
+   ],
+   "summary": "Validated shape of a token refresh request.",
+   "tags": [
+    "validation",
+    "dto",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/auth/dto/register.dto.ts:RegisterDto",
+   "type": "class",
+   "name": "RegisterDto",
+   "filePath": "apps/api/src/auth/dto/register.dto.ts",
+   "lineRange": [
+    3,
+    22
+   ],
+   "summary": "Validated shape of a registration request including organization name.",
+   "tags": [
+    "validation",
+    "dto",
+    "authentication"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:apps/api/src/auth/jwt-expiry.ts:jwtExpiry",
+   "type": "function",
+   "name": "jwtExpiry",
+   "filePath": "apps/api/src/auth/jwt-expiry.ts",
+   "lineRange": [
+    3,
+    5
+   ],
+   "summary": "Converts a JWT expiry config value to seconds, falling back to a default.",
+   "tags": [
+    "utility",
+    "jwt",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/auth/strategies/jwt.strategy.ts:JwtStrategy",
+   "type": "class",
+   "name": "JwtStrategy",
+   "filePath": "apps/api/src/auth/strategies/jwt.strategy.ts",
+   "lineRange": [
+    15,
+    32
+   ],
+   "summary": "Passport strategy extracting bearer tokens and building the request user.",
+   "tags": [
+    "authentication",
+    "jwt",
+    "strategy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:apps/api/src/common/decorators/roles.decorator.ts:Roles",
+   "type": "function",
+   "name": "Roles",
+   "filePath": "apps/api/src/common/decorators/roles.decorator.ts",
+   "lineRange": [
+    5,
+    5
+   ],
+   "summary": "Decorator attaching required roles metadata to handlers.",
+   "tags": [
+    "authorization",
+    "decorator",
+    "utility"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "target": "file:apps/api/src/api-keys/api-key.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/analytics/analytics.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/applications/applications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/auth/auth.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/config/env.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/document-requirements/document-requirements.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/followups/followups.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/health/health.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/jobs/jobs.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/knowledge/knowledge.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/leads/leads.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/organizations/organizations.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/platform/platform.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/pricing/pricing.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/prisma/prisma.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/public/applications/public-applications.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/scoring/scoring.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/users/users.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/voice/voice.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/webhooks/outbound-webhooks.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "file:apps/api/src/webhooks/webhooks.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/auth/auth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/auth/dto/login.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/auth/dto/refresh.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/auth/dto/register.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "file:apps/api/src/common/types/authenticated-user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "file:apps/api/src/auth/auth.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "file:apps/api/src/auth/auth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "file:apps/api/src/auth/jwt-expiry.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.spec.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.spec.ts",
+   "target": "file:apps/api/src/auth/auth.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.spec.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "file:apps/api/src/auth/dto/login.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "file:apps/api/src/auth/dto/register.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "file:apps/api/src/auth/jwt-expiry.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+   "target": "file:apps/api/src/common/types/authenticated-user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "target": "class:apps/api/src/api-keys/api-keys.module.ts:ApiKeysModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "target": "class:apps/api/src/api-keys/api-keys.module.ts:ApiKeysModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "target": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "target": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "class:apps/api/src/app.module.ts:AppModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/app.module.ts",
+   "target": "class:apps/api/src/app.module.ts:AppModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "class:apps/api/src/auth/auth.controller.ts:AuthController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.controller.ts",
+   "target": "class:apps/api/src/auth/auth.controller.ts:AuthController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "class:apps/api/src/auth/auth.module.ts:AuthModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.module.ts",
+   "target": "class:apps/api/src/auth/auth.module.ts:AuthModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "class:apps/api/src/auth/auth.service.ts:AuthService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "class:apps/api/src/auth/auth.service.ts:AuthService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/dto/login.dto.ts",
+   "target": "class:apps/api/src/auth/dto/login.dto.ts:LoginDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/dto/login.dto.ts",
+   "target": "class:apps/api/src/auth/dto/login.dto.ts:LoginDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/dto/refresh.dto.ts",
+   "target": "class:apps/api/src/auth/dto/refresh.dto.ts:RefreshDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/dto/refresh.dto.ts",
+   "target": "class:apps/api/src/auth/dto/refresh.dto.ts:RefreshDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/dto/register.dto.ts",
+   "target": "class:apps/api/src/auth/dto/register.dto.ts:RegisterDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/dto/register.dto.ts",
+   "target": "class:apps/api/src/auth/dto/register.dto.ts:RegisterDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/jwt-expiry.ts",
+   "target": "function:apps/api/src/auth/jwt-expiry.ts:jwtExpiry",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/jwt-expiry.ts",
+   "target": "function:apps/api/src/auth/jwt-expiry.ts:jwtExpiry",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+   "target": "class:apps/api/src/auth/strategies/jwt.strategy.ts:JwtStrategy",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+   "target": "class:apps/api/src/auth/strategies/jwt.strategy.ts:JwtStrategy",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/common/decorators/roles.decorator.ts",
+   "target": "function:apps/api/src/common/decorators/roles.decorator.ts:Roles",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/common/decorators/roles.decorator.ts",
+   "target": "function:apps/api/src/common/decorators/roles.decorator.ts:Roles",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/auth/auth.controller.ts:AuthController",
+   "target": "class:apps/api/src/auth/auth.service.ts:AuthService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/auth/auth.service.ts:AuthService",
+   "target": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/auth/auth.service.ts:AuthService",
+   "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/auth/auth.service.ts",
+   "target": "file:apps/api/src/auth/auth.service.spec.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

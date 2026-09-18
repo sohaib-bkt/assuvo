@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "ci.yml",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "GitHub Actions CI workflow that lints, typechecks, builds, and tests the Turborepo monorepo on push to main and pull requests, then conditionally deploys web to Vercel and API to Railway.",
+      "tags": ["ci-cd", "build-system", "deployment", "testing"],
+      "complexity": "moderate",
+      "languageNotes": "GitHub Actions workflow using pnpm with Turborepo pipelines (build, typecheck, lint, test) plus Prisma client generation, with conditional Vercel and Railway deploys gated on main-branch push and secrets."
+    }
+  ],
+  "edges": []
+}

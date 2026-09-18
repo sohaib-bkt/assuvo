@@ -1,0 +1,3029 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 5,
+      "name": "README.md",
+      "summary": "Project overview for the AI insurance sales and onboarding platform describing the monorepo apps, getting-started steps with Docker services, workspace commands, and environment file setup."
+    },
+    {
+      "id": "file:apps/api/src/main.ts",
+      "score": 4,
+      "name": "main.ts",
+      "summary": "NestJS bootstrap entry point configuring CORS, validation pipes, static file serving for uploads, and Swagger docs in non-production."
+    },
+    {
+      "id": "file:apps/api/prisma/prisma/src/generated/prisma/index.js",
+      "score": 4,
+      "name": "index.js",
+      "summary": "Generated Prisma client entry point for Node.js that wires the node runtime bundle plus query-compiler assets into the Prisma namespace."
+    },
+    {
+      "id": "file:apps/api/prisma/src/generated/prisma/index.js",
+      "score": 4,
+      "name": "index.js",
+      "summary": "Generated Prisma client entry point for Node.js, wiring the query compiler and bundled client runtime into the exported client factory."
+    },
+    {
+      "id": "file:apps/src/generated/prisma/index.js",
+      "score": 4,
+      "name": "index.js",
+      "summary": "Generated Prisma Client Node.js entry point that wires the query compiler WASM glue plus base64 WASM payload to the Node runtime and re-exports the Prisma API."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:apps/api/src/prisma/prisma.service.ts",
+      "fanIn": 34,
+      "name": "prisma.service.ts"
+    },
+    {
+      "id": "file:apps/web/src/lib/utils.ts",
+      "fanIn": 16,
+      "name": "utils.ts"
+    },
+    {
+      "id": "file:apps/api/src/common/types/authenticated-user.ts",
+      "fanIn": 14,
+      "name": "authenticated-user.ts"
+    },
+    {
+      "id": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "fanIn": 12,
+      "name": "jwt-auth.guard.ts"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/card.tsx",
+      "fanIn": 11,
+      "name": "card.tsx"
+    },
+    {
+      "id": "file:apps/web/src/lib/api.ts",
+      "fanIn": 11,
+      "name": "api.ts"
+    },
+    {
+      "id": "file:apps/web/src/lib/types.ts",
+      "fanIn": 11,
+      "name": "types.ts"
+    },
+    {
+      "id": "file:apps/web/src/lib/auth-context.tsx",
+      "fanIn": 10,
+      "name": "auth-context.tsx"
+    },
+    {
+      "id": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+      "fanIn": 10,
+      "name": "current-user.decorator.ts"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/button.tsx",
+      "fanIn": 9,
+      "name": "button.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/input.tsx",
+      "fanIn": 9,
+      "name": "input.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/badge.tsx",
+      "fanIn": 8,
+      "name": "badge.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/label.tsx",
+      "fanIn": 8,
+      "name": "label.tsx"
+    },
+    {
+      "id": "file:apps/api/src/prisma/prisma.module.ts",
+      "fanIn": 8,
+      "name": "prisma.module.ts"
+    },
+    {
+      "id": "file:apps/api/src/webhooks/outbound-webhook.service.ts",
+      "fanIn": 8,
+      "name": "outbound-webhook.service.ts"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/skeleton.tsx",
+      "fanIn": 7,
+      "name": "skeleton.tsx"
+    },
+    {
+      "id": "file:apps/api/src/public/leads/public-leads.service.ts",
+      "fanIn": 7,
+      "name": "public-leads.service.ts"
+    },
+    {
+      "id": "file:apps/api/src/scoring/lead-score.service.ts",
+      "fanIn": 6,
+      "name": "lead-score.service.ts"
+    },
+    {
+      "id": "file:apps/api/src/voice/voice.service.ts",
+      "fanIn": 6,
+      "name": "voice.service.ts"
+    },
+    {
+      "id": "file:apps/api/src/api-keys/api-keys.service.ts",
+      "fanIn": 6,
+      "name": "api-keys.service.ts"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:apps/api/src/app.module.ts",
+      "fanOut": 24,
+      "name": "app.module.ts"
+    },
+    {
+      "id": "file:apps/web/src/components/dashboard/applications-panel.tsx",
+      "fanOut": 23,
+      "name": "applications-panel.tsx"
+    },
+    {
+      "id": "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+      "fanOut": 18,
+      "name": "intake-lead.dto.ts"
+    },
+    {
+      "id": "file:apps/api/src/webhooks/webhooks.controller.ts",
+      "fanOut": 17,
+      "name": "webhooks.controller.ts"
+    },
+    {
+      "id": "file:apps/web/src/components/dashboard/assistants-panel.tsx",
+      "fanOut": 15,
+      "name": "assistants-panel.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/dashboard/leads-table.tsx",
+      "fanOut": 15,
+      "name": "leads-table.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/ui/card.tsx",
+      "fanOut": 15,
+      "name": "card.tsx"
+    },
+    {
+      "id": "file:apps/api/src/webhooks/webhooks.module.ts",
+      "fanOut": 14,
+      "name": "webhooks.module.ts"
+    },
+    {
+      "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "fanOut": 14,
+      "name": "20260819000000_sprint1_v2"
+    },
+    {
+      "id": "file:apps/web/src/components/dashboard/integrations-panel.tsx",
+      "fanOut": 13,
+      "name": "integrations-panel.tsx"
+    },
+    {
+      "id": "file:apps/web/src/lib/api.ts",
+      "fanOut": 12,
+      "name": "api.ts"
+    },
+    {
+      "id": "file:apps/api/src/applications/applications.module.ts",
+      "fanOut": 12,
+      "name": "applications.module.ts"
+    },
+    {
+      "id": "file:apps/api/src/applications/applications.service.ts",
+      "fanOut": 12,
+      "name": "applications.service.ts"
+    },
+    {
+      "id": "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+      "fanOut": 11,
+      "name": "page.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/dashboard/admin-panel.tsx",
+      "fanOut": 11,
+      "name": "admin-panel.tsx"
+    },
+    {
+      "id": "file:apps/api/src/platform/dto/organization.dto.ts",
+      "fanOut": 10,
+      "name": "organization.dto.ts"
+    },
+    {
+      "id": "file:apps/web/src/app/client/[token]/page.tsx",
+      "fanOut": 9,
+      "name": "page.tsx"
+    },
+    {
+      "id": "file:apps/web/src/components/dashboard/pricing-panel.tsx",
+      "fanOut": 9,
+      "name": "pricing-panel.tsx"
+    },
+    {
+      "id": "file:apps/api/src/voice/voice.service.ts",
+      "fanOut": 9,
+      "name": "voice.service.ts"
+    },
+    {
+      "id": "file:apps/api/src/auth/auth.controller.ts",
+      "fanOut": 9,
+      "name": "auth.controller.ts"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:apps/api/src/main.ts",
+    "order": [
+      "file:apps/api/src/main.ts",
+      "file:apps/api/src/app.module.ts",
+      "file:apps/api/src/storage/storage.service.ts",
+      "file:apps/api/src/analytics/analytics.module.ts",
+      "file:apps/api/src/api-keys/api-keys.module.ts",
+      "file:apps/api/src/applications/applications.module.ts",
+      "file:apps/api/src/auth/auth.module.ts",
+      "file:apps/api/src/config/env.ts",
+      "file:apps/api/src/document-requirements/document-requirements.module.ts",
+      "file:apps/api/src/followups/followups.module.ts",
+      "file:apps/api/src/health/health.module.ts",
+      "file:apps/api/src/jobs/jobs.module.ts",
+      "file:apps/api/src/knowledge/knowledge.module.ts",
+      "file:apps/api/src/leads/leads.module.ts",
+      "file:apps/api/src/organizations/organizations.module.ts",
+      "file:apps/api/src/platform/platform.module.ts",
+      "file:apps/api/src/pricing/pricing.module.ts",
+      "file:apps/api/src/prisma/prisma.module.ts",
+      "file:apps/api/src/public/applications/public-applications.module.ts",
+      "file:apps/api/src/public/leads/public-leads.module.ts",
+      "file:apps/api/src/scoring/scoring.module.ts",
+      "file:apps/api/src/users/users.module.ts",
+      "file:apps/api/src/voice/voice.module.ts",
+      "file:apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "file:apps/api/src/webhooks/webhooks.module.ts",
+      "file:apps/api/src/analytics/analytics.controller.ts",
+      "file:apps/api/src/analytics/analytics.service.ts",
+      "file:apps/api/src/api-keys/api-key.guard.ts",
+      "file:apps/api/src/api-keys/api-keys.controller.ts",
+      "file:apps/api/src/api-keys/api-keys.service.ts",
+      "file:apps/api/src/applications/applications.controller.ts",
+      "file:apps/api/src/applications/applications.service.ts",
+      "file:apps/api/src/audit/audit.module.ts",
+      "file:apps/api/src/documents/documents.module.ts",
+      "file:apps/api/src/notifications/notifications.module.ts",
+      "file:apps/api/src/payments/payments.module.ts",
+      "file:apps/api/src/storage/storage.module.ts",
+      "file:apps/api/src/auth/auth.controller.ts",
+      "file:apps/api/src/auth/auth.service.ts",
+      "file:apps/api/src/auth/jwt-expiry.ts",
+      "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+      "file:apps/api/src/document-requirements/document-requirements.controller.ts",
+      "file:apps/api/src/document-requirements/document-requirements.service.ts",
+      "file:apps/api/src/followups/follow-up.processor.ts",
+      "file:apps/api/src/followups/follow-up.service.ts",
+      "file:apps/api/src/health/health.controller.ts",
+      "file:apps/api/src/jobs/leads.processor.ts",
+      "file:apps/api/src/public/leads/public-leads.service.ts",
+      "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+      "file:apps/api/src/knowledge/knowledge-query.service.ts",
+      "file:apps/api/src/knowledge/knowledge.controller.ts",
+      "file:apps/api/src/leads/leads.controller.ts",
+      "file:apps/api/src/leads/leads.service.ts",
+      "file:apps/api/src/organizations/organizations.controller.ts",
+      "file:apps/api/src/organizations/organizations.service.ts",
+      "file:apps/api/src/platform/platform.controller.ts",
+      "file:apps/api/src/platform/platform.service.ts",
+      "file:apps/api/src/pricing/pricing.controller.ts",
+      "file:apps/api/src/pricing/pricing.service.ts",
+      "file:apps/api/src/prisma/prisma.service.ts",
+      "file:apps/api/src/public/applications/public-applications.controller.ts",
+      "file:apps/api/src/public/leads/public-leads.controller.ts",
+      "file:apps/api/src/scoring/call-quality.service.ts",
+      "file:apps/api/src/scoring/call-summary.service.ts",
+      "file:apps/api/src/scoring/lead-score.service.ts",
+      "file:apps/api/src/users/users.controller.ts",
+      "file:apps/api/src/users/users.service.ts",
+      "file:apps/api/src/voice/voice.provider.ts",
+      "file:apps/api/src/voice/voice.service.ts",
+      "file:apps/api/src/webhooks/outbound-webhook.service.ts",
+      "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "file:apps/api/src/webhooks/webhook-delivery.processor.ts",
+      "file:apps/api/src/webhooks/stripe-webhook.controller.ts",
+      "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+      "file:apps/api/src/webhooks/webhooks.controller.ts",
+      "file:apps/api/src/webhooks/webhooks.service.ts",
+      "file:apps/api/src/common/decorators/current-user.decorator.ts",
+      "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "file:apps/api/src/common/types/authenticated-user.ts",
+      "file:apps/api/src/api-keys/dto/create-api-key.dto.ts",
+      "file:apps/api/src/applications/dto/review-document.dto.ts",
+      "file:apps/api/src/applications/dto/update-application-status.dto.ts",
+      "file:apps/api/src/audit/audit.service.ts",
+      "file:apps/api/src/documents/document-ocr.processor.ts",
+      "file:apps/api/src/notifications/notifications.service.ts",
+      "file:apps/api/src/payments/payments.service.ts",
+      "file:apps/api/src/documents/consistency.service.ts",
+      "file:apps/api/src/documents/document-verification.service.ts",
+      "file:apps/api/src/documents/ocr/ocr.module.ts",
+      "file:apps/api/src/payments/payments.provider.ts",
+      "file:apps/api/src/auth/dto/login.dto.ts",
+      "file:apps/api/src/auth/dto/refresh.dto.ts",
+      "file:apps/api/src/auth/dto/register.dto.ts",
+      "file:apps/api/src/document-requirements/dto/document-requirement.dto.ts",
+      "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+      "file:apps/api/src/common/decorators/current-org.decorator.ts",
+      "file:apps/api/src/leads/dto/create-lead.dto.ts",
+      "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+      "file:apps/api/src/platform/dto/organization.dto.ts",
+      "file:apps/api/src/common/decorators/roles.decorator.ts",
+      "file:apps/api/src/common/guards/roles.guard.ts",
+      "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+      "file:apps/api/src/webhooks/webhook-events.ts",
+      "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+      "file:apps/api/src/documents/ocr/ocr.provider.ts",
+      "file:apps/api/src/documents/ocr/ocr.providers.ts"
+    ],
+    "depthMap": {
+      "file:apps/api/src/main.ts": 0,
+      "file:apps/api/src/app.module.ts": 1,
+      "file:apps/api/src/storage/storage.service.ts": 1,
+      "file:apps/api/src/analytics/analytics.module.ts": 2,
+      "file:apps/api/src/api-keys/api-keys.module.ts": 2,
+      "file:apps/api/src/applications/applications.module.ts": 2,
+      "file:apps/api/src/auth/auth.module.ts": 2,
+      "file:apps/api/src/config/env.ts": 2,
+      "file:apps/api/src/document-requirements/document-requirements.module.ts": 2,
+      "file:apps/api/src/followups/followups.module.ts": 2,
+      "file:apps/api/src/health/health.module.ts": 2,
+      "file:apps/api/src/jobs/jobs.module.ts": 2,
+      "file:apps/api/src/knowledge/knowledge.module.ts": 2,
+      "file:apps/api/src/leads/leads.module.ts": 2,
+      "file:apps/api/src/organizations/organizations.module.ts": 2,
+      "file:apps/api/src/platform/platform.module.ts": 2,
+      "file:apps/api/src/pricing/pricing.module.ts": 2,
+      "file:apps/api/src/prisma/prisma.module.ts": 2,
+      "file:apps/api/src/public/applications/public-applications.module.ts": 2,
+      "file:apps/api/src/public/leads/public-leads.module.ts": 2,
+      "file:apps/api/src/scoring/scoring.module.ts": 2,
+      "file:apps/api/src/users/users.module.ts": 2,
+      "file:apps/api/src/voice/voice.module.ts": 2,
+      "file:apps/api/src/webhooks/outbound-webhooks.module.ts": 2,
+      "file:apps/api/src/webhooks/webhooks.module.ts": 2,
+      "file:apps/api/src/analytics/analytics.controller.ts": 3,
+      "file:apps/api/src/analytics/analytics.service.ts": 3,
+      "file:apps/api/src/api-keys/api-key.guard.ts": 3,
+      "file:apps/api/src/api-keys/api-keys.controller.ts": 3,
+      "file:apps/api/src/api-keys/api-keys.service.ts": 3,
+      "file:apps/api/src/applications/applications.controller.ts": 3,
+      "file:apps/api/src/applications/applications.service.ts": 3,
+      "file:apps/api/src/audit/audit.module.ts": 3,
+      "file:apps/api/src/documents/documents.module.ts": 3,
+      "file:apps/api/src/notifications/notifications.module.ts": 3,
+      "file:apps/api/src/payments/payments.module.ts": 3,
+      "file:apps/api/src/storage/storage.module.ts": 3,
+      "file:apps/api/src/auth/auth.controller.ts": 3,
+      "file:apps/api/src/auth/auth.service.ts": 3,
+      "file:apps/api/src/auth/jwt-expiry.ts": 3,
+      "file:apps/api/src/auth/strategies/jwt.strategy.ts": 3,
+      "file:apps/api/src/document-requirements/document-requirements.controller.ts": 3,
+      "file:apps/api/src/document-requirements/document-requirements.service.ts": 3,
+      "file:apps/api/src/followups/follow-up.processor.ts": 3,
+      "file:apps/api/src/followups/follow-up.service.ts": 3,
+      "file:apps/api/src/health/health.controller.ts": 3,
+      "file:apps/api/src/jobs/leads.processor.ts": 3,
+      "file:apps/api/src/public/leads/public-leads.service.ts": 3,
+      "file:apps/api/src/knowledge/knowledge-ingestion.service.ts": 3,
+      "file:apps/api/src/knowledge/knowledge-query.service.ts": 3,
+      "file:apps/api/src/knowledge/knowledge.controller.ts": 3,
+      "file:apps/api/src/leads/leads.controller.ts": 3,
+      "file:apps/api/src/leads/leads.service.ts": 3,
+      "file:apps/api/src/organizations/organizations.controller.ts": 3,
+      "file:apps/api/src/organizations/organizations.service.ts": 3,
+      "file:apps/api/src/platform/platform.controller.ts": 3,
+      "file:apps/api/src/platform/platform.service.ts": 3,
+      "file:apps/api/src/pricing/pricing.controller.ts": 3,
+      "file:apps/api/src/pricing/pricing.service.ts": 3,
+      "file:apps/api/src/prisma/prisma.service.ts": 3,
+      "file:apps/api/src/public/applications/public-applications.controller.ts": 3,
+      "file:apps/api/src/public/leads/public-leads.controller.ts": 3,
+      "file:apps/api/src/scoring/call-quality.service.ts": 3,
+      "file:apps/api/src/scoring/call-summary.service.ts": 3,
+      "file:apps/api/src/scoring/lead-score.service.ts": 3,
+      "file:apps/api/src/users/users.controller.ts": 3,
+      "file:apps/api/src/users/users.service.ts": 3,
+      "file:apps/api/src/voice/voice.provider.ts": 3,
+      "file:apps/api/src/voice/voice.service.ts": 3,
+      "file:apps/api/src/webhooks/outbound-webhook.service.ts": 3,
+      "file:apps/api/src/webhooks/outbound-webhooks.controller.ts": 3,
+      "file:apps/api/src/webhooks/webhook-delivery.processor.ts": 3,
+      "file:apps/api/src/webhooks/stripe-webhook.controller.ts": 3,
+      "file:apps/api/src/webhooks/vapi-webhook.guard.ts": 3,
+      "file:apps/api/src/webhooks/webhooks.controller.ts": 3,
+      "file:apps/api/src/webhooks/webhooks.service.ts": 3,
+      "file:apps/api/src/common/decorators/current-user.decorator.ts": 4,
+      "file:apps/api/src/common/guards/jwt-auth.guard.ts": 4,
+      "file:apps/api/src/common/types/authenticated-user.ts": 4,
+      "file:apps/api/src/api-keys/dto/create-api-key.dto.ts": 4,
+      "file:apps/api/src/applications/dto/review-document.dto.ts": 4,
+      "file:apps/api/src/applications/dto/update-application-status.dto.ts": 4,
+      "file:apps/api/src/audit/audit.service.ts": 4,
+      "file:apps/api/src/documents/document-ocr.processor.ts": 4,
+      "file:apps/api/src/notifications/notifications.service.ts": 4,
+      "file:apps/api/src/payments/payments.service.ts": 4,
+      "file:apps/api/src/documents/consistency.service.ts": 4,
+      "file:apps/api/src/documents/document-verification.service.ts": 4,
+      "file:apps/api/src/documents/ocr/ocr.module.ts": 4,
+      "file:apps/api/src/payments/payments.provider.ts": 4,
+      "file:apps/api/src/auth/dto/login.dto.ts": 4,
+      "file:apps/api/src/auth/dto/refresh.dto.ts": 4,
+      "file:apps/api/src/auth/dto/register.dto.ts": 4,
+      "file:apps/api/src/document-requirements/dto/document-requirement.dto.ts": 4,
+      "file:apps/api/src/public/leads/dto/intake-lead.dto.ts": 4,
+      "file:apps/api/src/common/decorators/current-org.decorator.ts": 4,
+      "file:apps/api/src/leads/dto/create-lead.dto.ts": 4,
+      "file:apps/api/src/leads/dto/update-lead-status.dto.ts": 4,
+      "file:apps/api/src/organizations/dto/assistant-config.dto.ts": 4,
+      "file:apps/api/src/platform/dto/organization.dto.ts": 4,
+      "file:apps/api/src/common/decorators/roles.decorator.ts": 4,
+      "file:apps/api/src/common/guards/roles.guard.ts": 4,
+      "file:apps/api/src/pricing/dto/pricing-rule.dto.ts": 4,
+      "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts": 4,
+      "file:apps/api/src/webhooks/webhook-events.ts": 4,
+      "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts": 4,
+      "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts": 4,
+      "file:apps/api/src/documents/ocr/ocr.provider.ts": 5,
+      "file:apps/api/src/documents/ocr/ocr.providers.ts": 5
+    },
+    "byDepth": {
+      "0": [
+        "file:apps/api/src/main.ts"
+      ],
+      "1": [
+        "file:apps/api/src/app.module.ts",
+        "file:apps/api/src/storage/storage.service.ts"
+      ],
+      "2": [
+        "file:apps/api/src/analytics/analytics.module.ts",
+        "file:apps/api/src/api-keys/api-keys.module.ts",
+        "file:apps/api/src/applications/applications.module.ts",
+        "file:apps/api/src/auth/auth.module.ts",
+        "file:apps/api/src/config/env.ts",
+        "file:apps/api/src/document-requirements/document-requirements.module.ts",
+        "file:apps/api/src/followups/followups.module.ts",
+        "file:apps/api/src/health/health.module.ts",
+        "file:apps/api/src/jobs/jobs.module.ts",
+        "file:apps/api/src/knowledge/knowledge.module.ts",
+        "file:apps/api/src/leads/leads.module.ts",
+        "file:apps/api/src/organizations/organizations.module.ts",
+        "file:apps/api/src/platform/platform.module.ts",
+        "file:apps/api/src/pricing/pricing.module.ts",
+        "file:apps/api/src/prisma/prisma.module.ts",
+        "file:apps/api/src/public/applications/public-applications.module.ts",
+        "file:apps/api/src/public/leads/public-leads.module.ts",
+        "file:apps/api/src/scoring/scoring.module.ts",
+        "file:apps/api/src/users/users.module.ts",
+        "file:apps/api/src/voice/voice.module.ts",
+        "file:apps/api/src/webhooks/outbound-webhooks.module.ts",
+        "file:apps/api/src/webhooks/webhooks.module.ts"
+      ],
+      "3": [
+        "file:apps/api/src/analytics/analytics.controller.ts",
+        "file:apps/api/src/analytics/analytics.service.ts",
+        "file:apps/api/src/api-keys/api-key.guard.ts",
+        "file:apps/api/src/api-keys/api-keys.controller.ts",
+        "file:apps/api/src/api-keys/api-keys.service.ts",
+        "file:apps/api/src/applications/applications.controller.ts",
+        "file:apps/api/src/applications/applications.service.ts",
+        "file:apps/api/src/audit/audit.module.ts",
+        "file:apps/api/src/documents/documents.module.ts",
+        "file:apps/api/src/notifications/notifications.module.ts",
+        "file:apps/api/src/payments/payments.module.ts",
+        "file:apps/api/src/storage/storage.module.ts",
+        "file:apps/api/src/auth/auth.controller.ts",
+        "file:apps/api/src/auth/auth.service.ts",
+        "file:apps/api/src/auth/jwt-expiry.ts",
+        "file:apps/api/src/auth/strategies/jwt.strategy.ts",
+        "file:apps/api/src/document-requirements/document-requirements.controller.ts",
+        "file:apps/api/src/document-requirements/document-requirements.service.ts",
+        "file:apps/api/src/followups/follow-up.processor.ts",
+        "file:apps/api/src/followups/follow-up.service.ts",
+        "file:apps/api/src/health/health.controller.ts",
+        "file:apps/api/src/jobs/leads.processor.ts",
+        "file:apps/api/src/public/leads/public-leads.service.ts",
+        "file:apps/api/src/knowledge/knowledge-ingestion.service.ts",
+        "file:apps/api/src/knowledge/knowledge-query.service.ts",
+        "file:apps/api/src/knowledge/knowledge.controller.ts",
+        "file:apps/api/src/leads/leads.controller.ts",
+        "file:apps/api/src/leads/leads.service.ts",
+        "file:apps/api/src/organizations/organizations.controller.ts",
+        "file:apps/api/src/organizations/organizations.service.ts",
+        "file:apps/api/src/platform/platform.controller.ts",
+        "file:apps/api/src/platform/platform.service.ts",
+        "file:apps/api/src/pricing/pricing.controller.ts",
+        "file:apps/api/src/pricing/pricing.service.ts",
+        "file:apps/api/src/prisma/prisma.service.ts",
+        "file:apps/api/src/public/applications/public-applications.controller.ts",
+        "file:apps/api/src/public/leads/public-leads.controller.ts",
+        "file:apps/api/src/scoring/call-quality.service.ts",
+        "file:apps/api/src/scoring/call-summary.service.ts",
+        "file:apps/api/src/scoring/lead-score.service.ts",
+        "file:apps/api/src/users/users.controller.ts",
+        "file:apps/api/src/users/users.service.ts",
+        "file:apps/api/src/voice/voice.provider.ts",
+        "file:apps/api/src/voice/voice.service.ts",
+        "file:apps/api/src/webhooks/outbound-webhook.service.ts",
+        "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+        "file:apps/api/src/webhooks/webhook-delivery.processor.ts",
+        "file:apps/api/src/webhooks/stripe-webhook.controller.ts",
+        "file:apps/api/src/webhooks/vapi-webhook.guard.ts",
+        "file:apps/api/src/webhooks/webhooks.controller.ts",
+        "file:apps/api/src/webhooks/webhooks.service.ts"
+      ],
+      "4": [
+        "file:apps/api/src/common/decorators/current-user.decorator.ts",
+        "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+        "file:apps/api/src/common/types/authenticated-user.ts",
+        "file:apps/api/src/api-keys/dto/create-api-key.dto.ts",
+        "file:apps/api/src/applications/dto/review-document.dto.ts",
+        "file:apps/api/src/applications/dto/update-application-status.dto.ts",
+        "file:apps/api/src/audit/audit.service.ts",
+        "file:apps/api/src/documents/document-ocr.processor.ts",
+        "file:apps/api/src/notifications/notifications.service.ts",
+        "file:apps/api/src/payments/payments.service.ts",
+        "file:apps/api/src/documents/consistency.service.ts",
+        "file:apps/api/src/documents/document-verification.service.ts",
+        "file:apps/api/src/documents/ocr/ocr.module.ts",
+        "file:apps/api/src/payments/payments.provider.ts",
+        "file:apps/api/src/auth/dto/login.dto.ts",
+        "file:apps/api/src/auth/dto/refresh.dto.ts",
+        "file:apps/api/src/auth/dto/register.dto.ts",
+        "file:apps/api/src/document-requirements/dto/document-requirement.dto.ts",
+        "file:apps/api/src/public/leads/dto/intake-lead.dto.ts",
+        "file:apps/api/src/common/decorators/current-org.decorator.ts",
+        "file:apps/api/src/leads/dto/create-lead.dto.ts",
+        "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+        "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+        "file:apps/api/src/platform/dto/organization.dto.ts",
+        "file:apps/api/src/common/decorators/roles.decorator.ts",
+        "file:apps/api/src/common/guards/roles.guard.ts",
+        "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+        "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+        "file:apps/api/src/webhooks/webhook-events.ts",
+        "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+        "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts"
+      ],
+      "5": [
+        "file:apps/api/src/documents/ocr/ocr.provider.ts",
+        "file:apps/api/src/documents/ocr/ocr.providers.ts"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:AGENTS.md",
+        "name": "AGENTS.md",
+        "type": "document",
+        "summary": "Development guide for the assuvo monorepo covering project structure, build and deploy commands, NestJS and Next.js code conventions, and troubleshooting for API, web, and database issues."
+      },
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Project overview for the AI insurance sales and onboarding platform describing the monorepo apps, getting-started steps with Docker services, workspace commands, and environment file setup."
+      },
+      {
+        "id": "document:handoff.md",
+        "name": "handoff.md",
+        "type": "document",
+        "summary": "Project handoff reference covering monorepo architecture, local service setup, environment variables, key API endpoints, frontend routes, known gotchas, and current development state."
+      },
+      {
+        "id": "document:apps/web/AGENTS.md",
+        "name": "AGENTS.md",
+        "type": "document",
+        "summary": "Auto-generated Next.js agent-rules notice warning that this version has breaking changes and directing agents to the versioned docs under node_modules/next before writing code."
+      },
+      {
+        "id": "document:apps/web/CLAUDE.md",
+        "name": "CLAUDE.md",
+        "type": "document",
+        "summary": "Single-line pointer file that re-exports AGENTS.md so Claude Code picks up the same Next.js agent rules."
+      },
+      {
+        "id": "document:apps/web/README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Default create-next-app starter readme covering dev-server startup, editing app/page.tsx, font optimization, learning resources, and Vercel deployment."
+      },
+      {
+        "id": "document:docs/api.md",
+        "name": "api.md",
+        "type": "document",
+        "summary": "Sprint 1 API reference covering auth (register/login/refresh/logout), current-user, lead creation and status updates, and health check, with request/response examples and enum values."
+      },
+      {
+        "id": "document:docs/architecture.md",
+        "name": "architecture.md",
+        "type": "document",
+        "summary": "System architecture overview describing the Next.js/NestJS stack, pnpm monorepo layout, service interactions, deployments, Sprint 1 data model, and local development setup."
+      },
+      {
+        "id": "document:docs/developer-guide.md",
+        "name": "developer-guide.md",
+        "type": "document",
+        "summary": "Comprehensive from-zero onboarding guide (46 sections) explaining every tool in the stack — Next.js, NestJS, Prisma/Postgres, Redis/BullMQ, JWT auth, Tailwind, TanStack Query, Docker, and Vercel/Railway deployment — with an end-to-end request walkthrough and command cheatsheet."
+      },
+      {
+        "id": "document:docs/test.md",
+        "name": "test.md",
+        "type": "document",
+        "summary": "Manual testing guide (in French) for Sprints 1 and 2 covering prerequisites, seed accounts, automated and end-to-end lead-to-AI-call flows, direct database verification, browser checks, and external-credential limitations."
+      },
+      {
+        "id": "document:docs/superpowers/plans/2026-09-06-per-org-vapi.md",
+        "name": "2026-09-06-per-org-vapi.md",
+        "type": "document",
+        "summary": "Task-by-task implementation plan giving each organization its own Vapi API key, assistant ID, and caller number, covering Prisma migration, stateless voice provider, broker endpoints, masked platform config, and both UIs."
+      },
+      {
+        "id": "document:docs/superpowers/specs/2026-09-06-per-org-vapi-design.md",
+        "name": "2026-09-06-per-org-vapi-design.md",
+        "type": "document",
+        "summary": "Design spec for per-organization Vapi credentials with no platform fallback, defining the data model change, backend and frontend work, and validation and rollout strategy."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "service:apps/api/Dockerfile",
+        "name": "Dockerfile",
+        "type": "service",
+        "summary": "Multi-stage Docker build for the NestJS API: compiles the @assuvo/api package in a builder stage and ships a minimal Node 24 production image exposing port 3001 with Prisma migrate-deploy on startup."
+      },
+      {
+        "id": "service:apps/api/Dockerfile:builder",
+        "name": "builder",
+        "type": "service",
+        "summary": "Builder stage on node:24-alpine that installs pnpm workspace dependencies and compiles the @assuvo/api package."
+      },
+      {
+        "id": "service:apps/api/Dockerfile:node",
+        "name": "node",
+        "type": "service",
+        "summary": "Production runtime stage that serves the compiled NestJS API on port 3001, running Prisma migrations before starting node dist/main.js."
+      },
+      {
+        "id": "pipeline:.github/workflows/ci.yml",
+        "name": "ci.yml",
+        "type": "pipeline",
+        "summary": "GitHub Actions CI workflow that lints, typechecks, builds, and tests the Turborepo monorepo on push to main and pull requests, then conditionally deploys web to Vercel and API to Railway."
+      },
+      {
+        "id": "service:infrastructure/docker-compose.yml",
+        "name": "docker-compose.yml",
+        "type": "service",
+        "summary": "Local infrastructure stack provisioning Postgres 17 and Redis 7 containers with healthchecks, port mappings, and persistent named volumes."
+      }
+    ],
+    "data": [
+      {
+        "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql",
+        "name": "20260818113127_init",
+        "type": "table",
+        "summary": "Initial database schema creating Organization, User, Lead, and Customer tables with org-scoped indexes."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Organization",
+        "name": "Organization",
+        "type": "table",
+        "summary": "Root tenant table holding organization identity with creation and update timestamps."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:User",
+        "name": "User",
+        "type": "table",
+        "summary": "Application users with credentials, roles, org membership, and refresh-token tracking."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Lead",
+        "name": "Lead",
+        "type": "table",
+        "summary": "Sales leads with contact details, source, status, and org-scoped external-id uniqueness."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Customer",
+        "name": "Customer",
+        "type": "table",
+        "summary": "Converted customers linked one-to-one to their originating lead per organization."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+        "name": "20260818162517_api_keys_and_lead_source",
+        "type": "table",
+        "summary": "Adds the ApiKey table for organization-scoped API key authentication with hash uniqueness and lookup indexes."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql:ApiKey",
+        "name": "ApiKey",
+        "type": "table",
+        "summary": "Hashed API keys scoped to organizations with active flags and last-used tracking."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+        "name": "20260819000000_sprint1_v2",
+        "type": "table",
+        "summary": "Major sprint-1 schema expansion adding Client, Application, SecureLink, Call, CallMessage, Document, and PricingRule tables."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Client",
+        "name": "Client",
+        "type": "table",
+        "summary": "End-insured clients linked to leads and organizations with lifecycle status."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Application",
+        "name": "Application",
+        "type": "table",
+        "summary": "Insurance applications tying a lead to an organization with status and notes."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:SecureLink",
+        "name": "SecureLink",
+        "type": "table",
+        "summary": "Single-use secure dossier links with token, expiry, usage, and revocation tracking."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Call",
+        "name": "Call",
+        "type": "table",
+        "summary": "Voice call records with Vapi IDs, transcripts, direction, status, and lead/application links."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:CallMessage",
+        "name": "CallMessage",
+        "type": "table",
+        "summary": "Individual transcript messages within a call ordered by role and creation time."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Document",
+        "name": "Document",
+        "type": "table",
+        "summary": "Application documents with storage URLs, content types, and verification status."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:PricingRule",
+        "name": "PricingRule",
+        "type": "table",
+        "summary": "Per-organization insurance pricing rules with amounts, currency, and active flags."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+        "name": "20260821124010_sprint3_document_requirements",
+        "type": "table",
+        "summary": "Adds the DocumentRequirement table defining per-organization, per-insurance-type document checklists."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql:DocumentRequirement",
+        "name": "DocumentRequirement",
+        "type": "table",
+        "summary": "Required-document templates scoped by organization and insurance type."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql",
+        "name": "20260821124211_document_requirement_name",
+        "type": "table",
+        "summary": "Alters the Document table to add a requirementName column linking uploads to checklist items."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+        "name": "20260821155238_sprint5_payments_audit",
+        "type": "table",
+        "summary": "Adds the AuditLog table providing an application-scoped audit trail with entity lookup indexes."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql:AuditLog",
+        "name": "AuditLog",
+        "type": "table",
+        "summary": "Immutable audit events recording actor actions on entities within applications."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+        "name": "20260821172021_sprint6_document_ocr",
+        "type": "table",
+        "summary": "Adds DocumentExtraction and DocumentVerification tables storing OCR pipeline output and verification results."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentExtraction",
+        "name": "DocumentExtraction",
+        "type": "table",
+        "summary": "Raw OCR output per document with provider, extracted text, fields, and warnings."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentVerification",
+        "name": "DocumentVerification",
+        "type": "table",
+        "summary": "Verification verdicts per document with confidence scores and auto-validation flags."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql",
+        "name": "20260821174857_document_original_name",
+        "type": "table",
+        "summary": "Alters the Document table to add an originalName column preserving the uploaded filename."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+        "name": "20260821220709_sprint7_consistency_followups",
+        "type": "table",
+        "summary": "Adds ConsistencyCheck and FollowUpLog tables for dossier consistency audits and follow-up history."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:ConsistencyCheck",
+        "name": "ConsistencyCheck",
+        "type": "table",
+        "summary": "Dossier consistency audit results with issue payloads and checked counts."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:FollowUpLog",
+        "name": "FollowUpLog",
+        "type": "table",
+        "summary": "History of follow-up messages sent per application by channel and stage."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql",
+        "name": "20260821221008_audit_consistency_followup",
+        "type": "table",
+        "summary": "Extends the AuditAction enum with CONSISTENCY_CHECKED and FOLLOW_UP_SENT values for new audit events."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+        "name": "20260822132415_sprint8_scoring_summaries",
+        "type": "table",
+        "summary": "Adds the LeadScore table storing computed lead scores with contributing factors."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql:LeadScore",
+        "name": "LeadScore",
+        "type": "table",
+        "summary": "Computed lead scores with factor breakdowns for prioritization."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+        "name": "20260822195308_sprint9_outbound_webhooks",
+        "type": "table",
+        "summary": "Adds WebhookEndpoint and WebhookDelivery tables for outbound webhook subscriptions and delivery tracking."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookEndpoint",
+        "name": "WebhookEndpoint",
+        "type": "table",
+        "summary": "Subscriber webhook endpoints with URLs, secrets, and event subscriptions."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookDelivery",
+        "name": "WebhookDelivery",
+        "type": "table",
+        "summary": "Per-event delivery attempts with status, retry counts, and response details."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+        "name": "20260823212508_sprint11_call_quality",
+        "type": "table",
+        "summary": "Adds the CallQuality table recording per-call quality scores, sentiment, criteria, and review flags."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql:CallQuality",
+        "name": "CallQuality",
+        "type": "table",
+        "summary": "Quality assessments per call with scores, sentiment analysis, and needs-review flags."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+        "name": "20260824152930_sprint10_knowledge_base_pinecone",
+        "type": "table",
+        "summary": "Adds KnowledgeDoc and KnowledgeChunk tables backing the Pinecone knowledge base with chunk metadata."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeDoc",
+        "name": "KnowledgeDoc",
+        "type": "table",
+        "summary": "Ingested knowledge documents with source, status, and chunk counts per organization."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeChunk",
+        "name": "KnowledgeChunk",
+        "type": "table",
+        "summary": "Text chunks of knowledge documents with Pinecone vector IDs for retrieval."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql",
+        "name": "20260829151402_add_payment_rejected_audit",
+        "type": "table",
+        "summary": "Extends the AuditAction enum with APPLICATION_PAYMENT_REJECTED for payment rejection events."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql",
+        "name": "20260829182243_add_org_stripe_config",
+        "type": "table",
+        "summary": "Alters the Organization table to add Stripe secret and webhook-secret columns for per-org billing."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql",
+        "name": "20260829234116_add_org_notification_config",
+        "type": "table",
+        "summary": "Alters the Organization table to add Resend and Twilio sender configuration columns."
+      },
+      {
+        "id": "table:apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql",
+        "name": "20260906162544_per_org_vapi_key",
+        "type": "table",
+        "summary": "Alters the Organization table to add a per-organization Vapi API key column for voice calls."
+      },
+      {
+        "id": "schema:apps/api/prisma/prisma/src/generated/prisma/schema.prisma",
+        "name": "schema.prisma",
+        "type": "schema",
+        "summary": "Snapshot copy of the Assuvo Prisma schema embedded in a stale generated-client output directory (512 lines), mirroring the canonical schema with a different generator output path."
+      },
+      {
+        "id": "schema:apps/api/prisma/schema.prisma",
+        "name": "schema.prisma",
+        "type": "schema",
+        "summary": "Canonical Assuvo Prisma data model with 14 enums and 23 models covering organizations, users, leads, clients, applications, calls, documents, pricing, webhooks, audit, and knowledge base."
+      },
+      {
+        "id": "schema:apps/api/prisma/src/generated/prisma/schema.prisma",
+        "name": "schema.prisma",
+        "type": "schema",
+        "summary": "Generated copy of the Assuvo Prisma schema defining users, leads, applications, calls, documents, pricing, and audit models."
+      },
+      {
+        "id": "schema:apps/src/generated/prisma/schema.prisma",
+        "name": "schema.prisma",
+        "type": "schema",
+        "summary": "Generated copy of the Assuvo Prisma schema defining users, leads, applications, calls, documents, pricing, and audit models."
+      }
+    ],
+    "config": [
+      {
+        "id": "config:package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Root monorepo manifest pinning pnpm 11 and Node 20, delegating build, dev, lint, typecheck, and test scripts to Turborepo with Prisma database helpers."
+      },
+      {
+        "id": "config:pnpm-workspace.yaml",
+        "name": "pnpm-workspace.yaml",
+        "type": "config",
+        "summary": "pnpm workspace definition scoping apps and packages with approved build scripts for Prisma, bcrypt, esbuild, sharp, and related native dependencies."
+      },
+      {
+        "id": "config:turbo.json",
+        "name": "turbo.json",
+        "type": "config",
+        "summary": "Turborepo pipeline defining ordered build, lint, typecheck, and test tasks plus a persistent non-cached dev task for the monorepo workspaces."
+      },
+      {
+        "id": "config:apps/api/.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Template of runtime environment variables for the NestJS API covering server port, Postgres and Redis URLs, JWT secrets and expiries, and optional Vapi voice settings."
+      },
+      {
+        "id": "config:apps/api/nest-cli.json",
+        "name": "nest-cli.json",
+        "type": "config",
+        "summary": "NestJS CLI build configuration setting src as the source root and pointing the compiler at tsconfig.build.json with a clean output directory."
+      },
+      {
+        "id": "config:apps/api/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "NPM manifest for the @assuvo/api NestJS service declaring dev, build, test, and Prisma scripts plus runtime dependencies such as BullMQ, Passport JWT, and Prisma."
+      },
+      {
+        "id": "config:apps/api/tsconfig.build.json",
+        "name": "tsconfig.build.json",
+        "type": "config",
+        "summary": "Production TypeScript build config extending the base tsconfig with dist output while excluding tests and spec files."
+      },
+      {
+        "id": "config:apps/api/tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "Base TypeScript compiler configuration for the API enabling decorators, strict null checks, and an ES2022 target over the src tree."
+      },
+      {
+        "id": "config:apps/web/components.json",
+        "name": "components.json",
+        "type": "config",
+        "summary": "shadcn/ui CLI configuration pinning the radix-nova style with RSC support, Tailwind globals.css entry, lucide icons, and @/ path aliases for the web app."
+      },
+      {
+        "id": "config:apps/web/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Workspace manifest for the @assuvo/web Next.js 16 dashboard declaring React 19, TanStack Query, Radix, and Tailwind dependencies plus dev, build, lint, and typecheck scripts."
+      },
+      {
+        "id": "config:apps/web/tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "TypeScript compiler configuration for the web app enabling strict mode with bundler resolution, react-jsx, the Next.js plugin, and @/* path mapping to src."
+      },
+      {
+        "id": "config:.ua/config.json",
+        "name": "config.json",
+        "type": "config",
+        "summary": "Understand-Anything pipeline configuration pinning generated analysis output language to English."
+      },
+      {
+        "id": "config:apps/api/prisma/migrations/migration_lock.toml",
+        "name": "migration_lock.toml",
+        "type": "config",
+        "summary": "Prisma migration lock pinning the database provider to postgresql; committed to version control and never edited manually."
+      },
+      {
+        "id": "config:apps/api/prisma/prisma/src/generated/prisma/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Generated package manifest for the Prisma client bundle declaring Node, edge-light, workerd, and browser entry points plus runtime dependencies."
+      },
+      {
+        "id": "config:apps/api/prisma/src/generated/prisma/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Generated package manifest for the Prisma client bundle declaring Node, edge-light, workerd, and browser entry points plus runtime dependencies."
+      },
+      {
+        "id": "config:apps/src/generated/prisma/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Generated Prisma client package manifest mapping node, edge, browser, and runtime entry points for version 7.9.1."
+      },
+      {
+        "id": "config:packages/config/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Private meta-package manifest for the shared config package, publishing only files for monorepo consumption."
+      },
+      {
+        "id": "config:packages/config/tsconfig.base.json",
+        "name": "tsconfig.base.json",
+        "type": "config",
+        "summary": "Shared strict TypeScript base configuration targeting ES2022 that all workspace packages extend."
+      },
+      {
+        "id": "config:packages/types/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Package manifest for the @assuvo/types shared domain-types workspace package with build and type entry points."
+      },
+      {
+        "id": "config:packages/types/tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "TypeScript project configuration for the types package extending the shared strict base config."
+      },
+      {
+        "id": "config:packages/ui/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Package manifest for the shared UI utilities workspace package bundling the cn class-name helper."
+      },
+      {
+        "id": "config:packages/ui/tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "TypeScript project configuration for the UI package extending the shared strict base config."
+      },
+      {
+        "id": "config:packages/validation/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Package manifest for the shared Zod validation workspace package used by auth forms."
+      },
+      {
+        "id": "config:packages/validation/tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "TypeScript project configuration for the validation package extending the shared strict base config."
+      }
+    ]
+  },
+  "clusters": [],
+  "layers": {
+    "count": 8,
+    "list": [
+      {
+        "id": "layer:backend-api",
+        "name": "Backend API Layer",
+        "description": "NestJS controllers, feature modules, JWT/API-key guards and entry wiring exposing the insurance lead, application, voice and webhook endpoints"
+      },
+      {
+        "id": "layer:backend-services",
+        "name": "Backend Service Layer",
+        "description": "NestJS injectable services, queue processors and third-party providers implementing lead intake, voice calls, scoring, OCR, payments and notifications"
+      },
+      {
+        "id": "layer:frontend",
+        "name": "Frontend UI Layer",
+        "description": "Next.js App Router pages, dashboard panels, shadcn/ui primitives and client-side API/auth plumbing for the agent dashboard and client portal"
+      },
+      {
+        "id": "layer:types-contracts",
+        "name": "Types and Contracts Layer",
+        "description": "Shared domain types, Zod validation schemas and NestJS DTOs defining the lead-to-policy data contracts across API and web"
+      },
+      {
+        "id": "layer:data",
+        "name": "Data Layer",
+        "description": "Prisma schema, SQL migrations with table definitions, generated Prisma client runtime, seed and backfill scripts backing Postgres persistence"
+      },
+      {
+        "id": "layer:config-build",
+        "name": "Configuration and Build Layer",
+        "description": "Turborepo, pnpm, TypeScript, ESLint, Jest and Next/Nest build configs that wire the monorepo toolchain together"
+      },
+      {
+        "id": "layer:infrastructure",
+        "name": "Infrastructure Layer",
+        "description": "Docker image definition, Postgres/Redis Compose stack and GitHub Actions CI pipeline deploying and verifying the platform"
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Documentation Layer",
+        "description": "Project guides, API reference, architecture overviews and per-org voice integration plans documenting the platform"
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:apps/web/src/app/(auth)/login/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Login form page that authenticates brokers via the auth context and redirects to the dashboard on success.",
+      "filePath": "apps/web/src/app/(auth)/login/page.tsx"
+    },
+    "file:apps/web/src/app/(auth)/register/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Registration form page that creates a new organization account and signs the user in via the auth context.",
+      "filePath": "apps/web/src/app/(auth)/register/page.tsx"
+    },
+    "file:apps/web/src/app/client/[token]/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Public client dossier page where policyholders review application data and upload documents through a secure token link.",
+      "filePath": "apps/web/src/app/client/[token]/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Super-admin organization configuration page managing voice settings, Stripe setup, and active status.",
+      "filePath": "apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/analytics/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Dashboard route wrapper that gates the analytics panel behind authentication.",
+      "filePath": "apps/web/src/app/dashboard/analytics/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/applications/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Dashboard route wrapper gating the broker applications panel behind authentication.",
+      "filePath": "apps/web/src/app/dashboard/applications/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/assistants/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Dashboard route rendering the voice assistants management panel.",
+      "filePath": "apps/web/src/app/dashboard/assistants/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/integrations/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Dashboard route rendering the webhooks and integrations panel.",
+      "filePath": "apps/web/src/app/dashboard/integrations/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/layout.tsx": {
+      "name": "layout.tsx",
+      "type": "file",
+      "summary": "Dashboard shell layout composing the auth guard with the sidebar navigation.",
+      "filePath": "apps/web/src/app/dashboard/layout.tsx"
+    },
+    "file:apps/web/src/app/dashboard/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Main broker dashboard combining stats, leads table, and admin panel based on user role.",
+      "filePath": "apps/web/src/app/dashboard/page.tsx"
+    },
+    "file:apps/web/src/app/dashboard/pricing/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Dashboard route pairing the page header with the pricing rules panel behind authentication.",
+      "filePath": "apps/web/src/app/dashboard/pricing/page.tsx"
+    },
+    "file:apps/web/src/components/auth/require-auth.tsx": {
+      "name": "require-auth.tsx",
+      "type": "file",
+      "summary": "Auth guard component redirecting unauthenticated users to login while showing a loading skeleton.",
+      "filePath": "apps/web/src/components/auth/require-auth.tsx"
+    },
+    "file:apps/web/src/components/dashboard/admin-panel.tsx": {
+      "name": "admin-panel.tsx",
+      "type": "file",
+      "summary": "Super-admin panel listing organizations with a creation form and activation controls.",
+      "filePath": "apps/web/src/components/dashboard/admin-panel.tsx"
+    },
+    "file:apps/web/src/components/dashboard/analytics-panel.tsx": {
+      "name": "analytics-panel.tsx",
+      "type": "file",
+      "summary": "ROI analytics panel showing revenue, conversion, and call-duration metrics with lead breakdowns.",
+      "filePath": "apps/web/src/components/dashboard/analytics-panel.tsx"
+    },
+    "file:apps/web/src/components/dashboard/applications-panel.tsx": {
+      "name": "applications-panel.tsx",
+      "type": "file",
+      "summary": "Broker application workspace with dossier detail, document review, payments, consistency checks, and audit views.",
+      "filePath": "apps/web/src/components/dashboard/applications-panel.tsx"
+    },
+    "file:apps/web/src/components/dashboard/assistants-panel.tsx": {
+      "name": "assistants-panel.tsx",
+      "type": "file",
+      "summary": "Voice assistant configuration panel managing provider settings, prompts, and call behavior per organization.",
+      "filePath": "apps/web/src/components/dashboard/assistants-panel.tsx"
+    },
+    "file:apps/web/src/components/dashboard/integrations-panel.tsx": {
+      "name": "integrations-panel.tsx",
+      "type": "file",
+      "summary": "Webhook integrations panel managing outbound endpoints and delivery history.",
+      "filePath": "apps/web/src/components/dashboard/integrations-panel.tsx"
+    },
+    "file:apps/web/src/components/dashboard/leads-table.tsx": {
+      "name": "leads-table.tsx",
+      "type": "file",
+      "summary": "Leads table with dashboard stat cards summarizing the lead pipeline and conversions.",
+      "filePath": "apps/web/src/components/dashboard/leads-table.tsx"
+    },
+    "file:apps/web/src/components/dashboard/page-header.tsx": {
+      "name": "page-header.tsx",
+      "type": "file",
+      "summary": "Reusable dashboard page header displaying a title and description.",
+      "filePath": "apps/web/src/components/dashboard/page-header.tsx"
+    },
+    "file:apps/web/src/components/dashboard/pricing-panel.tsx": {
+      "name": "pricing-panel.tsx",
+      "type": "file",
+      "summary": "Pricing rules panel for creating and toggling insurance pricing rules.",
+      "filePath": "apps/web/src/components/dashboard/pricing-panel.tsx"
+    },
+    "file:apps/web/src/components/dashboard/sidebar.tsx": {
+      "name": "sidebar.tsx",
+      "type": "file",
+      "summary": "Dashboard sidebar navigation with role-aware links and user session controls.",
+      "filePath": "apps/web/src/components/dashboard/sidebar.tsx"
+    },
+    "file:apps/web/src/components/ui/badge.tsx": {
+      "name": "badge.tsx",
+      "type": "file",
+      "summary": "Badge primitive with variant styles for status labels across the dashboard.",
+      "filePath": "apps/web/src/components/ui/badge.tsx"
+    },
+    "file:apps/web/src/components/ui/button.tsx": {
+      "name": "button.tsx",
+      "type": "file",
+      "summary": "Button primitive with size and variant styles used across forms and panels.",
+      "filePath": "apps/web/src/components/ui/button.tsx"
+    },
+    "file:apps/web/src/components/ui/card.tsx": {
+      "name": "card.tsx",
+      "type": "file",
+      "summary": "Card layout primitives including header, title, content, and footer for dashboard panels.",
+      "filePath": "apps/web/src/components/ui/card.tsx"
+    },
+    "file:apps/web/src/components/ui/input.tsx": {
+      "name": "input.tsx",
+      "type": "file",
+      "summary": "Styled text input primitive for forms throughout the dashboard.",
+      "filePath": "apps/web/src/components/ui/input.tsx"
+    },
+    "file:apps/web/src/components/ui/label.tsx": {
+      "name": "label.tsx",
+      "type": "file",
+      "summary": "Accessible form label primitive built on Radix Label.",
+      "filePath": "apps/web/src/components/ui/label.tsx"
+    },
+    "file:apps/web/src/components/ui/progress.tsx": {
+      "name": "progress.tsx",
+      "type": "file",
+      "summary": "Progress bar primitive for async operations and upload indicators.",
+      "filePath": "apps/web/src/components/ui/progress.tsx"
+    },
+    "file:apps/web/src/components/ui/separator.tsx": {
+      "name": "separator.tsx",
+      "type": "file",
+      "summary": "Horizontal and vertical separator primitive for panel section dividers.",
+      "filePath": "apps/web/src/components/ui/separator.tsx"
+    },
+    "file:apps/web/src/components/ui/skeleton.tsx": {
+      "name": "skeleton.tsx",
+      "type": "file",
+      "summary": "Loading skeleton placeholder shown while panels fetch data.",
+      "filePath": "apps/web/src/components/ui/skeleton.tsx"
+    },
+    "file:apps/web/src/components/ui/tabs.tsx": {
+      "name": "tabs.tsx",
+      "type": "file",
+      "summary": "Tabbed navigation primitives for multi-view panels such as assistant configuration.",
+      "filePath": "apps/web/src/components/ui/tabs.tsx"
+    },
+    "file:apps/web/src/components/ui/textarea.tsx": {
+      "name": "textarea.tsx",
+      "type": "file",
+      "summary": "Multiline text input primitive for prompts and notes fields.",
+      "filePath": "apps/web/src/components/ui/textarea.tsx"
+    },
+    "file:apps/web/src/lib/api.ts": {
+      "name": "api.ts",
+      "type": "file",
+      "summary": "Central API client with JWT token storage, an authenticated request helper, and multipart form uploads.",
+      "filePath": "apps/web/src/lib/api.ts"
+    },
+    "file:apps/web/src/lib/auth-context.tsx": {
+      "name": "auth-context.tsx",
+      "type": "file",
+      "summary": "React auth context providing login, register, logout, and session state to the dashboard.",
+      "filePath": "apps/web/src/lib/auth-context.tsx"
+    },
+    "file:apps/web/src/lib/types.ts": {
+      "name": "types.ts",
+      "type": "file",
+      "summary": "Shared frontend TypeScript types for leads, applications, calls, documents, pricing, and webhooks.",
+      "filePath": "apps/web/src/lib/types.ts"
+    },
+    "file:apps/web/src/lib/utils.ts": {
+      "name": "utils.ts",
+      "type": "file",
+      "summary": "Single class-name merge helper combining clsx with tailwind-merge.",
+      "filePath": "apps/web/src/lib/utils.ts"
+    },
+    "file:apps/api/src/analytics/analytics.controller.ts": {
+      "name": "analytics.controller.ts",
+      "type": "file",
+      "summary": "JWT-guarded ROI analytics endpoint delegating to AnalyticsService with days-range query parsing.",
+      "filePath": "apps/api/src/analytics/analytics.controller.ts"
+    },
+    "file:apps/api/src/analytics/analytics.module.ts": {
+      "name": "analytics.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring AnalyticsController and AnalyticsService into the application.",
+      "filePath": "apps/api/src/analytics/analytics.module.ts"
+    },
+    "file:apps/api/src/analytics/analytics.service.ts": {
+      "name": "analytics.service.ts",
+      "type": "file",
+      "summary": "Computes org-scoped ROI analytics aggregating leads, calls, applications, documents, follow-ups, pricing and quality scores via Prisma.",
+      "filePath": "apps/api/src/analytics/analytics.service.ts"
+    },
+    "file:apps/api/src/api-keys/api-keys.controller.ts": {
+      "name": "api-keys.controller.ts",
+      "type": "file",
+      "summary": "Manages organization API keys: listing, issuing and revoking via ApiKeysService.",
+      "filePath": "apps/api/src/api-keys/api-keys.controller.ts"
+    },
+    "file:apps/api/src/api-keys/dto/create-api-key.dto.ts": {
+      "name": "create-api-key.dto.ts",
+      "type": "file",
+      "summary": "Validation DTO carrying the name for a new API key issuance request.",
+      "filePath": "apps/api/src/api-keys/dto/create-api-key.dto.ts"
+    },
+    "file:apps/api/src/applications/applications.controller.ts": {
+      "name": "applications.controller.ts",
+      "type": "file",
+      "summary": "Broker application endpoints: listing, detail, status updates, document review, payment links, contract upload and audit trail.",
+      "filePath": "apps/api/src/applications/applications.controller.ts"
+    },
+    "file:apps/api/src/applications/dto/review-document.dto.ts": {
+      "name": "review-document.dto.ts",
+      "type": "file",
+      "summary": "Validation DTO with the approve/reject decision for manual document review.",
+      "filePath": "apps/api/src/applications/dto/review-document.dto.ts"
+    },
+    "file:apps/api/src/applications/dto/update-application-status.dto.ts": {
+      "name": "update-application-status.dto.ts",
+      "type": "file",
+      "summary": "Validation DTO carrying the new status for an application status transition.",
+      "filePath": "apps/api/src/applications/dto/update-application-status.dto.ts"
+    },
+    "file:apps/api/src/common/decorators/current-user.decorator.ts": {
+      "name": "current-user.decorator.ts",
+      "type": "file",
+      "summary": "Param decorator extracting the authenticated user from the request context.",
+      "filePath": "apps/api/src/common/decorators/current-user.decorator.ts"
+    },
+    "file:apps/api/src/common/guards/jwt-auth.guard.ts": {
+      "name": "jwt-auth.guard.ts",
+      "type": "file",
+      "summary": "JWT authentication guard alias protecting routes with the Passport JWT strategy.",
+      "filePath": "apps/api/src/common/guards/jwt-auth.guard.ts"
+    },
+    "file:apps/api/src/common/types/authenticated-user.ts": {
+      "name": "authenticated-user.ts",
+      "type": "file",
+      "summary": "Shared TypeScript type describing the authenticated request user payload.",
+      "filePath": "apps/api/src/common/types/authenticated-user.ts"
+    },
+    "file:apps/api/src/document-requirements/document-requirements.controller.ts": {
+      "name": "document-requirements.controller.ts",
+      "type": "file",
+      "summary": "CRUD endpoints for per-organization document requirements with JWT auth.",
+      "filePath": "apps/api/src/document-requirements/document-requirements.controller.ts"
+    },
+    "file:apps/api/src/document-requirements/document-requirements.module.ts": {
+      "name": "document-requirements.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the document-requirements controller and service with Prisma.",
+      "filePath": "apps/api/src/document-requirements/document-requirements.module.ts"
+    },
+    "file:apps/api/src/document-requirements/document-requirements.service.ts": {
+      "name": "document-requirements.service.ts",
+      "type": "file",
+      "summary": "Org-scoped document requirement persistence with ownership checks via Prisma upsert, update and delete.",
+      "filePath": "apps/api/src/document-requirements/document-requirements.service.ts"
+    },
+    "file:apps/api/src/document-requirements/dto/document-requirement.dto.ts": {
+      "name": "document-requirement.dto.ts",
+      "type": "file",
+      "summary": "Create and update validation DTOs for document requirements including insurance type and activation flag.",
+      "filePath": "apps/api/src/document-requirements/dto/document-requirement.dto.ts"
+    },
+    "file:apps/api/src/leads/dto/create-lead.dto.ts": {
+      "name": "create-lead.dto.ts",
+      "type": "file",
+      "summary": "Validation DTO for broker-created leads with contact identity and source fields.",
+      "filePath": "apps/api/src/leads/dto/create-lead.dto.ts"
+    },
+    "file:apps/api/src/leads/dto/update-lead-status.dto.ts": {
+      "name": "update-lead-status.dto.ts",
+      "type": "file",
+      "summary": "Validation DTO carrying the new status for a lead status transition.",
+      "filePath": "apps/api/src/leads/dto/update-lead-status.dto.ts"
+    },
+    "file:apps/api/src/leads/leads.controller.ts": {
+      "name": "leads.controller.ts",
+      "type": "file",
+      "summary": "Broker lead endpoints for creation, listing, detail and status updates.",
+      "filePath": "apps/api/src/leads/leads.controller.ts"
+    },
+    "file:apps/api/src/leads/leads.module.ts": {
+      "name": "leads.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the leads controller and service with outbound webhook integration.",
+      "filePath": "apps/api/src/leads/leads.module.ts"
+    },
+    "file:apps/api/src/leads/leads.service.ts": {
+      "name": "leads.service.ts",
+      "type": "file",
+      "summary": "Lead persistence with org scoping plus lead-created webhook emission via OutboundWebhookService.",
+      "filePath": "apps/api/src/leads/leads.service.ts"
+    },
+    "file:apps/api/src/pricing/dto/pricing-rule.dto.ts": {
+      "name": "pricing-rule.dto.ts",
+      "type": "file",
+      "summary": "Upsert and status validation DTOs for per-insurance-type pricing rules.",
+      "filePath": "apps/api/src/pricing/dto/pricing-rule.dto.ts"
+    },
+    "file:apps/api/src/pricing/pricing.controller.ts": {
+      "name": "pricing.controller.ts",
+      "type": "file",
+      "summary": "Pricing endpoints for listing rules, quoting, upserting and toggling rule activation.",
+      "filePath": "apps/api/src/pricing/pricing.controller.ts"
+    },
+    "file:apps/api/src/pricing/pricing.module.ts": {
+      "name": "pricing.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the pricing controller and service.",
+      "filePath": "apps/api/src/pricing/pricing.module.ts"
+    },
+    "file:apps/api/src/pricing/pricing.service.ts": {
+      "name": "pricing.service.ts",
+      "type": "file",
+      "summary": "Pricing rule persistence with insurance-type normalization and cents-to-quote formatting.",
+      "filePath": "apps/api/src/pricing/pricing.service.ts"
+    },
+    "file:apps/api/src/users/users.controller.ts": {
+      "name": "users.controller.ts",
+      "type": "file",
+      "summary": "Current-user profile endpoint resolving the caller via UsersService.",
+      "filePath": "apps/api/src/users/users.controller.ts"
+    },
+    "file:apps/api/src/users/users.module.ts": {
+      "name": "users.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the users controller and service.",
+      "filePath": "apps/api/src/users/users.module.ts"
+    },
+    "file:apps/api/src/users/users.service.ts": {
+      "name": "users.service.ts",
+      "type": "file",
+      "summary": "User lookup by id via Prisma with related organization data.",
+      "filePath": "apps/api/src/users/users.service.ts"
+    },
+    "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts": {
+      "name": "webhook-endpoint.dto.ts",
+      "type": "file",
+      "summary": "Create and update validation DTOs for outbound webhook endpoints with event subscriptions.",
+      "filePath": "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts"
+    },
+    "file:apps/api/src/webhooks/outbound-webhooks.controller.ts": {
+      "name": "outbound-webhooks.controller.ts",
+      "type": "file",
+      "summary": "Outbound webhook management: endpoint CRUD, delivery history and replay with secret masking and ownership checks.",
+      "filePath": "apps/api/src/webhooks/outbound-webhooks.controller.ts"
+    },
+    "file:apps/api/src/webhooks/webhook-events.ts": {
+      "name": "webhook-events.ts",
+      "type": "file",
+      "summary": "Canonical outbound webhook event names and human-readable labels shared by DTOs and delivery services.",
+      "filePath": "apps/api/src/webhooks/webhook-events.ts"
+    },
+    "file:apps/api/src/applications/applications.module.ts": {
+      "name": "applications.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the broker application lifecycle: controller, service, audit, documents, notifications, payments, scoring, and storage.",
+      "filePath": "apps/api/src/applications/applications.module.ts"
+    },
+    "file:apps/api/src/applications/applications.service.ts": {
+      "name": "applications.service.ts",
+      "type": "file",
+      "summary": "Core dossier service managing secure client links, token-gated dossier access, document status, status transitions, payments, and contract delivery across the application lifecycle.",
+      "filePath": "apps/api/src/applications/applications.service.ts"
+    },
+    "file:apps/api/src/audit/audit.module.ts": {
+      "name": "audit.module.ts",
+      "type": "file",
+      "summary": "NestJS module exposing the audit logging service backed by Prisma.",
+      "filePath": "apps/api/src/audit/audit.module.ts"
+    },
+    "file:apps/api/src/audit/audit.service.ts": {
+      "name": "audit.service.ts",
+      "type": "file",
+      "summary": "Append-only audit log writer with per-application history reads that fails open-safe on write errors.",
+      "filePath": "apps/api/src/audit/audit.service.ts"
+    },
+    "file:apps/api/src/followups/follow-up.processor.ts": {
+      "name": "follow-up.processor.ts",
+      "type": "file",
+      "summary": "BullMQ processor plus scheduler that periodically triggers staged application follow-up scans.",
+      "filePath": "apps/api/src/followups/follow-up.processor.ts"
+    },
+    "file:apps/api/src/followups/follow-up.service.ts": {
+      "name": "follow-up.service.ts",
+      "type": "file",
+      "summary": "Staged follow-up engine that nudges stale applications via voice calls or reminders, records follow-up logs, and refreshes lead scores.",
+      "filePath": "apps/api/src/followups/follow-up.service.ts"
+    },
+    "file:apps/api/src/followups/followups.module.ts": {
+      "name": "followups.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the follow-up service, scan processor, notifications, audit, voice, and Prisma dependencies.",
+      "filePath": "apps/api/src/followups/followups.module.ts"
+    },
+    "file:apps/api/src/notifications/notifications.module.ts": {
+      "name": "notifications.module.ts",
+      "type": "file",
+      "summary": "NestJS module exposing the multi-channel notifications service with Prisma-backed organization config.",
+      "filePath": "apps/api/src/notifications/notifications.module.ts"
+    },
+    "file:apps/api/src/notifications/notifications.service.ts": {
+      "name": "notifications.service.ts",
+      "type": "file",
+      "summary": "Multi-channel notification sender delivering secure links, reminders, payment links, and contracts via SMS and email with per-organization templates.",
+      "filePath": "apps/api/src/notifications/notifications.service.ts"
+    },
+    "file:apps/api/src/payments/payments.module.ts": {
+      "name": "payments.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring Stripe payment-link creation with audit logging and Prisma persistence.",
+      "filePath": "apps/api/src/payments/payments.module.ts"
+    },
+    "file:apps/api/src/payments/payments.provider.ts": {
+      "name": "payments.provider.ts",
+      "type": "file",
+      "summary": "Stripe payment-link provider over the Stripe REST API plus a not-configured error and injection token.",
+      "filePath": "apps/api/src/payments/payments.provider.ts"
+    },
+    "file:apps/api/src/payments/payments.service.ts": {
+      "name": "payments.service.ts",
+      "type": "file",
+      "summary": "Payment orchestration resolving per-organization Stripe keys with global fallback and delegating link creation to the provider.",
+      "filePath": "apps/api/src/payments/payments.service.ts"
+    },
+    "file:apps/api/src/prisma/prisma.module.ts": {
+      "name": "prisma.module.ts",
+      "type": "file",
+      "summary": "Global NestJS module providing the shared PrismaService database client.",
+      "filePath": "apps/api/src/prisma/prisma.module.ts"
+    },
+    "file:apps/api/src/prisma/prisma.service.ts": {
+      "name": "prisma.service.ts",
+      "type": "file",
+      "summary": "Prisma client singleton managing connection lifecycle with a startup database liveness check.",
+      "filePath": "apps/api/src/prisma/prisma.service.ts"
+    },
+    "file:apps/api/src/public/applications/public-applications.controller.ts": {
+      "name": "public-applications.controller.ts",
+      "type": "file",
+      "summary": "Unauthenticated token-gated controller letting clients view and update their dossier and upload documents via secure links.",
+      "filePath": "apps/api/src/public/applications/public-applications.controller.ts"
+    },
+    "file:apps/api/src/public/applications/public-applications.module.ts": {
+      "name": "public-applications.module.ts",
+      "type": "file",
+      "summary": "NestJS module exposing the public token-gated applications controller.",
+      "filePath": "apps/api/src/public/applications/public-applications.module.ts"
+    },
+    "file:apps/api/src/scoring/call-quality.service.ts": {
+      "name": "call-quality.service.ts",
+      "type": "file",
+      "summary": "LLM-based call quality analyzer scoring transcripts against a criteria grid and persisting per-call quality records.",
+      "filePath": "apps/api/src/scoring/call-quality.service.ts"
+    },
+    "file:apps/api/src/scoring/call-summary.service.ts": {
+      "name": "call-summary.service.ts",
+      "type": "file",
+      "summary": "LLM-powered call summarizer turning voice transcripts into stored per-call summaries.",
+      "filePath": "apps/api/src/scoring/call-summary.service.ts"
+    },
+    "file:apps/api/src/scoring/lead-score.service.ts": {
+      "name": "lead-score.service.ts",
+      "type": "file",
+      "summary": "Heuristic lead scoring engine combining call engagement, document progress, application stage, and recency into a persisted score.",
+      "filePath": "apps/api/src/scoring/lead-score.service.ts"
+    },
+    "file:apps/api/src/scoring/scoring.module.ts": {
+      "name": "scoring.module.ts",
+      "type": "file",
+      "summary": "NestJS module bundling lead, call-quality, and call-summary scoring services.",
+      "filePath": "apps/api/src/scoring/scoring.module.ts"
+    },
+    "file:apps/api/src/voice/voice.module.ts": {
+      "name": "voice.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the Vapi voice service, provider, scoring, and outbound webhooks.",
+      "filePath": "apps/api/src/voice/voice.module.ts"
+    },
+    "file:apps/api/src/voice/voice.provider.ts": {
+      "name": "voice.provider.ts",
+      "type": "file",
+      "summary": "Vapi voice-call provider initiating outbound calls via the Vapi REST API with a not-configured error and injection token.",
+      "filePath": "apps/api/src/voice/voice.provider.ts"
+    },
+    "file:apps/api/src/voice/voice.service.spec.ts": {
+      "name": "voice.service.spec.ts",
+      "type": "file",
+      "summary": "Unit tests for the outbound voice service covering call initiation, webhook handling, and status mapping.",
+      "filePath": "apps/api/src/voice/voice.service.spec.ts"
+    },
+    "file:apps/api/src/voice/voice.service.ts": {
+      "name": "voice.service.ts",
+      "type": "file",
+      "summary": "Outbound voice call orchestrator starting Vapi calls, handling status webhooks, persisting transcripts, and updating lead state.",
+      "filePath": "apps/api/src/voice/voice.service.ts"
+    },
+    "file:apps/api/src/webhooks/outbound-webhook.service.ts": {
+      "name": "outbound-webhook.service.ts",
+      "type": "file",
+      "summary": "Outbound webhook emitter persisting deliveries, signing payloads, and queuing signed delivery attempts with replay support.",
+      "filePath": "apps/api/src/webhooks/outbound-webhook.service.ts"
+    },
+    "file:apps/api/src/webhooks/outbound-webhooks.module.ts": {
+      "name": "outbound-webhooks.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring outbound webhook emission, delivery processing, and management endpoints.",
+      "filePath": "apps/api/src/webhooks/outbound-webhooks.module.ts"
+    },
+    "file:apps/api/src/webhooks/stripe-webhook.controller.ts": {
+      "name": "stripe-webhook.controller.ts",
+      "type": "file",
+      "summary": "Stripe webhook endpoint verifying multi-organization signatures and fulfilling checkout payments into applications.",
+      "filePath": "apps/api/src/webhooks/stripe-webhook.controller.ts"
+    },
+    "file:apps/api/src/webhooks/webhook-delivery.processor.ts": {
+      "name": "webhook-delivery.processor.ts",
+      "type": "file",
+      "summary": "BullMQ processor executing signed webhook deliveries with timeout handling and retry-aware status persistence.",
+      "filePath": "apps/api/src/webhooks/webhook-delivery.processor.ts"
+    },
+    "file:apps/api/src/api-keys/api-keys.module.ts": {
+      "name": "api-keys.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the API key guard, controller, and service for organization API key management.",
+      "filePath": "apps/api/src/api-keys/api-keys.module.ts"
+    },
+    "file:apps/api/src/api-keys/api-keys.service.ts": {
+      "name": "api-keys.service.ts",
+      "type": "file",
+      "summary": "Issues, verifies, lists, and revokes SHA-256-hashed organization API keys backed by Prisma.",
+      "filePath": "apps/api/src/api-keys/api-keys.service.ts"
+    },
+    "file:apps/api/src/app.module.ts": {
+      "name": "app.module.ts",
+      "type": "file",
+      "summary": "Root NestJS module composing all feature modules with global environment validation.",
+      "filePath": "apps/api/src/app.module.ts"
+    },
+    "file:apps/api/src/auth/auth.controller.ts": {
+      "name": "auth.controller.ts",
+      "type": "file",
+      "summary": "Exposes register, login, refresh, and logout REST endpoints delegating to AuthService.",
+      "filePath": "apps/api/src/auth/auth.controller.ts"
+    },
+    "file:apps/api/src/auth/auth.module.ts": {
+      "name": "auth.module.ts",
+      "type": "file",
+      "summary": "Wires the auth controller, service, JWT strategy, and API key module with JWT configuration.",
+      "filePath": "apps/api/src/auth/auth.module.ts"
+    },
+    "file:apps/api/src/auth/auth.service.spec.ts": {
+      "name": "auth.service.spec.ts",
+      "type": "file",
+      "summary": "Jest unit tests for AuthService covering registration and login flows with mocked Prisma and API keys.",
+      "filePath": "apps/api/src/auth/auth.service.spec.ts"
+    },
+    "file:apps/api/src/auth/auth.service.ts": {
+      "name": "auth.service.ts",
+      "type": "file",
+      "summary": "Implements user registration with organization creation and API key issuance, bcrypt login, JWT rotation, and logout.",
+      "filePath": "apps/api/src/auth/auth.service.ts"
+    },
+    "file:apps/api/src/auth/dto/login.dto.ts": {
+      "name": "login.dto.ts",
+      "type": "file",
+      "summary": "Login request DTO validating email and password fields.",
+      "filePath": "apps/api/src/auth/dto/login.dto.ts"
+    },
+    "file:apps/api/src/auth/dto/refresh.dto.ts": {
+      "name": "refresh.dto.ts",
+      "type": "file",
+      "summary": "Refresh-token request DTO carrying the refresh token string.",
+      "filePath": "apps/api/src/auth/dto/refresh.dto.ts"
+    },
+    "file:apps/api/src/auth/dto/register.dto.ts": {
+      "name": "register.dto.ts",
+      "type": "file",
+      "summary": "Registration DTO validating email, password, names, and organization name.",
+      "filePath": "apps/api/src/auth/dto/register.dto.ts"
+    },
+    "file:apps/api/src/auth/jwt-expiry.ts": {
+      "name": "jwt-expiry.ts",
+      "type": "file",
+      "summary": "Parses JWT expiry configuration values into seconds with a fallback default.",
+      "filePath": "apps/api/src/auth/jwt-expiry.ts"
+    },
+    "file:apps/api/src/auth/strategies/jwt.strategy.ts": {
+      "name": "jwt.strategy.ts",
+      "type": "file",
+      "summary": "Passport JWT strategy validating bearer tokens into authenticated user payloads.",
+      "filePath": "apps/api/src/auth/strategies/jwt.strategy.ts"
+    },
+    "file:apps/api/src/common/decorators/roles.decorator.ts": {
+      "name": "roles.decorator.ts",
+      "type": "file",
+      "summary": "Defines the ROLES_KEY metadata key and Roles decorator for role-based access control.",
+      "filePath": "apps/api/src/common/decorators/roles.decorator.ts"
+    },
+    "file:apps/api/src/common/guards/roles.guard.ts": {
+      "name": "roles.guard.ts",
+      "type": "file",
+      "summary": "Guard enforcing required roles from metadata against the authenticated user's role.",
+      "filePath": "apps/api/src/common/guards/roles.guard.ts"
+    },
+    "file:apps/api/src/config/env.ts": {
+      "name": "env.ts",
+      "type": "file",
+      "summary": "Declares and validates all API environment variables (database, Redis, JWT, integrations) via class-validator.",
+      "filePath": "apps/api/src/config/env.ts"
+    },
+    "file:apps/api/src/health/health.controller.ts": {
+      "name": "health.controller.ts",
+      "type": "file",
+      "summary": "Liveness endpoint running a raw Prisma query to verify database connectivity.",
+      "filePath": "apps/api/src/health/health.controller.ts"
+    },
+    "file:apps/api/src/health/health.module.ts": {
+      "name": "health.module.ts",
+      "type": "file",
+      "summary": "Registers the health controller for liveness probes.",
+      "filePath": "apps/api/src/health/health.module.ts"
+    },
+    "file:apps/api/src/organizations/dto/assistant-config.dto.ts": {
+      "name": "assistant-config.dto.ts",
+      "type": "file",
+      "summary": "DTO for updating an organization's voice assistant configuration (Twilio and Vapi fields).",
+      "filePath": "apps/api/src/organizations/dto/assistant-config.dto.ts"
+    },
+    "file:apps/api/src/organizations/organizations.controller.ts": {
+      "name": "organizations.controller.ts",
+      "type": "file",
+      "summary": "Organization-scoped endpoints for profile, assistant config, voice status, and Stripe settings.",
+      "filePath": "apps/api/src/organizations/organizations.controller.ts"
+    },
+    "file:apps/api/src/organizations/organizations.module.ts": {
+      "name": "organizations.module.ts",
+      "type": "file",
+      "summary": "Wires the organizations controller and service.",
+      "filePath": "apps/api/src/organizations/organizations.module.ts"
+    },
+    "file:apps/api/src/organizations/organizations.service.ts": {
+      "name": "organizations.service.ts",
+      "type": "file",
+      "summary": "Manages own-organization profile, assistant config, voice verification, and Stripe settings with masked secrets.",
+      "filePath": "apps/api/src/organizations/organizations.service.ts"
+    },
+    "file:apps/api/src/platform/dto/organization.dto.ts": {
+      "name": "organization.dto.ts",
+      "type": "file",
+      "summary": "Super-admin DTOs for creating organizations and updating active, voice, Stripe, and config state.",
+      "filePath": "apps/api/src/platform/dto/organization.dto.ts"
+    },
+    "file:apps/api/src/platform/platform.controller.ts": {
+      "name": "platform.controller.ts",
+      "type": "file",
+      "summary": "Super-admin REST endpoints for listing and creating organizations and managing their integrations.",
+      "filePath": "apps/api/src/platform/platform.controller.ts"
+    },
+    "file:apps/api/src/platform/platform.module.ts": {
+      "name": "platform.module.ts",
+      "type": "file",
+      "summary": "Wires the platform admin controller and service with API key support.",
+      "filePath": "apps/api/src/platform/platform.module.ts"
+    },
+    "file:apps/api/src/platform/platform.service.ts": {
+      "name": "platform.service.ts",
+      "type": "file",
+      "summary": "Super-admin operations: organization listing with masked admin summaries, creation with owner user and API key, activation, and voice/Stripe updates.",
+      "filePath": "apps/api/src/platform/platform.service.ts"
+    },
+    "file:apps/api/src/public/leads/public-leads.module.ts": {
+      "name": "public-leads.module.ts",
+      "type": "file",
+      "summary": "Wires the public lead-intake controller and service behind API key authentication.",
+      "filePath": "apps/api/src/public/leads/public-leads.module.ts"
+    },
+    "file:apps/api/src/api-keys/api-key.guard.ts": {
+      "name": "api-key.guard.ts",
+      "type": "file",
+      "summary": "NestJS guard that validates Bearer API keys via ApiKeysService and attaches the organization context to public requests.",
+      "filePath": "apps/api/src/api-keys/api-key.guard.ts"
+    },
+    "file:apps/api/src/common/decorators/current-org.decorator.ts": {
+      "name": "current-org.decorator.ts",
+      "type": "file",
+      "summary": "Param decorator that extracts the organizationId from the authenticated JWT user on the request.",
+      "filePath": "apps/api/src/common/decorators/current-org.decorator.ts"
+    },
+    "file:apps/api/src/jobs/jobs.module.ts": {
+      "name": "jobs.module.ts",
+      "type": "file",
+      "summary": "BullMQ jobs module wiring the lead-created queue and LeadsProcessor with voice call capability.",
+      "filePath": "apps/api/src/jobs/jobs.module.ts"
+    },
+    "file:apps/api/src/jobs/leads.processor.ts": {
+      "name": "leads.processor.ts",
+      "type": "file",
+      "summary": "BullMQ worker that triggers an outbound Vapi AI voice call whenever a new lead is created.",
+      "filePath": "apps/api/src/jobs/leads.processor.ts"
+    },
+    "file:apps/api/src/knowledge/knowledge-ingestion.service.ts": {
+      "name": "knowledge-ingestion.service.ts",
+      "type": "file",
+      "summary": "RAG ingestion service that extracts text from PDF/MD/CSV uploads, chunks and embeds with Mistral, and upserts vectors to per-org Pinecone namespaces.",
+      "filePath": "apps/api/src/knowledge/knowledge-ingestion.service.ts"
+    },
+    "file:apps/api/src/knowledge/knowledge-query.service.ts": {
+      "name": "knowledge-query.service.ts",
+      "type": "file",
+      "summary": "RAG query service that embeds a question with Mistral, searches Pinecone in the caller's org namespace, and enriches hits with doc names from Postgres.",
+      "filePath": "apps/api/src/knowledge/knowledge-query.service.ts"
+    },
+    "file:apps/api/src/knowledge/knowledge.controller.ts": {
+      "name": "knowledge.controller.ts",
+      "type": "file",
+      "summary": "JWT-guarded REST controller for knowledge base upload, listing, deletion, ad-hoc query, and live Vapi call search.",
+      "filePath": "apps/api/src/knowledge/knowledge.controller.ts"
+    },
+    "file:apps/api/src/knowledge/knowledge.module.ts": {
+      "name": "knowledge.module.ts",
+      "type": "file",
+      "summary": "NestJS module bundling the knowledge ingestion/query services and controller for org-scoped RAG.",
+      "filePath": "apps/api/src/knowledge/knowledge.module.ts"
+    },
+    "file:apps/api/src/public/leads/decorators/current-api-key.decorator.ts": {
+      "name": "current-api-key.decorator.ts",
+      "type": "file",
+      "summary": "Param decorator that exposes the ApiKeyRequestContext attached by ApiKeyGuard on public API requests.",
+      "filePath": "apps/api/src/public/leads/decorators/current-api-key.decorator.ts"
+    },
+    "file:apps/api/src/public/leads/dto/intake-lead.dto.ts": {
+      "name": "intake-lead.dto.ts",
+      "type": "file",
+      "summary": "Validated DTOs for French auto-insurance lead intake covering vehicle, driver profile, claims history, bonus-malus, and contact details.",
+      "filePath": "apps/api/src/public/leads/dto/intake-lead.dto.ts"
+    },
+    "file:apps/api/src/public/leads/public-leads.controller.ts": {
+      "name": "public-leads.controller.ts",
+      "type": "file",
+      "summary": "Public API-key-guarded endpoint for creating leads with source normalization defaulting to WEBSITE.",
+      "filePath": "apps/api/src/public/leads/public-leads.controller.ts"
+    },
+    "file:apps/api/src/public/leads/public-leads.service.spec.ts": {
+      "name": "public-leads.service.spec.ts",
+      "type": "file",
+      "summary": "Jest unit tests for PublicLeadsService covering lead creation, email normalization, queueing, and enqueue-failure resilience.",
+      "filePath": "apps/api/src/public/leads/public-leads.service.spec.ts"
+    },
+    "file:apps/api/src/public/leads/public-leads.service.ts": {
+      "name": "public-leads.service.ts",
+      "type": "file",
+      "summary": "Public lead intake service that persists the lead and enqueues async follow-up without blocking the response.",
+      "filePath": "apps/api/src/public/leads/public-leads.service.ts"
+    },
+    "file:apps/api/src/webhooks/dto/webhook-lead.dto.ts": {
+      "name": "webhook-lead.dto.ts",
+      "type": "file",
+      "summary": "Lightweight validated DTO for webhook lead creation requiring only a phone number plus optional contact fields.",
+      "filePath": "apps/api/src/webhooks/dto/webhook-lead.dto.ts"
+    },
+    "file:apps/api/src/webhooks/vapi-webhook.guard.ts": {
+      "name": "vapi-webhook.guard.ts",
+      "type": "file",
+      "summary": "Guard verifying Vapi webhook HMAC-SHA256 signatures with timing-safe comparison; permissive outside production when unconfigured.",
+      "filePath": "apps/api/src/webhooks/vapi-webhook.guard.ts"
+    },
+    "file:apps/api/src/webhooks/webhooks.controller.ts": {
+      "name": "webhooks.controller.ts",
+      "type": "file",
+      "summary": "Central webhook controller handling lead intake, Vapi events, and voice-agent tool calls for quotes, secure links, and knowledge search.",
+      "filePath": "apps/api/src/webhooks/webhooks.controller.ts"
+    },
+    "file:apps/api/src/webhooks/webhooks.module.ts": {
+      "name": "webhooks.module.ts",
+      "type": "file",
+      "summary": "NestJS module composing webhook controllers and services with voice, pricing, applications, knowledge, and audit dependencies.",
+      "filePath": "apps/api/src/webhooks/webhooks.module.ts"
+    },
+    "file:apps/api/src/webhooks/webhooks.service.ts": {
+      "name": "webhooks.service.ts",
+      "type": "file",
+      "summary": "Webhook lead service that persists API-key-attributed leads and enqueues async processing resilient to queue failures.",
+      "filePath": "apps/api/src/webhooks/webhooks.service.ts"
+    },
+    "file:apps/api/src/documents/consistency.service.ts": {
+      "name": "consistency.service.ts",
+      "type": "file",
+      "summary": "Cross-checks OCR-extracted document fields (license plates, policy-holder names) against lead data and persists a consistency report with audit logging.",
+      "filePath": "apps/api/src/documents/consistency.service.ts"
+    },
+    "file:apps/api/src/documents/document-ocr.processor.ts": {
+      "name": "document-ocr.processor.ts",
+      "type": "file",
+      "summary": "BullMQ worker that dequeues document OCR jobs and delegates analysis to the document verification service.",
+      "filePath": "apps/api/src/documents/document-ocr.processor.ts"
+    },
+    "file:apps/api/src/documents/document-verification.service.ts": {
+      "name": "document-verification.service.ts",
+      "type": "file",
+      "summary": "Runs the document verification pipeline: file retrieval, magic-byte security scan, OCR analysis, confidence scoring with auto-validation threshold, and dossier advancement.",
+      "filePath": "apps/api/src/documents/document-verification.service.ts"
+    },
+    "file:apps/api/src/documents/documents.module.ts": {
+      "name": "documents.module.ts",
+      "type": "file",
+      "summary": "NestJS module wiring the document verification pipeline: services, OCR processor, storage, audit, and OCR sub-module plus the OCR job queue.",
+      "filePath": "apps/api/src/documents/documents.module.ts"
+    },
+    "file:apps/api/src/documents/ocr/ocr.module.ts": {
+      "name": "ocr.module.ts",
+      "type": "file",
+      "summary": "NestJS module registering the heuristic and Mistral OCR providers and exposing the configured OCR_PROVIDER token via a selection factory.",
+      "filePath": "apps/api/src/documents/ocr/ocr.module.ts"
+    },
+    "file:apps/api/src/documents/ocr/ocr.provider.ts": {
+      "name": "ocr.provider.ts",
+      "type": "file",
+      "summary": "Defines the OCR provider contract (OCR_PROVIDER token, input and result types) plus French-text keyword helpers for requirement matching and scoring.",
+      "filePath": "apps/api/src/documents/ocr/ocr.provider.ts"
+    },
+    "file:apps/api/src/documents/ocr/ocr.providers.ts": {
+      "name": "ocr.providers.ts",
+      "type": "file",
+      "summary": "Implements the Mistral API OCR provider with field extraction and a heuristic fallback provider, plus file magic-byte validation helpers.",
+      "filePath": "apps/api/src/documents/ocr/ocr.providers.ts"
+    },
+    "file:apps/api/src/main.ts": {
+      "name": "main.ts",
+      "type": "file",
+      "summary": "NestJS bootstrap entry point configuring CORS, validation pipes, static file serving for uploads, and Swagger docs in non-production.",
+      "filePath": "apps/api/src/main.ts"
+    },
+    "file:apps/api/src/storage/storage.module.ts": {
+      "name": "storage.module.ts",
+      "type": "file",
+      "summary": "NestJS module exposing the local file storage service.",
+      "filePath": "apps/api/src/storage/storage.module.ts"
+    },
+    "file:apps/api/src/storage/storage.service.ts": {
+      "name": "storage.service.ts",
+      "type": "file",
+      "summary": "Local disk storage service saving uploaded documents under UUID keys and resolving absolute paths and upload roots.",
+      "filePath": "apps/api/src/storage/storage.service.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/edge.js": {
+      "name": "edge.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry point for edge runtimes that wires the wasm-compiler-edge runtime and query-compiler glue into the Prisma namespace.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/edge.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/index.d.ts": {
+      "name": "index.d.ts",
+      "type": "file",
+      "summary": "Generated TypeScript declarations for the Prisma client exposing the PrismaClient class and 14 domain enums such as UserRole, LeadStatus, and ApplicationStatus.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/index.d.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/index.js": {
+      "name": "index.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry point for Node.js that wires the node runtime bundle plus query-compiler assets into the Prisma namespace.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/index.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.js": {
+      "name": "query_compiler_fast_bg.js",
+      "type": "file",
+      "summary": "Minified wasm-bindgen glue for the Prisma query compiler exposing the query-compilation binding used by the generated entries.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js": {
+      "name": "query_compiler_fast_bg.wasm-base64.js",
+      "type": "file",
+      "summary": "Base64-encoded Prisma query-compiler wasm binary consumed by the Node.js generated entry point.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/runtime/client.js": {
+      "name": "client.js",
+      "type": "file",
+      "summary": "Bundled generated Prisma Node.js runtime providing error types, validation, batching, transaction scope, and engine wiring for the client.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/client.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js": {
+      "name": "wasm-compiler-edge.js",
+      "type": "file",
+      "summary": "Bundled generated Prisma edge runtime mirroring the Node bundle so edge entry points get the same error, validation, and batching behavior.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/edge.js": {
+      "name": "edge.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry point for edge runtimes, re-exporting the client factory, error types, and query utilities from the wasm compiler edge runtime.",
+      "filePath": "apps/api/prisma/src/generated/prisma/edge.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/index.d.ts": {
+      "name": "index.d.ts",
+      "type": "file",
+      "summary": "Generated TypeScript declarations for the Prisma client covering all domain enums and the PrismaClient class used across the API data layer.",
+      "filePath": "apps/api/prisma/src/generated/prisma/index.d.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/index.js": {
+      "name": "index.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry point for Node.js, wiring the query compiler and bundled client runtime into the exported client factory.",
+      "filePath": "apps/api/prisma/src/generated/prisma/index.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.js": {
+      "name": "query_compiler_fast_bg.js",
+      "type": "file",
+      "summary": "Minified wasm-bindgen glue loading the Prisma query compiler WebAssembly module for query compilation.",
+      "filePath": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js": {
+      "name": "query_compiler_fast_bg.wasm-base64.js",
+      "type": "file",
+      "summary": "Base64-embedded copy of the Prisma query compiler WebAssembly binary for environments without separate wasm asset loading.",
+      "filePath": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/runtime/client.js": {
+      "name": "client.js",
+      "type": "file",
+      "summary": "Bundled Prisma client runtime for Node.js providing query engine plumbing, error formatting, and validation messages.",
+      "filePath": "apps/api/prisma/src/generated/prisma/runtime/client.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js": {
+      "name": "wasm-compiler-edge.js",
+      "type": "file",
+      "summary": "Bundled edge-compatible Prisma runtime combining client plumbing with the wasm query compiler for non-Node runtimes.",
+      "filePath": "apps/api/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js"
+    },
+    "file:apps/src/generated/prisma/edge.js": {
+      "name": "edge.js",
+      "type": "file",
+      "summary": "Generated Prisma Client edge-runtime entry point that wires the query compiler WASM glue to the edge compiler runtime and re-exports the Prisma API.",
+      "filePath": "apps/src/generated/prisma/edge.js"
+    },
+    "file:apps/src/generated/prisma/index.d.ts": {
+      "name": "index.d.ts",
+      "type": "file",
+      "summary": "Generated TypeScript declarations for the Prisma Client exposing the PrismaClient class and 14 domain enums (UserRole, LeadStatus, ApplicationStatus, audit, webhook and verification types).",
+      "filePath": "apps/src/generated/prisma/index.d.ts"
+    },
+    "file:apps/src/generated/prisma/index.js": {
+      "name": "index.js",
+      "type": "file",
+      "summary": "Generated Prisma Client Node.js entry point that wires the query compiler WASM glue plus base64 WASM payload to the Node runtime and re-exports the Prisma API.",
+      "filePath": "apps/src/generated/prisma/index.js"
+    },
+    "file:apps/src/generated/prisma/query_compiler_fast_bg.js": {
+      "name": "query_compiler_fast_bg.js",
+      "type": "file",
+      "summary": "Minified WASM glue for the Prisma query compiler engine exposing low-level bindings consumed by the client entry points.",
+      "filePath": "apps/src/generated/prisma/query_compiler_fast_bg.js"
+    },
+    "file:apps/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js": {
+      "name": "query_compiler_fast_bg.wasm-base64.js",
+      "type": "file",
+      "summary": "Base64-encoded Prisma query-compiler WASM binary packaged as a JS module for Node.js loading.",
+      "filePath": "apps/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js"
+    },
+    "file:apps/src/generated/prisma/runtime/client.js": {
+      "name": "client.js",
+      "type": "file",
+      "summary": "Minified Prisma engine runtime bundle for Node.js providing error types, Decimal, SQL tag helpers and client bootstrap internals.",
+      "filePath": "apps/src/generated/prisma/runtime/client.js"
+    },
+    "file:apps/src/generated/prisma/runtime/wasm-compiler-edge.js": {
+      "name": "wasm-compiler-edge.js",
+      "type": "file",
+      "summary": "Minified Prisma engine runtime bundle for edge environments providing the WASM compiler bridge used by the edge entry point.",
+      "filePath": "apps/src/generated/prisma/runtime/wasm-compiler-edge.js"
+    },
+    "file:apps/web/src/app/layout.tsx": {
+      "name": "layout.tsx",
+      "type": "file",
+      "summary": "Root Next.js layout that loads Geist fonts, sets Assuvo metadata, and wraps all pages in the Providers tree.",
+      "filePath": "apps/web/src/app/layout.tsx"
+    },
+    "file:apps/web/src/components/providers.tsx": {
+      "name": "providers.tsx",
+      "type": "file",
+      "summary": "Client-side provider composition wiring ThemeProvider, React Query, AuthProvider, and the global Toaster.",
+      "filePath": "apps/web/src/components/providers.tsx"
+    },
+    "file:apps/web/src/components/ui/sonner.tsx": {
+      "name": "sonner.tsx",
+      "type": "file",
+      "summary": "Themed toast notification wrapper around the sonner library with Lucide status icons and design-token styling.",
+      "filePath": "apps/web/src/components/ui/sonner.tsx"
+    },
+    "service:apps/api/Dockerfile": {
+      "name": "Dockerfile",
+      "type": "service",
+      "summary": "Multi-stage Docker build for the NestJS API: compiles the @assuvo/api package in a builder stage and ships a minimal Node 24 production image exposing port 3001 with Prisma migrate-deploy on startup.",
+      "filePath": "apps/api/Dockerfile"
+    },
+    "service:apps/api/Dockerfile:builder": {
+      "name": "builder",
+      "type": "service",
+      "summary": "Builder stage on node:24-alpine that installs pnpm workspace dependencies and compiles the @assuvo/api package.",
+      "filePath": "apps/api/Dockerfile"
+    },
+    "service:apps/api/Dockerfile:node": {
+      "name": "node",
+      "type": "service",
+      "summary": "Production runtime stage that serves the compiled NestJS API on port 3001, running Prisma migrations before starting node dist/main.js.",
+      "filePath": "apps/api/Dockerfile"
+    },
+    "pipeline:.github/workflows/ci.yml": {
+      "name": "ci.yml",
+      "type": "pipeline",
+      "summary": "GitHub Actions CI workflow that lints, typechecks, builds, and tests the Turborepo monorepo on push to main and pull requests, then conditionally deploys web to Vercel and API to Railway.",
+      "filePath": ".github/workflows/ci.yml"
+    },
+    "document:AGENTS.md": {
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Development guide for the assuvo monorepo covering project structure, build and deploy commands, NestJS and Next.js code conventions, and troubleshooting for API, web, and database issues.",
+      "filePath": "AGENTS.md"
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Project overview for the AI insurance sales and onboarding platform describing the monorepo apps, getting-started steps with Docker services, workspace commands, and environment file setup.",
+      "filePath": "README.md"
+    },
+    "document:handoff.md": {
+      "name": "handoff.md",
+      "type": "document",
+      "summary": "Project handoff reference covering monorepo architecture, local service setup, environment variables, key API endpoints, frontend routes, known gotchas, and current development state.",
+      "filePath": "handoff.md"
+    },
+    "config:package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Root monorepo manifest pinning pnpm 11 and Node 20, delegating build, dev, lint, typecheck, and test scripts to Turborepo with Prisma database helpers.",
+      "filePath": "package.json"
+    },
+    "config:pnpm-workspace.yaml": {
+      "name": "pnpm-workspace.yaml",
+      "type": "config",
+      "summary": "pnpm workspace definition scoping apps and packages with approved build scripts for Prisma, bcrypt, esbuild, sharp, and related native dependencies.",
+      "filePath": "pnpm-workspace.yaml"
+    },
+    "config:turbo.json": {
+      "name": "turbo.json",
+      "type": "config",
+      "summary": "Turborepo pipeline defining ordered build, lint, typecheck, and test tasks plus a persistent non-cached dev task for the monorepo workspaces.",
+      "filePath": "turbo.json"
+    },
+    "config:apps/api/.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Template of runtime environment variables for the NestJS API covering server port, Postgres and Redis URLs, JWT secrets and expiries, and optional Vapi voice settings.",
+      "filePath": "apps/api/.env.example"
+    },
+    "config:apps/api/nest-cli.json": {
+      "name": "nest-cli.json",
+      "type": "config",
+      "summary": "NestJS CLI build configuration setting src as the source root and pointing the compiler at tsconfig.build.json with a clean output directory.",
+      "filePath": "apps/api/nest-cli.json"
+    },
+    "config:apps/api/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "NPM manifest for the @assuvo/api NestJS service declaring dev, build, test, and Prisma scripts plus runtime dependencies such as BullMQ, Passport JWT, and Prisma.",
+      "filePath": "apps/api/package.json"
+    },
+    "config:apps/api/tsconfig.build.json": {
+      "name": "tsconfig.build.json",
+      "type": "config",
+      "summary": "Production TypeScript build config extending the base tsconfig with dist output while excluding tests and spec files.",
+      "filePath": "apps/api/tsconfig.build.json"
+    },
+    "config:apps/api/tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "Base TypeScript compiler configuration for the API enabling decorators, strict null checks, and an ES2022 target over the src tree.",
+      "filePath": "apps/api/tsconfig.json"
+    },
+    "document:apps/web/AGENTS.md": {
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Auto-generated Next.js agent-rules notice warning that this version has breaking changes and directing agents to the versioned docs under node_modules/next before writing code.",
+      "filePath": "apps/web/AGENTS.md"
+    },
+    "document:apps/web/CLAUDE.md": {
+      "name": "CLAUDE.md",
+      "type": "document",
+      "summary": "Single-line pointer file that re-exports AGENTS.md so Claude Code picks up the same Next.js agent rules.",
+      "filePath": "apps/web/CLAUDE.md"
+    },
+    "document:apps/web/README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Default create-next-app starter readme covering dev-server startup, editing app/page.tsx, font optimization, learning resources, and Vercel deployment.",
+      "filePath": "apps/web/README.md"
+    },
+    "config:apps/web/components.json": {
+      "name": "components.json",
+      "type": "config",
+      "summary": "shadcn/ui CLI configuration pinning the radix-nova style with RSC support, Tailwind globals.css entry, lucide icons, and @/ path aliases for the web app.",
+      "filePath": "apps/web/components.json"
+    },
+    "config:apps/web/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Workspace manifest for the @assuvo/web Next.js 16 dashboard declaring React 19, TanStack Query, Radix, and Tailwind dependencies plus dev, build, lint, and typecheck scripts.",
+      "filePath": "apps/web/package.json"
+    },
+    "config:apps/web/tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "TypeScript compiler configuration for the web app enabling strict mode with bundler resolution, react-jsx, the Next.js plugin, and @/* path mapping to src.",
+      "filePath": "apps/web/tsconfig.json"
+    },
+    "document:docs/api.md": {
+      "name": "api.md",
+      "type": "document",
+      "summary": "Sprint 1 API reference covering auth (register/login/refresh/logout), current-user, lead creation and status updates, and health check, with request/response examples and enum values.",
+      "filePath": "docs/api.md"
+    },
+    "document:docs/architecture.md": {
+      "name": "architecture.md",
+      "type": "document",
+      "summary": "System architecture overview describing the Next.js/NestJS stack, pnpm monorepo layout, service interactions, deployments, Sprint 1 data model, and local development setup.",
+      "filePath": "docs/architecture.md"
+    },
+    "document:docs/developer-guide.md": {
+      "name": "developer-guide.md",
+      "type": "document",
+      "summary": "Comprehensive from-zero onboarding guide (46 sections) explaining every tool in the stack — Next.js, NestJS, Prisma/Postgres, Redis/BullMQ, JWT auth, Tailwind, TanStack Query, Docker, and Vercel/Railway deployment — with an end-to-end request walkthrough and command cheatsheet.",
+      "filePath": "docs/developer-guide.md"
+    },
+    "document:docs/test.md": {
+      "name": "test.md",
+      "type": "document",
+      "summary": "Manual testing guide (in French) for Sprints 1 and 2 covering prerequisites, seed accounts, automated and end-to-end lead-to-AI-call flows, direct database verification, browser checks, and external-credential limitations.",
+      "filePath": "docs/test.md"
+    },
+    "file:.npmrc": {
+      "name": ".npmrc",
+      "type": "file",
+      "summary": "npm/pnpm client configuration disabling shameful hoisting, relaxing strict peer dependencies, and auto-installing peers for the monorepo.",
+      "filePath": ".npmrc"
+    },
+    "config:.ua/config.json": {
+      "name": "config.json",
+      "type": "config",
+      "summary": "Understand-Anything pipeline configuration pinning generated analysis output language to English.",
+      "filePath": ".ua/config.json"
+    },
+    "file:apps/api/backfill-quality.js": {
+      "name": "backfill-quality.js",
+      "type": "file",
+      "summary": "One-off backfill script that finds COMPLETED calls missing quality analysis and runs them through CallQualityService.",
+      "filePath": "apps/api/backfill-quality.js"
+    },
+    "file:apps/api/backfill-quality2.js": {
+      "name": "backfill-quality2.js",
+      "type": "file",
+      "summary": "Diagnostic script that lists COMPLETED calls with messages and reports whether each has a quality record.",
+      "filePath": "apps/api/backfill-quality2.js"
+    },
+    "file:apps/api/eslint.config.mjs": {
+      "name": "eslint.config.mjs",
+      "type": "file",
+      "summary": "Flat ESLint configuration combining recommended JS/TS rules with Prettier, ignoring build output and generated Prisma code.",
+      "filePath": "apps/api/eslint.config.mjs"
+    },
+    "file:apps/api/jest.config.js": {
+      "name": "jest.config.js",
+      "type": "file",
+      "summary": "Jest test runner configuration using ts-jest for spec files with coverage collection enabled.",
+      "filePath": "apps/api/jest.config.js"
+    },
+    "file:apps/api/prisma.config.ts": {
+      "name": "prisma.config.ts",
+      "type": "file",
+      "summary": "Prisma toolchain configuration pointing at the schema file, migrations directory, seed script, and database URL.",
+      "filePath": "apps/api/prisma.config.ts"
+    },
+    "table:apps/api/prisma/migrations/20260818113127_init/migration.sql": {
+      "name": "20260818113127_init",
+      "type": "table",
+      "summary": "Initial database schema creating Organization, User, Lead, and Customer tables with org-scoped indexes.",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Organization": {
+      "name": "Organization",
+      "type": "table",
+      "summary": "Root tenant table holding organization identity with creation and update timestamps.",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:User": {
+      "name": "User",
+      "type": "table",
+      "summary": "Application users with credentials, roles, org membership, and refresh-token tracking.",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Lead": {
+      "name": "Lead",
+      "type": "table",
+      "summary": "Sales leads with contact details, source, status, and org-scoped external-id uniqueness.",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260818113127_init/migration.sql:Customer": {
+      "name": "Customer",
+      "type": "table",
+      "summary": "Converted customers linked one-to-one to their originating lead per organization.",
+      "filePath": "apps/api/prisma/migrations/20260818113127_init/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql": {
+      "name": "20260818162517_api_keys_and_lead_source",
+      "type": "table",
+      "summary": "Adds the ApiKey table for organization-scoped API key authentication with hash uniqueness and lookup indexes.",
+      "filePath": "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql:ApiKey": {
+      "name": "ApiKey",
+      "type": "table",
+      "summary": "Hashed API keys scoped to organizations with active flags and last-used tracking.",
+      "filePath": "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql": {
+      "name": "20260819000000_sprint1_v2",
+      "type": "table",
+      "summary": "Major sprint-1 schema expansion adding Client, Application, SecureLink, Call, CallMessage, Document, and PricingRule tables.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Client": {
+      "name": "Client",
+      "type": "table",
+      "summary": "End-insured clients linked to leads and organizations with lifecycle status.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Application": {
+      "name": "Application",
+      "type": "table",
+      "summary": "Insurance applications tying a lead to an organization with status and notes.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:SecureLink": {
+      "name": "SecureLink",
+      "type": "table",
+      "summary": "Single-use secure dossier links with token, expiry, usage, and revocation tracking.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Call": {
+      "name": "Call",
+      "type": "table",
+      "summary": "Voice call records with Vapi IDs, transcripts, direction, status, and lead/application links.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:CallMessage": {
+      "name": "CallMessage",
+      "type": "table",
+      "summary": "Individual transcript messages within a call ordered by role and creation time.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:Document": {
+      "name": "Document",
+      "type": "table",
+      "summary": "Application documents with storage URLs, content types, and verification status.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql:PricingRule": {
+      "name": "PricingRule",
+      "type": "table",
+      "summary": "Per-organization insurance pricing rules with amounts, currency, and active flags.",
+      "filePath": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql": {
+      "name": "20260821124010_sprint3_document_requirements",
+      "type": "table",
+      "summary": "Adds the DocumentRequirement table defining per-organization, per-insurance-type document checklists.",
+      "filePath": "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql:DocumentRequirement": {
+      "name": "DocumentRequirement",
+      "type": "table",
+      "summary": "Required-document templates scoped by organization and insurance type.",
+      "filePath": "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql": {
+      "name": "20260821124211_document_requirement_name",
+      "type": "table",
+      "summary": "Alters the Document table to add a requirementName column linking uploads to checklist items.",
+      "filePath": "apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql": {
+      "name": "20260821155238_sprint5_payments_audit",
+      "type": "table",
+      "summary": "Adds the AuditLog table providing an application-scoped audit trail with entity lookup indexes.",
+      "filePath": "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql:AuditLog": {
+      "name": "AuditLog",
+      "type": "table",
+      "summary": "Immutable audit events recording actor actions on entities within applications.",
+      "filePath": "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql": {
+      "name": "20260821172021_sprint6_document_ocr",
+      "type": "table",
+      "summary": "Adds DocumentExtraction and DocumentVerification tables storing OCR pipeline output and verification results.",
+      "filePath": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentExtraction": {
+      "name": "DocumentExtraction",
+      "type": "table",
+      "summary": "Raw OCR output per document with provider, extracted text, fields, and warnings.",
+      "filePath": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql:DocumentVerification": {
+      "name": "DocumentVerification",
+      "type": "table",
+      "summary": "Verification verdicts per document with confidence scores and auto-validation flags.",
+      "filePath": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql": {
+      "name": "20260821174857_document_original_name",
+      "type": "table",
+      "summary": "Alters the Document table to add an originalName column preserving the uploaded filename.",
+      "filePath": "apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql": {
+      "name": "20260821220709_sprint7_consistency_followups",
+      "type": "table",
+      "summary": "Adds ConsistencyCheck and FollowUpLog tables for dossier consistency audits and follow-up history.",
+      "filePath": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:ConsistencyCheck": {
+      "name": "ConsistencyCheck",
+      "type": "table",
+      "summary": "Dossier consistency audit results with issue payloads and checked counts.",
+      "filePath": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql:FollowUpLog": {
+      "name": "FollowUpLog",
+      "type": "table",
+      "summary": "History of follow-up messages sent per application by channel and stage.",
+      "filePath": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql": {
+      "name": "20260821221008_audit_consistency_followup",
+      "type": "table",
+      "summary": "Extends the AuditAction enum with CONSISTENCY_CHECKED and FOLLOW_UP_SENT values for new audit events.",
+      "filePath": "apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql": {
+      "name": "20260822132415_sprint8_scoring_summaries",
+      "type": "table",
+      "summary": "Adds the LeadScore table storing computed lead scores with contributing factors.",
+      "filePath": "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql:LeadScore": {
+      "name": "LeadScore",
+      "type": "table",
+      "summary": "Computed lead scores with factor breakdowns for prioritization.",
+      "filePath": "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql": {
+      "name": "20260822195308_sprint9_outbound_webhooks",
+      "type": "table",
+      "summary": "Adds WebhookEndpoint and WebhookDelivery tables for outbound webhook subscriptions and delivery tracking.",
+      "filePath": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookEndpoint": {
+      "name": "WebhookEndpoint",
+      "type": "table",
+      "summary": "Subscriber webhook endpoints with URLs, secrets, and event subscriptions.",
+      "filePath": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql:WebhookDelivery": {
+      "name": "WebhookDelivery",
+      "type": "table",
+      "summary": "Per-event delivery attempts with status, retry counts, and response details.",
+      "filePath": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql": {
+      "name": "20260823212508_sprint11_call_quality",
+      "type": "table",
+      "summary": "Adds the CallQuality table recording per-call quality scores, sentiment, criteria, and review flags.",
+      "filePath": "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql:CallQuality": {
+      "name": "CallQuality",
+      "type": "table",
+      "summary": "Quality assessments per call with scores, sentiment analysis, and needs-review flags.",
+      "filePath": "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql": {
+      "name": "20260824152930_sprint10_knowledge_base_pinecone",
+      "type": "table",
+      "summary": "Adds KnowledgeDoc and KnowledgeChunk tables backing the Pinecone knowledge base with chunk metadata.",
+      "filePath": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeDoc": {
+      "name": "KnowledgeDoc",
+      "type": "table",
+      "summary": "Ingested knowledge documents with source, status, and chunk counts per organization.",
+      "filePath": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql:KnowledgeChunk": {
+      "name": "KnowledgeChunk",
+      "type": "table",
+      "summary": "Text chunks of knowledge documents with Pinecone vector IDs for retrieval.",
+      "filePath": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql": {
+      "name": "20260829151402_add_payment_rejected_audit",
+      "type": "table",
+      "summary": "Extends the AuditAction enum with APPLICATION_PAYMENT_REJECTED for payment rejection events.",
+      "filePath": "apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql": {
+      "name": "20260829182243_add_org_stripe_config",
+      "type": "table",
+      "summary": "Alters the Organization table to add Stripe secret and webhook-secret columns for per-org billing.",
+      "filePath": "apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql": {
+      "name": "20260829234116_add_org_notification_config",
+      "type": "table",
+      "summary": "Alters the Organization table to add Resend and Twilio sender configuration columns.",
+      "filePath": "apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql"
+    },
+    "table:apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql": {
+      "name": "20260906162544_per_org_vapi_key",
+      "type": "table",
+      "summary": "Alters the Organization table to add a per-organization Vapi API key column for voice calls.",
+      "filePath": "apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql"
+    },
+    "config:apps/api/prisma/migrations/migration_lock.toml": {
+      "name": "migration_lock.toml",
+      "type": "config",
+      "summary": "Prisma migration lock pinning the database provider to postgresql; committed to version control and never edited manually.",
+      "filePath": "apps/api/prisma/migrations/migration_lock.toml"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/client.d.ts": {
+      "name": "client.d.ts",
+      "type": "file",
+      "summary": "One-line generated type re-export shim forwarding to the sibling index declarations of the Prisma client.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/client.d.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/client.js": {
+      "name": "client.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry shim that spreads the package root module into its own exports.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/client.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/default.d.ts": {
+      "name": "default.d.ts",
+      "type": "file",
+      "summary": "One-line generated type re-export shim forwarding to the Prisma client index declarations.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/default.d.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/default.js": {
+      "name": "default.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry shim spreading the main entry point module into its own exports.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/default.js"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/edge.d.ts": {
+      "name": "edge.d.ts",
+      "type": "file",
+      "summary": "One-line generated type re-export shim forwarding to the edge-runtime Prisma client declarations.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/edge.d.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/client.d.ts": {
+      "name": "client.d.ts",
+      "type": "file",
+      "summary": "One-line generated type re-export shim forwarding to the sibling index declarations of the Prisma client.",
+      "filePath": "apps/api/prisma/src/generated/prisma/client.d.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/client.js": {
+      "name": "client.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry shim that spreads the package root module into its own exports.",
+      "filePath": "apps/api/prisma/src/generated/prisma/client.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/default.d.ts": {
+      "name": "default.d.ts",
+      "type": "file",
+      "summary": "One-line generated type re-export shim forwarding to the Prisma client index declarations.",
+      "filePath": "apps/api/prisma/src/generated/prisma/default.d.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/default.js": {
+      "name": "default.js",
+      "type": "file",
+      "summary": "Generated Prisma client entry shim spreading the main entry point module into its own exports.",
+      "filePath": "apps/api/prisma/src/generated/prisma/default.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/edge.d.ts": {
+      "name": "edge.d.ts",
+      "type": "file",
+      "summary": "One-line generated type re-export shim forwarding to the edge-runtime Prisma client declarations.",
+      "filePath": "apps/api/prisma/src/generated/prisma/edge.d.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/index-browser.js": {
+      "name": "index-browser.js",
+      "type": "file",
+      "summary": "Generated browser-entry Prisma client exposing model enums and a stub PrismaClient that throws on any access, directing users to Accelerate or driver adapters.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/index-browser.js"
+    },
+    "file:apps/api/prisma/src/generated/prisma/index-browser.js": {
+      "name": "index-browser.js",
+      "type": "file",
+      "summary": "Generated browser-entry Prisma client exposing model enums and a stub PrismaClient that throws on any access, directing users to Accelerate or driver adapters.",
+      "filePath": "apps/api/prisma/src/generated/prisma/index-browser.js"
+    },
+    "config:apps/api/prisma/prisma/src/generated/prisma/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Generated package manifest for the Prisma client bundle declaring Node, edge-light, workerd, and browser entry points plus runtime dependencies.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/package.json"
+    },
+    "config:apps/api/prisma/src/generated/prisma/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Generated package manifest for the Prisma client bundle declaring Node, edge-light, workerd, and browser entry points plus runtime dependencies.",
+      "filePath": "apps/api/prisma/src/generated/prisma/package.json"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm": {
+      "name": "query_compiler_fast_bg.wasm",
+      "type": "file",
+      "summary": "Compiled Prisma query-compiler WebAssembly binary linked by the generated client; opaque binary with no parseable source structure.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm"
+    },
+    "file:apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm": {
+      "name": "query_compiler_fast_bg.wasm",
+      "type": "file",
+      "summary": "Compiled Prisma query-compiler WebAssembly binary linked by the generated client; opaque binary with no parseable source structure.",
+      "filePath": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts": {
+      "name": "client.d.ts",
+      "type": "file",
+      "summary": "Generated TypeScript declarations for the Prisma client runtime: null sentinels, error classes, Decimal, Sql/raw helpers, and extension utility types.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts": {
+      "name": "index-browser.d.ts",
+      "type": "file",
+      "summary": "Browser-subset TypeScript declarations for the Prisma runtime covering null sentinels, Decimal, and enum-guard helpers.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js": {
+      "name": "index-browser.js",
+      "type": "file",
+      "summary": "Minified browser runtime bundle for the Prisma client providing export helpers, enum guards, and edge/browser/Node runtime detection.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js"
+    },
+    "schema:apps/api/prisma/prisma/src/generated/prisma/schema.prisma": {
+      "name": "schema.prisma",
+      "type": "schema",
+      "summary": "Snapshot copy of the Assuvo Prisma schema embedded in a stale generated-client output directory (512 lines), mirroring the canonical schema with a different generator output path.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/schema.prisma"
+    },
+    "schema:apps/api/prisma/schema.prisma": {
+      "name": "schema.prisma",
+      "type": "schema",
+      "summary": "Canonical Assuvo Prisma data model with 14 enums and 23 models covering organizations, users, leads, clients, applications, calls, documents, pricing, webhooks, audit, and knowledge base.",
+      "filePath": "apps/api/prisma/schema.prisma"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs": {
+      "name": "wasm-edge-light-loader.mjs",
+      "type": "file",
+      "summary": "Generated loader re-exporting the query-compiler wasm as a ?module URL for edge-light runtimes.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs"
+    },
+    "file:apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs": {
+      "name": "wasm-worker-loader.mjs",
+      "type": "file",
+      "summary": "Generated loader re-exporting the query-compiler wasm for worker runtimes.",
+      "filePath": "apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs"
+    },
+    "file:apps/api/prisma/seed.ts": {
+      "name": "seed.ts",
+      "type": "file",
+      "summary": "Idempotent database seed creating the Assuvo SaaS platform org with a SUPER_ADMIN plus two demo broker orgs with courtier users, API keys, AUTO pricing rules, and document requirements.",
+      "filePath": "apps/api/prisma/seed.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/runtime/client.d.ts": {
+      "name": "client.d.ts",
+      "type": "file",
+      "summary": "Generated Prisma client runtime type declarations exposing null-type helpers, error classes, Decimal, and raw SQL utilities.",
+      "filePath": "apps/api/prisma/src/generated/prisma/runtime/client.d.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts": {
+      "name": "index-browser.d.ts",
+      "type": "file",
+      "summary": "Generated browser-safe Prisma runtime type declarations for null sentinels, Decimal, and public helpers.",
+      "filePath": "apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts"
+    },
+    "file:apps/api/prisma/src/generated/prisma/runtime/index-browser.js": {
+      "name": "index-browser.js",
+      "type": "file",
+      "summary": "Minified generated Prisma browser runtime shim detecting the host runtime (node, bun, deno, workerd, edge-light).",
+      "filePath": "apps/api/prisma/src/generated/prisma/runtime/index-browser.js"
+    },
+    "schema:apps/api/prisma/src/generated/prisma/schema.prisma": {
+      "name": "schema.prisma",
+      "type": "schema",
+      "summary": "Generated copy of the Assuvo Prisma schema defining users, leads, applications, calls, documents, pricing, and audit models.",
+      "filePath": "apps/api/prisma/src/generated/prisma/schema.prisma"
+    },
+    "file:apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs": {
+      "name": "wasm-edge-light-loader.mjs",
+      "type": "file",
+      "summary": "Generated Prisma loader importing the query-compiler WASM module for edge-light runtimes.",
+      "filePath": "apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs"
+    },
+    "file:apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs": {
+      "name": "wasm-worker-loader.mjs",
+      "type": "file",
+      "summary": "Generated Prisma loader importing the query-compiler WASM bundle for worker runtimes.",
+      "filePath": "apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs"
+    },
+    "file:apps/src/generated/prisma/client.d.ts": {
+      "name": "client.d.ts",
+      "type": "file",
+      "summary": "Empty placeholder stub for the generated Prisma client types at the legacy output path.",
+      "filePath": "apps/src/generated/prisma/client.d.ts"
+    },
+    "file:apps/src/generated/prisma/client.js": {
+      "name": "client.js",
+      "type": "file",
+      "summary": "Generated Prisma client re-export shim forwarding to the package root entry point.",
+      "filePath": "apps/src/generated/prisma/client.js"
+    },
+    "file:apps/src/generated/prisma/default.d.ts": {
+      "name": "default.d.ts",
+      "type": "file",
+      "summary": "Empty placeholder stub for the generated Prisma default browser entry types.",
+      "filePath": "apps/src/generated/prisma/default.d.ts"
+    },
+    "file:apps/src/generated/prisma/default.js": {
+      "name": "default.js",
+      "type": "file",
+      "summary": "Generated Prisma default-entry re-export shim forwarding to the package root.",
+      "filePath": "apps/src/generated/prisma/default.js"
+    },
+    "file:apps/src/generated/prisma/edge.d.ts": {
+      "name": "edge.d.ts",
+      "type": "file",
+      "summary": "Empty placeholder stub for the generated Prisma edge entry types.",
+      "filePath": "apps/src/generated/prisma/edge.d.ts"
+    },
+    "file:apps/src/generated/prisma/index-browser.js": {
+      "name": "index-browser.js",
+      "type": "file",
+      "summary": "Generated Prisma browser client bundle exporting a stub PrismaClient that throws outside Node with Decimal and null helpers.",
+      "filePath": "apps/src/generated/prisma/index-browser.js"
+    },
+    "config:apps/src/generated/prisma/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Generated Prisma client package manifest mapping node, edge, browser, and runtime entry points for version 7.9.1.",
+      "filePath": "apps/src/generated/prisma/package.json"
+    },
+    "file:apps/src/generated/prisma/query_compiler_fast_bg.wasm": {
+      "name": "query_compiler_fast_bg.wasm",
+      "type": "file",
+      "summary": "Compiled Prisma query-compiler WebAssembly binary used by generated client loaders.",
+      "filePath": "apps/src/generated/prisma/query_compiler_fast_bg.wasm"
+    },
+    "file:apps/src/generated/prisma/runtime/client.d.ts": {
+      "name": "client.d.ts",
+      "type": "file",
+      "summary": "Generated Prisma client runtime type declarations exposing null-type helpers, error classes, Decimal, and raw SQL utilities.",
+      "filePath": "apps/src/generated/prisma/runtime/client.d.ts"
+    },
+    "file:apps/src/generated/prisma/runtime/index-browser.d.ts": {
+      "name": "index-browser.d.ts",
+      "type": "file",
+      "summary": "Generated browser-safe Prisma runtime type declarations for null sentinels, Decimal, and public helpers.",
+      "filePath": "apps/src/generated/prisma/runtime/index-browser.d.ts"
+    },
+    "file:apps/src/generated/prisma/runtime/index-browser.js": {
+      "name": "index-browser.js",
+      "type": "file",
+      "summary": "Minified generated Prisma browser runtime shim detecting the host runtime (node, bun, deno, workerd, edge-light).",
+      "filePath": "apps/src/generated/prisma/runtime/index-browser.js"
+    },
+    "schema:apps/src/generated/prisma/schema.prisma": {
+      "name": "schema.prisma",
+      "type": "schema",
+      "summary": "Generated copy of the Assuvo Prisma schema defining users, leads, applications, calls, documents, pricing, and audit models.",
+      "filePath": "apps/src/generated/prisma/schema.prisma"
+    },
+    "file:apps/src/generated/prisma/wasm-edge-light-loader.mjs": {
+      "name": "wasm-edge-light-loader.mjs",
+      "type": "file",
+      "summary": "Generated Prisma loader importing the query-compiler WASM module for edge-light runtimes.",
+      "filePath": "apps/src/generated/prisma/wasm-edge-light-loader.mjs"
+    },
+    "file:apps/src/generated/prisma/wasm-worker-loader.mjs": {
+      "name": "wasm-worker-loader.mjs",
+      "type": "file",
+      "summary": "Generated Prisma loader importing the query-compiler WASM bundle for worker runtimes.",
+      "filePath": "apps/src/generated/prisma/wasm-worker-loader.mjs"
+    },
+    "file:apps/web/eslint.config.mjs": {
+      "name": "eslint.config.mjs",
+      "type": "file",
+      "summary": "ESLint flat config extending Next.js core-web-vitals and TypeScript rules with build-output ignores.",
+      "filePath": "apps/web/eslint.config.mjs"
+    },
+    "file:apps/web/next.config.ts": {
+      "name": "next.config.ts",
+      "type": "file",
+      "summary": "Next.js configuration transpiling monorepo packages and proxying /files requests to the API host for stored documents.",
+      "filePath": "apps/web/next.config.ts"
+    },
+    "file:apps/web/postcss.config.mjs": {
+      "name": "postcss.config.mjs",
+      "type": "file",
+      "summary": "PostCSS configuration enabling the Tailwind CSS v4 plugin for the web app.",
+      "filePath": "apps/web/postcss.config.mjs"
+    },
+    "file:apps/web/src/app/(auth)/layout.tsx": {
+      "name": "layout.tsx",
+      "type": "file",
+      "summary": "Marketing split-screen layout for login and register pages presenting Assuvo AI voice, document, and follow-up features.",
+      "filePath": "apps/web/src/app/(auth)/layout.tsx"
+    },
+    "file:apps/web/src/app/globals.css": {
+      "name": "globals.css",
+      "type": "file",
+      "summary": "Global Tailwind v4 stylesheet defining light/dark oklch theme tokens, sidebar and chart variables, and card utilities.",
+      "filePath": "apps/web/src/app/globals.css"
+    },
+    "file:apps/web/src/app/page.tsx": {
+      "name": "page.tsx",
+      "type": "file",
+      "summary": "Root web route that immediately redirects visitors to /dashboard; no rendered UI.",
+      "filePath": "apps/web/src/app/page.tsx"
+    },
+    "document:docs/superpowers/plans/2026-09-06-per-org-vapi.md": {
+      "name": "2026-09-06-per-org-vapi.md",
+      "type": "document",
+      "summary": "Task-by-task implementation plan giving each organization its own Vapi API key, assistant ID, and caller number, covering Prisma migration, stateless voice provider, broker endpoints, masked platform config, and both UIs.",
+      "filePath": "docs/superpowers/plans/2026-09-06-per-org-vapi.md"
+    },
+    "document:docs/superpowers/specs/2026-09-06-per-org-vapi-design.md": {
+      "name": "2026-09-06-per-org-vapi-design.md",
+      "type": "document",
+      "summary": "Design spec for per-organization Vapi credentials with no platform fallback, defining the data model change, backend and frontend work, and validation and rollout strategy.",
+      "filePath": "docs/superpowers/specs/2026-09-06-per-org-vapi-design.md"
+    },
+    "service:infrastructure/docker-compose.yml": {
+      "name": "docker-compose.yml",
+      "type": "service",
+      "summary": "Local infrastructure stack provisioning Postgres 17 and Redis 7 containers with healthchecks, port mappings, and persistent named volumes.",
+      "filePath": "infrastructure/docker-compose.yml"
+    },
+    "config:packages/config/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Private meta-package manifest for the shared config package, publishing only files for monorepo consumption.",
+      "filePath": "packages/config/package.json"
+    },
+    "config:packages/config/tsconfig.base.json": {
+      "name": "tsconfig.base.json",
+      "type": "config",
+      "summary": "Shared strict TypeScript base configuration targeting ES2022 that all workspace packages extend.",
+      "filePath": "packages/config/tsconfig.base.json"
+    },
+    "config:packages/types/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Package manifest for the @assuvo/types shared domain-types workspace package with build and type entry points.",
+      "filePath": "packages/types/package.json"
+    },
+    "file:packages/types/src/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Shared domain type definitions for auth, organizations, leads, calls, documents, pricing, and webhooks, re-exported to the web app via @/lib/types.",
+      "filePath": "packages/types/src/index.ts"
+    },
+    "config:packages/types/tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "TypeScript project configuration for the types package extending the shared strict base config.",
+      "filePath": "packages/types/tsconfig.json"
+    },
+    "config:packages/ui/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Package manifest for the shared UI utilities workspace package bundling the cn class-name helper.",
+      "filePath": "packages/ui/package.json"
+    },
+    "file:packages/ui/src/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Shared UI utilities package exposing the cn class-name merger built on clsx and tailwind-merge.",
+      "filePath": "packages/ui/src/index.ts"
+    },
+    "config:packages/ui/tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "TypeScript project configuration for the UI package extending the shared strict base config.",
+      "filePath": "packages/ui/tsconfig.json"
+    },
+    "config:packages/validation/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Package manifest for the shared Zod validation workspace package used by auth forms.",
+      "filePath": "packages/validation/package.json"
+    },
+    "file:packages/validation/src/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Shared Zod validation schemas for registration and login forms with inferred input types.",
+      "filePath": "packages/validation/src/index.ts"
+    },
+    "config:packages/validation/tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "TypeScript project configuration for the validation package extending the shared strict base config.",
+      "filePath": "packages/validation/tsconfig.json"
+    }
+  },
+  "totalNodes": 310,
+  "totalEdges": 943
+}

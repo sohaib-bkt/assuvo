@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {"path": "apps/web/src/app/layout.tsx", "language": "typescript", "sizeLines": 28, "fileCategory": "code"},
+    {"path": "apps/web/src/components/providers.tsx", "language": "typescript", "sizeLines": 28, "fileCategory": "code"},
+    {"path": "apps/web/src/components/ui/sonner.tsx", "language": "typescript", "sizeLines": 49, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "apps/web/src/app/layout.tsx": ["apps/web/src/app/globals.css", "apps/web/src/components/providers.tsx"],
+    "apps/web/src/components/providers.tsx": ["apps/web/src/components/ui/sonner.tsx", "apps/web/src/lib/auth-context.tsx"],
+    "apps/web/src/components/ui/sonner.tsx": []
+  }
+}

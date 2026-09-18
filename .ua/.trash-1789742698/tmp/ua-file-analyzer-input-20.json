@@ -1,0 +1,112 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {
+      "path": "apps/web/src/app/page.tsx",
+      "language": "typescript",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-09-06-per-org-vapi.md",
+      "language": "markdown",
+      "sizeLines": 705,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-09-06-per-org-vapi-design.md",
+      "language": "markdown",
+      "sizeLines": 66,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "infrastructure/docker-compose.yml",
+      "language": "yaml",
+      "sizeLines": 35,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "packages/config/package.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/config/tsconfig.base.json",
+      "language": "json",
+      "sizeLines": 16,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/types/package.json",
+      "language": "json",
+      "sizeLines": 21,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/types/src/index.ts",
+      "language": "typescript",
+      "sizeLines": 405,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/types/tsconfig.json",
+      "language": "json",
+      "sizeLines": 17,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/ui/package.json",
+      "language": "json",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/ui/src/index.ts",
+      "language": "typescript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui/tsconfig.json",
+      "language": "json",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/validation/package.json",
+      "language": "json",
+      "sizeLines": 24,
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/validation/src/index.ts",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/validation/tsconfig.json",
+      "language": "json",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "apps/web/src/app/page.tsx": [],
+    "docs/superpowers/plans/2026-09-06-per-org-vapi.md": [],
+    "docs/superpowers/specs/2026-09-06-per-org-vapi-design.md": [],
+    "infrastructure/docker-compose.yml": [],
+    "packages/config/package.json": [],
+    "packages/config/tsconfig.base.json": [],
+    "packages/types/package.json": [],
+    "packages/types/src/index.ts": [],
+    "packages/types/tsconfig.json": [],
+    "packages/ui/package.json": [],
+    "packages/ui/src/index.ts": [],
+    "packages/ui/tsconfig.json": [],
+    "packages/validation/package.json": [],
+    "packages/validation/src/index.ts": [],
+    "packages/validation/tsconfig.json": []
+  }
+}

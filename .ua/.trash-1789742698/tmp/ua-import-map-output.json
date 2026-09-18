@@ -1,0 +1,861 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 284,
+    "filesWithImports": 132,
+    "totalEdges": 434
+  },
+  "failures": [],
+  "importMap": {
+    ".github/workflows/ci.yml": [],
+    ".npmrc": [],
+    ".ua/config.json": [],
+    "AGENTS.md": [],
+    "README.md": [],
+    "apps/api/.env.example": [],
+    "apps/api/Dockerfile": [],
+    "apps/api/backfill-quality.js": [],
+    "apps/api/backfill-quality2.js": [],
+    "apps/api/eslint.config.mjs": [],
+    "apps/api/jest.config.js": [],
+    "apps/api/nest-cli.json": [],
+    "apps/api/package.json": [],
+    "apps/api/prisma.config.ts": [],
+    "apps/api/prisma/migrations/20260818113127_init/migration.sql": [],
+    "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql": [],
+    "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql": [],
+    "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql": [],
+    "apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql": [],
+    "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql": [],
+    "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql": [],
+    "apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql": [],
+    "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql": [],
+    "apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql": [],
+    "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql": [],
+    "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql": [],
+    "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql": [],
+    "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql": [],
+    "apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql": [],
+    "apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql": [],
+    "apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql": [],
+    "apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql": [],
+    "apps/api/prisma/migrations/migration_lock.toml": [],
+    "apps/api/prisma/prisma/src/generated/prisma/client.d.ts": [],
+    "apps/api/prisma/prisma/src/generated/prisma/client.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/default.d.ts": [],
+    "apps/api/prisma/prisma/src/generated/prisma/default.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/edge.d.ts": [],
+    "apps/api/prisma/prisma/src/generated/prisma/edge.js": [
+      "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.js",
+      "apps/api/prisma/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js"
+    ],
+    "apps/api/prisma/prisma/src/generated/prisma/index-browser.js": [
+      "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js"
+    ],
+    "apps/api/prisma/prisma/src/generated/prisma/index.d.ts": [
+      "apps/api/prisma/prisma/src/generated/prisma/runtime/client.js"
+    ],
+    "apps/api/prisma/prisma/src/generated/prisma/index.js": [
+      "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.js",
+      "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "apps/api/prisma/prisma/src/generated/prisma/runtime/client.js"
+    ],
+    "apps/api/prisma/prisma/src/generated/prisma/package.json": [],
+    "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm": [],
+    "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts": [],
+    "apps/api/prisma/prisma/src/generated/prisma/runtime/client.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts": [],
+    "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js": [],
+    "apps/api/prisma/prisma/src/generated/prisma/schema.prisma": [],
+    "apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs": [],
+    "apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs": [],
+    "apps/api/prisma/schema.prisma": [],
+    "apps/api/prisma/seed.ts": [],
+    "apps/api/prisma/src/generated/prisma/client.d.ts": [],
+    "apps/api/prisma/src/generated/prisma/client.js": [],
+    "apps/api/prisma/src/generated/prisma/default.d.ts": [],
+    "apps/api/prisma/src/generated/prisma/default.js": [],
+    "apps/api/prisma/src/generated/prisma/edge.d.ts": [],
+    "apps/api/prisma/src/generated/prisma/edge.js": [
+      "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.js",
+      "apps/api/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js"
+    ],
+    "apps/api/prisma/src/generated/prisma/index-browser.js": [
+      "apps/api/prisma/src/generated/prisma/runtime/index-browser.js"
+    ],
+    "apps/api/prisma/src/generated/prisma/index.d.ts": [
+      "apps/api/prisma/src/generated/prisma/runtime/client.js"
+    ],
+    "apps/api/prisma/src/generated/prisma/index.js": [
+      "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.js",
+      "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "apps/api/prisma/src/generated/prisma/runtime/client.js"
+    ],
+    "apps/api/prisma/src/generated/prisma/package.json": [],
+    "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.js": [],
+    "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm": [],
+    "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js": [],
+    "apps/api/prisma/src/generated/prisma/runtime/client.d.ts": [],
+    "apps/api/prisma/src/generated/prisma/runtime/client.js": [],
+    "apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts": [],
+    "apps/api/prisma/src/generated/prisma/runtime/index-browser.js": [],
+    "apps/api/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js": [],
+    "apps/api/prisma/src/generated/prisma/schema.prisma": [],
+    "apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs": [],
+    "apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs": [],
+    "apps/api/src/analytics/analytics.controller.ts": [
+      "apps/api/src/analytics/analytics.service.ts",
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/analytics/analytics.module.ts": [
+      "apps/api/src/analytics/analytics.controller.ts",
+      "apps/api/src/analytics/analytics.service.ts"
+    ],
+    "apps/api/src/analytics/analytics.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/api-keys/api-key.guard.ts": [
+      "apps/api/src/api-keys/api-keys.service.ts"
+    ],
+    "apps/api/src/api-keys/api-keys.controller.ts": [
+      "apps/api/src/api-keys/api-keys.service.ts",
+      "apps/api/src/api-keys/dto/create-api-key.dto.ts",
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/api-keys/api-keys.module.ts": [
+      "apps/api/src/api-keys/api-key.guard.ts",
+      "apps/api/src/api-keys/api-keys.controller.ts",
+      "apps/api/src/api-keys/api-keys.service.ts"
+    ],
+    "apps/api/src/api-keys/api-keys.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/api-keys/dto/create-api-key.dto.ts": [],
+    "apps/api/src/app.module.ts": [
+      "apps/api/src/analytics/analytics.module.ts",
+      "apps/api/src/api-keys/api-keys.module.ts",
+      "apps/api/src/applications/applications.module.ts",
+      "apps/api/src/auth/auth.module.ts",
+      "apps/api/src/config/env.ts",
+      "apps/api/src/document-requirements/document-requirements.module.ts",
+      "apps/api/src/followups/followups.module.ts",
+      "apps/api/src/health/health.module.ts",
+      "apps/api/src/jobs/jobs.module.ts",
+      "apps/api/src/knowledge/knowledge.module.ts",
+      "apps/api/src/leads/leads.module.ts",
+      "apps/api/src/organizations/organizations.module.ts",
+      "apps/api/src/platform/platform.module.ts",
+      "apps/api/src/pricing/pricing.module.ts",
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/public/applications/public-applications.module.ts",
+      "apps/api/src/public/leads/public-leads.module.ts",
+      "apps/api/src/scoring/scoring.module.ts",
+      "apps/api/src/users/users.module.ts",
+      "apps/api/src/voice/voice.module.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "apps/api/src/webhooks/webhooks.module.ts"
+    ],
+    "apps/api/src/applications/applications.controller.ts": [
+      "apps/api/src/applications/applications.service.ts",
+      "apps/api/src/applications/dto/review-document.dto.ts",
+      "apps/api/src/applications/dto/update-application-status.dto.ts",
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/applications/applications.module.ts": [
+      "apps/api/src/applications/applications.controller.ts",
+      "apps/api/src/applications/applications.service.ts",
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/documents/documents.module.ts",
+      "apps/api/src/notifications/notifications.module.ts",
+      "apps/api/src/payments/payments.module.ts",
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/scoring/scoring.module.ts",
+      "apps/api/src/storage/storage.module.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts"
+    ],
+    "apps/api/src/applications/applications.service.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/documents/document-ocr.processor.ts",
+      "apps/api/src/notifications/notifications.service.ts",
+      "apps/api/src/payments/payments.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/storage/storage.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/applications/dto/review-document.dto.ts": [],
+    "apps/api/src/applications/dto/update-application-status.dto.ts": [],
+    "apps/api/src/audit/audit.module.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/audit/audit.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/auth/auth.controller.ts": [
+      "apps/api/src/auth/auth.service.ts",
+      "apps/api/src/auth/dto/login.dto.ts",
+      "apps/api/src/auth/dto/refresh.dto.ts",
+      "apps/api/src/auth/dto/register.dto.ts",
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/auth/auth.module.ts": [
+      "apps/api/src/api-keys/api-keys.module.ts",
+      "apps/api/src/auth/auth.controller.ts",
+      "apps/api/src/auth/auth.service.ts",
+      "apps/api/src/auth/jwt-expiry.ts",
+      "apps/api/src/auth/strategies/jwt.strategy.ts"
+    ],
+    "apps/api/src/auth/auth.service.spec.ts": [
+      "apps/api/src/api-keys/api-keys.service.ts",
+      "apps/api/src/auth/auth.service.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/auth/auth.service.ts": [
+      "apps/api/src/api-keys/api-keys.service.ts",
+      "apps/api/src/auth/dto/login.dto.ts",
+      "apps/api/src/auth/dto/register.dto.ts",
+      "apps/api/src/auth/jwt-expiry.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/auth/dto/login.dto.ts": [],
+    "apps/api/src/auth/dto/refresh.dto.ts": [],
+    "apps/api/src/auth/dto/register.dto.ts": [],
+    "apps/api/src/auth/jwt-expiry.ts": [],
+    "apps/api/src/auth/strategies/jwt.strategy.ts": [
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/common/decorators/current-org.decorator.ts": [
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/common/decorators/current-user.decorator.ts": [
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/common/decorators/roles.decorator.ts": [],
+    "apps/api/src/common/guards/jwt-auth.guard.ts": [],
+    "apps/api/src/common/guards/roles.guard.ts": [
+      "apps/api/src/common/decorators/roles.decorator.ts",
+      "apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "apps/api/src/common/types/authenticated-user.ts": [],
+    "apps/api/src/config/env.ts": [],
+    "apps/api/src/document-requirements/document-requirements.controller.ts": [
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts",
+      "apps/api/src/document-requirements/document-requirements.service.ts",
+      "apps/api/src/document-requirements/dto/document-requirement.dto.ts"
+    ],
+    "apps/api/src/document-requirements/document-requirements.module.ts": [
+      "apps/api/src/document-requirements/document-requirements.controller.ts",
+      "apps/api/src/document-requirements/document-requirements.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/document-requirements/document-requirements.service.ts": [
+      "apps/api/src/document-requirements/dto/document-requirement.dto.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/document-requirements/dto/document-requirement.dto.ts": [],
+    "apps/api/src/documents/consistency.service.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/documents/document-ocr.processor.ts": [
+      "apps/api/src/documents/document-verification.service.ts"
+    ],
+    "apps/api/src/documents/document-verification.service.ts": [
+      "apps/api/src/documents/consistency.service.ts",
+      "apps/api/src/documents/ocr/ocr.provider.ts",
+      "apps/api/src/documents/ocr/ocr.providers.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/storage/storage.service.ts"
+    ],
+    "apps/api/src/documents/documents.module.ts": [
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/documents/consistency.service.ts",
+      "apps/api/src/documents/document-ocr.processor.ts",
+      "apps/api/src/documents/document-verification.service.ts",
+      "apps/api/src/documents/ocr/ocr.module.ts",
+      "apps/api/src/storage/storage.module.ts"
+    ],
+    "apps/api/src/documents/ocr/ocr.module.ts": [
+      "apps/api/src/documents/ocr/ocr.provider.ts",
+      "apps/api/src/documents/ocr/ocr.providers.ts"
+    ],
+    "apps/api/src/documents/ocr/ocr.provider.ts": [],
+    "apps/api/src/documents/ocr/ocr.providers.ts": [
+      "apps/api/src/documents/ocr/ocr.provider.ts"
+    ],
+    "apps/api/src/followups/follow-up.processor.ts": [
+      "apps/api/src/followups/follow-up.service.ts"
+    ],
+    "apps/api/src/followups/follow-up.service.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/notifications/notifications.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/voice/voice.service.ts"
+    ],
+    "apps/api/src/followups/followups.module.ts": [
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/followups/follow-up.processor.ts",
+      "apps/api/src/followups/follow-up.service.ts",
+      "apps/api/src/notifications/notifications.module.ts",
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/voice/voice.module.ts"
+    ],
+    "apps/api/src/health/health.controller.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/health/health.module.ts": [
+      "apps/api/src/health/health.controller.ts"
+    ],
+    "apps/api/src/jobs/jobs.module.ts": [
+      "apps/api/src/jobs/leads.processor.ts",
+      "apps/api/src/public/leads/public-leads.service.ts",
+      "apps/api/src/voice/voice.module.ts"
+    ],
+    "apps/api/src/jobs/leads.processor.ts": [
+      "apps/api/src/public/leads/public-leads.service.ts",
+      "apps/api/src/voice/voice.service.ts"
+    ],
+    "apps/api/src/knowledge/knowledge-ingestion.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/knowledge/knowledge-query.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/knowledge/knowledge.controller.ts": [
+      "apps/api/src/common/decorators/current-org.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/knowledge/knowledge-ingestion.service.ts",
+      "apps/api/src/knowledge/knowledge-query.service.ts"
+    ],
+    "apps/api/src/knowledge/knowledge.module.ts": [
+      "apps/api/src/knowledge/knowledge-ingestion.service.ts",
+      "apps/api/src/knowledge/knowledge-query.service.ts",
+      "apps/api/src/knowledge/knowledge.controller.ts"
+    ],
+    "apps/api/src/leads/dto/create-lead.dto.ts": [],
+    "apps/api/src/leads/dto/update-lead-status.dto.ts": [],
+    "apps/api/src/leads/leads.controller.ts": [
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts",
+      "apps/api/src/leads/dto/create-lead.dto.ts",
+      "apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "apps/api/src/leads/leads.service.ts"
+    ],
+    "apps/api/src/leads/leads.module.ts": [
+      "apps/api/src/leads/leads.controller.ts",
+      "apps/api/src/leads/leads.service.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts"
+    ],
+    "apps/api/src/leads/leads.service.ts": [
+      "apps/api/src/leads/dto/create-lead.dto.ts",
+      "apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/main.ts": [
+      "apps/api/src/app.module.ts",
+      "apps/api/src/storage/storage.service.ts"
+    ],
+    "apps/api/src/notifications/notifications.module.ts": [
+      "apps/api/src/notifications/notifications.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/notifications/notifications.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/organizations/dto/assistant-config.dto.ts": [],
+    "apps/api/src/organizations/organizations.controller.ts": [
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts",
+      "apps/api/src/organizations/dto/assistant-config.dto.ts",
+      "apps/api/src/organizations/organizations.service.ts",
+      "apps/api/src/platform/dto/organization.dto.ts"
+    ],
+    "apps/api/src/organizations/organizations.module.ts": [
+      "apps/api/src/organizations/organizations.controller.ts",
+      "apps/api/src/organizations/organizations.service.ts"
+    ],
+    "apps/api/src/organizations/organizations.service.ts": [
+      "apps/api/src/organizations/dto/assistant-config.dto.ts",
+      "apps/api/src/platform/dto/organization.dto.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/payments/payments.module.ts": [
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/payments/payments.provider.ts",
+      "apps/api/src/payments/payments.service.ts",
+      "apps/api/src/prisma/prisma.module.ts"
+    ],
+    "apps/api/src/payments/payments.provider.ts": [],
+    "apps/api/src/payments/payments.service.ts": [
+      "apps/api/src/payments/payments.provider.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/platform/dto/organization.dto.ts": [],
+    "apps/api/src/platform/platform.controller.ts": [
+      "apps/api/src/common/decorators/roles.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/guards/roles.guard.ts",
+      "apps/api/src/platform/dto/organization.dto.ts",
+      "apps/api/src/platform/platform.service.ts"
+    ],
+    "apps/api/src/platform/platform.module.ts": [
+      "apps/api/src/api-keys/api-keys.module.ts",
+      "apps/api/src/platform/platform.controller.ts",
+      "apps/api/src/platform/platform.service.ts"
+    ],
+    "apps/api/src/platform/platform.service.ts": [
+      "apps/api/src/api-keys/api-keys.service.ts",
+      "apps/api/src/platform/dto/organization.dto.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/pricing/dto/pricing-rule.dto.ts": [],
+    "apps/api/src/pricing/pricing.controller.ts": [
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts",
+      "apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "apps/api/src/pricing/pricing.service.ts"
+    ],
+    "apps/api/src/pricing/pricing.module.ts": [
+      "apps/api/src/pricing/pricing.controller.ts",
+      "apps/api/src/pricing/pricing.service.ts"
+    ],
+    "apps/api/src/pricing/pricing.service.ts": [
+      "apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/prisma/prisma.module.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/prisma/prisma.service.ts": [],
+    "apps/api/src/public/applications/public-applications.controller.ts": [
+      "apps/api/src/applications/applications.service.ts"
+    ],
+    "apps/api/src/public/applications/public-applications.module.ts": [
+      "apps/api/src/applications/applications.module.ts",
+      "apps/api/src/public/applications/public-applications.controller.ts"
+    ],
+    "apps/api/src/public/leads/decorators/current-api-key.decorator.ts": [
+      "apps/api/src/api-keys/api-key.guard.ts"
+    ],
+    "apps/api/src/public/leads/dto/intake-lead.dto.ts": [],
+    "apps/api/src/public/leads/public-leads.controller.ts": [
+      "apps/api/src/api-keys/api-key.guard.ts",
+      "apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+      "apps/api/src/public/leads/dto/intake-lead.dto.ts",
+      "apps/api/src/public/leads/public-leads.service.ts"
+    ],
+    "apps/api/src/public/leads/public-leads.module.ts": [
+      "apps/api/src/api-keys/api-keys.module.ts",
+      "apps/api/src/public/leads/public-leads.controller.ts",
+      "apps/api/src/public/leads/public-leads.service.ts"
+    ],
+    "apps/api/src/public/leads/public-leads.service.spec.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/public/leads/dto/intake-lead.dto.ts",
+      "apps/api/src/public/leads/public-leads.service.ts"
+    ],
+    "apps/api/src/public/leads/public-leads.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/public/leads/dto/intake-lead.dto.ts"
+    ],
+    "apps/api/src/scoring/call-quality.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/scoring/call-summary.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/scoring/lead-score.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/scoring/scoring.module.ts": [
+      "apps/api/src/scoring/call-quality.service.ts",
+      "apps/api/src/scoring/call-summary.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts"
+    ],
+    "apps/api/src/storage/storage.module.ts": [
+      "apps/api/src/storage/storage.service.ts"
+    ],
+    "apps/api/src/storage/storage.service.ts": [],
+    "apps/api/src/users/users.controller.ts": [
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts",
+      "apps/api/src/users/users.service.ts"
+    ],
+    "apps/api/src/users/users.module.ts": [
+      "apps/api/src/users/users.controller.ts",
+      "apps/api/src/users/users.service.ts"
+    ],
+    "apps/api/src/users/users.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts"
+    ],
+    "apps/api/src/voice/voice.module.ts": [
+      "apps/api/src/scoring/scoring.module.ts",
+      "apps/api/src/voice/voice.provider.ts",
+      "apps/api/src/voice/voice.service.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts"
+    ],
+    "apps/api/src/voice/voice.provider.ts": [],
+    "apps/api/src/voice/voice.service.spec.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/call-quality.service.ts",
+      "apps/api/src/scoring/call-summary.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/voice/voice.provider.ts",
+      "apps/api/src/voice/voice.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/voice/voice.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/scoring/call-quality.service.ts",
+      "apps/api/src/scoring/call-summary.service.ts",
+      "apps/api/src/scoring/lead-score.service.ts",
+      "apps/api/src/voice/voice.provider.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts": [
+      "apps/api/src/webhooks/webhook-events.ts"
+    ],
+    "apps/api/src/webhooks/dto/webhook-lead.dto.ts": [],
+    "apps/api/src/webhooks/outbound-webhook.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/webhook-events.ts"
+    ],
+    "apps/api/src/webhooks/outbound-webhooks.controller.ts": [
+      "apps/api/src/common/decorators/current-user.decorator.ts",
+      "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "apps/api/src/common/types/authenticated-user.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/webhooks/outbound-webhooks.module.ts": [
+      "apps/api/src/prisma/prisma.module.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts",
+      "apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "apps/api/src/webhooks/webhook-delivery.processor.ts"
+    ],
+    "apps/api/src/webhooks/stripe-webhook.controller.ts": [
+      "apps/api/src/audit/audit.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/webhooks/vapi-webhook.guard.ts": [],
+    "apps/api/src/webhooks/webhook-delivery.processor.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/webhooks/outbound-webhook.service.ts"
+    ],
+    "apps/api/src/webhooks/webhook-events.ts": [],
+    "apps/api/src/webhooks/webhooks.controller.ts": [
+      "apps/api/src/api-keys/api-key.guard.ts",
+      "apps/api/src/applications/applications.service.ts",
+      "apps/api/src/knowledge/knowledge-query.service.ts",
+      "apps/api/src/pricing/pricing.service.ts",
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+      "apps/api/src/voice/voice.service.ts",
+      "apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+      "apps/api/src/webhooks/vapi-webhook.guard.ts",
+      "apps/api/src/webhooks/webhooks.service.ts"
+    ],
+    "apps/api/src/webhooks/webhooks.module.ts": [
+      "apps/api/src/api-keys/api-keys.module.ts",
+      "apps/api/src/applications/applications.module.ts",
+      "apps/api/src/audit/audit.module.ts",
+      "apps/api/src/knowledge/knowledge.module.ts",
+      "apps/api/src/pricing/pricing.module.ts",
+      "apps/api/src/public/leads/public-leads.service.ts",
+      "apps/api/src/voice/voice.module.ts",
+      "apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "apps/api/src/webhooks/stripe-webhook.controller.ts",
+      "apps/api/src/webhooks/vapi-webhook.guard.ts",
+      "apps/api/src/webhooks/webhooks.controller.ts",
+      "apps/api/src/webhooks/webhooks.service.ts"
+    ],
+    "apps/api/src/webhooks/webhooks.service.ts": [
+      "apps/api/src/prisma/prisma.service.ts",
+      "apps/api/src/public/leads/public-leads.service.ts",
+      "apps/api/src/webhooks/dto/webhook-lead.dto.ts"
+    ],
+    "apps/api/tsconfig.build.json": [],
+    "apps/api/tsconfig.json": [],
+    "apps/src/generated/prisma/client.d.ts": [],
+    "apps/src/generated/prisma/client.js": [],
+    "apps/src/generated/prisma/default.d.ts": [],
+    "apps/src/generated/prisma/default.js": [],
+    "apps/src/generated/prisma/edge.d.ts": [],
+    "apps/src/generated/prisma/edge.js": [
+      "apps/src/generated/prisma/query_compiler_fast_bg.js",
+      "apps/src/generated/prisma/runtime/wasm-compiler-edge.js"
+    ],
+    "apps/src/generated/prisma/index-browser.js": [
+      "apps/src/generated/prisma/runtime/index-browser.js"
+    ],
+    "apps/src/generated/prisma/index.d.ts": [
+      "apps/src/generated/prisma/runtime/client.js"
+    ],
+    "apps/src/generated/prisma/index.js": [
+      "apps/src/generated/prisma/query_compiler_fast_bg.js",
+      "apps/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "apps/src/generated/prisma/runtime/client.js"
+    ],
+    "apps/src/generated/prisma/package.json": [],
+    "apps/src/generated/prisma/query_compiler_fast_bg.js": [],
+    "apps/src/generated/prisma/query_compiler_fast_bg.wasm": [],
+    "apps/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js": [],
+    "apps/src/generated/prisma/runtime/client.d.ts": [],
+    "apps/src/generated/prisma/runtime/client.js": [],
+    "apps/src/generated/prisma/runtime/index-browser.d.ts": [],
+    "apps/src/generated/prisma/runtime/index-browser.js": [],
+    "apps/src/generated/prisma/runtime/wasm-compiler-edge.js": [],
+    "apps/src/generated/prisma/schema.prisma": [],
+    "apps/src/generated/prisma/wasm-edge-light-loader.mjs": [],
+    "apps/src/generated/prisma/wasm-worker-loader.mjs": [],
+    "apps/web/AGENTS.md": [],
+    "apps/web/CLAUDE.md": [],
+    "apps/web/README.md": [],
+    "apps/web/components.json": [],
+    "apps/web/eslint.config.mjs": [],
+    "apps/web/next.config.ts": [],
+    "apps/web/package.json": [],
+    "apps/web/postcss.config.mjs": [],
+    "apps/web/src/app/(auth)/layout.tsx": [],
+    "apps/web/src/app/(auth)/login/page.tsx": [
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/app/(auth)/register/page.tsx": [
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/app/client/[token]/page.tsx": [
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/api.ts"
+    ],
+    "apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx": [
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/auth-context.tsx",
+      "apps/web/src/lib/types.ts"
+    ],
+    "apps/web/src/app/dashboard/analytics/page.tsx": [
+      "apps/web/src/components/dashboard/analytics-panel.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/app/dashboard/applications/page.tsx": [
+      "apps/web/src/components/dashboard/applications-panel.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/app/dashboard/assistants/page.tsx": [
+      "apps/web/src/components/dashboard/assistants-panel.tsx"
+    ],
+    "apps/web/src/app/dashboard/integrations/page.tsx": [
+      "apps/web/src/components/dashboard/integrations-panel.tsx"
+    ],
+    "apps/web/src/app/dashboard/layout.tsx": [
+      "apps/web/src/components/auth/require-auth.tsx",
+      "apps/web/src/components/dashboard/sidebar.tsx"
+    ],
+    "apps/web/src/app/dashboard/page.tsx": [
+      "apps/web/src/components/dashboard/admin-panel.tsx",
+      "apps/web/src/components/dashboard/leads-table.tsx",
+      "apps/web/src/components/dashboard/page-header.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/auth-context.tsx",
+      "apps/web/src/lib/types.ts"
+    ],
+    "apps/web/src/app/dashboard/pricing/page.tsx": [
+      "apps/web/src/components/dashboard/page-header.tsx",
+      "apps/web/src/components/dashboard/pricing-panel.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/app/globals.css": [],
+    "apps/web/src/app/layout.tsx": [
+      "apps/web/src/app/globals.css",
+      "apps/web/src/components/providers.tsx"
+    ],
+    "apps/web/src/app/page.tsx": [],
+    "apps/web/src/components/auth/require-auth.tsx": [
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/components/dashboard/admin-panel.tsx": [
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts"
+    ],
+    "apps/web/src/components/dashboard/analytics-panel.tsx": [
+      "apps/web/src/components/dashboard/leads-table.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts",
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/dashboard/applications-panel.tsx": [
+      "apps/web/src/components/dashboard/page-header.tsx",
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts",
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/dashboard/assistants-panel.tsx": [
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/components/ui/progress.tsx",
+      "apps/web/src/components/ui/separator.tsx",
+      "apps/web/src/components/ui/tabs.tsx",
+      "apps/web/src/components/ui/textarea.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts",
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/dashboard/integrations-panel.tsx": [
+      "apps/web/src/components/dashboard/page-header.tsx",
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts",
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/dashboard/leads-table.tsx": [
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts",
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/dashboard/page-header.tsx": [],
+    "apps/web/src/components/dashboard/pricing-panel.tsx": [
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts"
+    ],
+    "apps/web/src/components/dashboard/sidebar.tsx": [
+      "apps/web/src/lib/auth-context.tsx",
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/providers.tsx": [
+      "apps/web/src/components/ui/sonner.tsx",
+      "apps/web/src/lib/auth-context.tsx"
+    ],
+    "apps/web/src/components/ui/badge.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/button.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/card.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/input.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/label.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/progress.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/separator.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/skeleton.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/sonner.tsx": [],
+    "apps/web/src/components/ui/tabs.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/components/ui/textarea.tsx": [
+      "apps/web/src/lib/utils.ts"
+    ],
+    "apps/web/src/lib/api.ts": [
+      "apps/web/src/lib/types.ts"
+    ],
+    "apps/web/src/lib/auth-context.tsx": [
+      "apps/web/src/lib/api.ts",
+      "apps/web/src/lib/types.ts"
+    ],
+    "apps/web/src/lib/types.ts": [],
+    "apps/web/src/lib/utils.ts": [],
+    "apps/web/tsconfig.json": [],
+    "docs/api.md": [],
+    "docs/architecture.md": [],
+    "docs/developer-guide.md": [],
+    "docs/superpowers/plans/2026-09-06-per-org-vapi.md": [],
+    "docs/superpowers/specs/2026-09-06-per-org-vapi-design.md": [],
+    "docs/test.md": [],
+    "handoff.md": [],
+    "infrastructure/docker-compose.yml": [],
+    "package.json": [],
+    "packages/config/package.json": [],
+    "packages/config/tsconfig.base.json": [],
+    "packages/types/package.json": [],
+    "packages/types/src/index.ts": [],
+    "packages/types/tsconfig.json": [],
+    "packages/ui/package.json": [],
+    "packages/ui/src/index.ts": [],
+    "packages/ui/tsconfig.json": [],
+    "packages/validation/package.json": [],
+    "packages/validation/src/index.ts": [],
+    "packages/validation/tsconfig.json": [],
+    "pnpm-workspace.yaml": [],
+    "turbo.json": []
+  }
+}

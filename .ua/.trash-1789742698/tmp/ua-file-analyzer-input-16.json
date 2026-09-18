@@ -1,0 +1,15 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {"path": "docs/api.md", "language": "markdown", "sizeLines": 94, "fileCategory": "docs"},
+    {"path": "docs/architecture.md", "language": "markdown", "sizeLines": 72, "fileCategory": "docs"},
+    {"path": "docs/developer-guide.md", "language": "markdown", "sizeLines": 607, "fileCategory": "docs"},
+    {"path": "docs/test.md", "language": "markdown", "sizeLines": 127, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "docs/api.md": [],
+    "docs/architecture.md": [],
+    "docs/developer-guide.md": [],
+    "docs/test.md": []
+  }
+}

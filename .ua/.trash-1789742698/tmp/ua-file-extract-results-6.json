@@ -1,0 +1,1353 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "apps/api/src/documents/consistency.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 163,
+      "nonEmptyLines": 145,
+      "functions": [
+        {
+          "name": "norm",
+          "startLine": 24,
+          "endLine": 30,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "normalizePlate",
+          "startLine": 32,
+          "endLine": 34,
+          "params": [
+            "plate"
+          ]
+        },
+        {
+          "name": "nameTokens",
+          "startLine": 36,
+          "endLine": 38,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConsistencyService",
+          "startLine": 46,
+          "endLine": 163,
+          "methods": [
+            "constructor",
+            "check"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsistencyService",
+          "line": 45,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "norm",
+          "callee": "value\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase()\n    .replace",
+          "lineNumber": 25
+        },
+        {
+          "caller": "norm",
+          "callee": "value\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase",
+          "lineNumber": 25
+        },
+        {
+          "caller": "norm",
+          "callee": "value\n    .normalize('NFD')\n    .replace",
+          "lineNumber": 25
+        },
+        {
+          "caller": "norm",
+          "callee": "value\n    .normalize",
+          "lineNumber": 25
+        },
+        {
+          "caller": "normalizePlate",
+          "callee": "plate.toUpperCase().replace",
+          "lineNumber": 33
+        },
+        {
+          "caller": "normalizePlate",
+          "callee": "plate.toUpperCase",
+          "lineNumber": 33
+        },
+        {
+          "caller": "nameTokens",
+          "callee": "norm(value).split(/[\\s-]+/).filter",
+          "lineNumber": 37
+        },
+        {
+          "caller": "nameTokens",
+          "callee": "norm(value).split",
+          "lineNumber": 37
+        },
+        {
+          "caller": "nameTokens",
+          "callee": "norm",
+          "lineNumber": 37
+        },
+        {
+          "caller": "check",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 55
+        },
+        {
+          "caller": "check",
+          "callee": "application.documents\n      .filter((d) => d.extraction?.fields)\n      .map",
+          "lineNumber": 66
+        },
+        {
+          "caller": "check",
+          "callee": "application.documents\n      .filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "check",
+          "callee": "docs\n      .map((d) => ({ doc: d.documentName, plate: d.fields['immatriculation'] }))\n      .filter",
+          "lineNumber": 80
+        },
+        {
+          "caller": "check",
+          "callee": "docs\n      .map",
+          "lineNumber": 80
+        },
+        {
+          "caller": "check",
+          "callee": "normalizePlate",
+          "lineNumber": 84
+        },
+        {
+          "caller": "check",
+          "callee": "normalizePlate",
+          "lineNumber": 84
+        },
+        {
+          "caller": "check",
+          "callee": "issues.push",
+          "lineNumber": 85
+        },
+        {
+          "caller": "check",
+          "callee": "plates.some",
+          "lineNumber": 93
+        },
+        {
+          "caller": "check",
+          "callee": "normalizePlate",
+          "lineNumber": 93
+        },
+        {
+          "caller": "check",
+          "callee": "normalizePlate",
+          "lineNumber": 93
+        },
+        {
+          "caller": "check",
+          "callee": "issues.push",
+          "lineNumber": 94
+        },
+        {
+          "caller": "check",
+          "callee": "norm",
+          "lineNumber": 103
+        },
+        {
+          "caller": "check",
+          "callee": "norm",
+          "lineNumber": 104
+        },
+        {
+          "caller": "check",
+          "callee": "[...nameTokens(`${leadFirst} ${leadLast}`)].filter",
+          "lineNumber": 106
+        },
+        {
+          "caller": "check",
+          "callee": "nameTokens",
+          "lineNumber": 106
+        },
+        {
+          "caller": "check",
+          "callee": "nameTokens",
+          "lineNumber": 114
+        },
+        {
+          "caller": "check",
+          "callee": "expected.filter",
+          "lineNumber": 115
+        },
+        {
+          "caller": "check",
+          "callee": "tokens.has",
+          "lineNumber": 115
+        },
+        {
+          "caller": "check",
+          "callee": "issues.push",
+          "lineNumber": 117
+        },
+        {
+          "caller": "check",
+          "callee": "titulaire.trim",
+          "lineNumber": 120
+        },
+        {
+          "caller": "check",
+          "callee": "issues.push",
+          "lineNumber": 125
+        },
+        {
+          "caller": "check",
+          "callee": "this.prisma.consistencyCheck.upsert",
+          "lineNumber": 140
+        },
+        {
+          "caller": "check",
+          "callee": "this.audit\n      .log({\n        organizationId: application.organizationId,\n        applicationId,\n        action: AuditAction.CONSISTENCY_CHECKED,\n        entityType: 'Application',\n        entityId: applicationId,\n        metadata: { issueCount: issues.length, checkedCount: report.checkedCount },\n      })\n      .catch",
+          "lineNumber": 146
+        },
+        {
+          "caller": "check",
+          "callee": "this.audit\n      .log",
+          "lineNumber": 146
+        },
+        {
+          "caller": "check",
+          "callee": "this.logger.log",
+          "lineNumber": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/documents/document-ocr.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 21,
+      "classes": [
+        {
+          "name": "DocumentOcrProcessor",
+          "startLine": 14,
+          "endLine": 26,
+          "methods": [
+            "constructor",
+            "process"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "DOCUMENT_OCR_QUEUE",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "DocumentOcrProcessor",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 18
+        },
+        {
+          "caller": "process",
+          "callee": "this.verificationService.verify",
+          "lineNumber": 23
+        },
+        {
+          "caller": "process",
+          "callee": "this.logger.log",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/documents/document-verification.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 247,
+      "nonEmptyLines": 225,
+      "classes": [
+        {
+          "name": "DocumentVerificationService",
+          "startLine": 30,
+          "endLine": 247,
+          "methods": [
+            "constructor",
+            "verify",
+            "securityScan",
+            "advanceDossierAfterVerification",
+            "recordFailure",
+            "readFile"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "AUTO_VALIDATION_THRESHOLD",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "DocumentVerificationService",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "Inject",
+          "lineNumber": 37
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.document.findUnique",
+          "lineNumber": 41
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.document.update",
+          "lineNumber": 50
+        },
+        {
+          "caller": "verify",
+          "callee": "this.readFile",
+          "lineNumber": 56
+        },
+        {
+          "caller": "verify",
+          "callee": "this.recordFailure",
+          "lineNumber": 58
+        },
+        {
+          "caller": "verify",
+          "callee": "this.securityScan",
+          "lineNumber": 61
+        },
+        {
+          "caller": "verify",
+          "callee": "this.recordFailure",
+          "lineNumber": 63
+        },
+        {
+          "caller": "verify",
+          "callee": "this.ocrProvider.analyze",
+          "lineNumber": 69
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.documentExtraction.upsert",
+          "lineNumber": 76
+        },
+        {
+          "caller": "verify",
+          "callee": "reasons.push",
+          "lineNumber": 98
+        },
+        {
+          "caller": "verify",
+          "callee": "reasons.push",
+          "lineNumber": 100
+        },
+        {
+          "caller": "verify",
+          "callee": "reasons.push",
+          "lineNumber": 102
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.documentVerification.upsert",
+          "lineNumber": 105
+        },
+        {
+          "caller": "verify",
+          "callee": "this.prisma.document.update",
+          "lineNumber": 122
+        },
+        {
+          "caller": "verify",
+          "callee": "this.logger.log",
+          "lineNumber": 132
+        },
+        {
+          "caller": "verify",
+          "callee": "this.consistency.check(document.applicationId).catch",
+          "lineNumber": 137
+        },
+        {
+          "caller": "verify",
+          "callee": "this.consistency.check",
+          "lineNumber": 137
+        },
+        {
+          "caller": "verify",
+          "callee": "this.logger.error",
+          "lineNumber": 138
+        },
+        {
+          "caller": "verify",
+          "callee": "this.advanceDossierAfterVerification(document.applicationId).catch",
+          "lineNumber": 145
+        },
+        {
+          "caller": "verify",
+          "callee": "this.advanceDossierAfterVerification",
+          "lineNumber": 145
+        },
+        {
+          "caller": "verify",
+          "callee": "this.logger.error",
+          "lineNumber": 146
+        },
+        {
+          "caller": "verify",
+          "callee": "this.logger.error",
+          "lineNumber": 151
+        },
+        {
+          "caller": "verify",
+          "callee": "this.recordFailure(document.id, \"Erreur pendant l'analyse automatique du document.\").catch",
+          "lineNumber": 154
+        },
+        {
+          "caller": "verify",
+          "callee": "this.recordFailure",
+          "lineNumber": 154
+        },
+        {
+          "caller": "securityScan",
+          "callee": "hasValidMagicBytes",
+          "lineNumber": 162
+        },
+        {
+          "caller": "advanceDossierAfterVerification",
+          "callee": "this.prisma.application.findUnique",
+          "lineNumber": 177
+        },
+        {
+          "caller": "advanceDossierAfterVerification",
+          "callee": "application.documents.some",
+          "lineNumber": 192
+        },
+        {
+          "caller": "advanceDossierAfterVerification",
+          "callee": "application.documents.every",
+          "lineNumber": 193
+        },
+        {
+          "caller": "advanceDossierAfterVerification",
+          "callee": "this.prisma.application.update",
+          "lineNumber": 203
+        },
+        {
+          "caller": "advanceDossierAfterVerification",
+          "callee": "this.logger.log",
+          "lineNumber": 207
+        },
+        {
+          "caller": "recordFailure",
+          "callee": "this.prisma.$transaction",
+          "lineNumber": 214
+        },
+        {
+          "caller": "recordFailure",
+          "callee": "this.prisma.document.update",
+          "lineNumber": 215
+        },
+        {
+          "caller": "recordFailure",
+          "callee": "this.prisma.documentVerification.upsert",
+          "lineNumber": 219
+        },
+        {
+          "caller": "readFile",
+          "callee": "url.replace",
+          "lineNumber": 240
+        },
+        {
+          "caller": "readFile",
+          "callee": "readFile",
+          "lineNumber": 242
+        },
+        {
+          "caller": "readFile",
+          "callee": "this.storage.absolutePath",
+          "lineNumber": 242
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/documents/documents.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 19,
+      "classes": [
+        {
+          "name": "DocumentsModule",
+          "startLine": 20,
+          "endLine": 20,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DocumentsModule",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/documents/ocr/ocr.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "OcrModule",
+          "startLine": 19,
+          "endLine": 19,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OcrModule",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/documents/ocr/ocr.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 72,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "normalizeText",
+          "startLine": 39,
+          "endLine": 47,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "keywordsForRequirement",
+          "startLine": 49,
+          "endLine": 61,
+          "params": [
+            "requirementName"
+          ]
+        },
+        {
+          "name": "scoreKeywords",
+          "startLine": 64,
+          "endLine": 72,
+          "params": [
+            "text",
+            "requirementName"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "OCR_PROVIDER",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "normalizeText",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "keywordsForRequirement",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "scoreKeywords",
+          "line": 64,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalizeText",
+          "callee": "input\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase()\n    .replace(/[^a-z0-9\\s]/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim",
+          "lineNumber": 40
+        },
+        {
+          "caller": "normalizeText",
+          "callee": "input\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase()\n    .replace(/[^a-z0-9\\s]/g, ' ')\n    .replace",
+          "lineNumber": 40
+        },
+        {
+          "caller": "normalizeText",
+          "callee": "input\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase()\n    .replace",
+          "lineNumber": 40
+        },
+        {
+          "caller": "normalizeText",
+          "callee": "input\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase",
+          "lineNumber": 40
+        },
+        {
+          "caller": "normalizeText",
+          "callee": "input\n    .normalize('NFD')\n    .replace",
+          "lineNumber": 40
+        },
+        {
+          "caller": "normalizeText",
+          "callee": "input\n    .normalize",
+          "lineNumber": 40
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "normalizeText",
+          "lineNumber": 53
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "REQUIREMENT_KEYWORDS.find",
+          "lineNumber": 54
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "candidate.match.some",
+          "lineNumber": 55
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "normalized.includes",
+          "lineNumber": 55
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "normalizeText",
+          "lineNumber": 55
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "entry.match.map",
+          "lineNumber": 58
+        },
+        {
+          "caller": "keywordsForRequirement",
+          "callee": "normalizeText",
+          "lineNumber": 58
+        },
+        {
+          "caller": "scoreKeywords",
+          "callee": "keywordsForRequirement",
+          "lineNumber": 65
+        },
+        {
+          "caller": "scoreKeywords",
+          "callee": "normalizeText",
+          "lineNumber": 69
+        },
+        {
+          "caller": "scoreKeywords",
+          "callee": "keywords.filter",
+          "lineNumber": 70
+        },
+        {
+          "caller": "scoreKeywords",
+          "callee": "normalized.includes",
+          "lineNumber": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/documents/ocr/ocr.providers.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 203,
+      "nonEmptyLines": 180,
+      "functions": [
+        {
+          "name": "hasValidMagicBytes",
+          "startLine": 177,
+          "endLine": 196,
+          "params": [
+            "buffer",
+            "mimetype"
+          ]
+        },
+        {
+          "name": "looksLikePdfWithPages",
+          "startLine": 198,
+          "endLine": 203,
+          "params": [
+            "buffer"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MistralOcrProvider",
+          "startLine": 18,
+          "endLine": 111,
+          "methods": [
+            "constructor",
+            "isConfigured",
+            "analyze",
+            "extractFields"
+          ],
+          "properties": [
+            "name"
+          ]
+        },
+        {
+          "name": "HeuristicOcrProvider",
+          "startLine": 119,
+          "endLine": 175,
+          "methods": [
+            "analyze"
+          ],
+          "properties": [
+            "name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MistralOcrProvider",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "HeuristicOcrProvider",
+          "line": 118,
+          "isDefault": false
+        },
+        {
+          "name": "hasValidMagicBytes",
+          "line": 177,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isConfigured",
+          "callee": "Boolean",
+          "lineNumber": 24
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "config.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "analyze",
+          "callee": "this.config.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "analyze",
+          "callee": "input.buffer.toString",
+          "lineNumber": 33
+        },
+        {
+          "caller": "analyze",
+          "callee": "fetch",
+          "lineNumber": 34
+        },
+        {
+          "caller": "analyze",
+          "callee": "JSON.stringify",
+          "lineNumber": 40
+        },
+        {
+          "caller": "analyze",
+          "callee": "response.text",
+          "lineNumber": 48
+        },
+        {
+          "caller": "analyze",
+          "callee": "detail.slice",
+          "lineNumber": 49
+        },
+        {
+          "caller": "analyze",
+          "callee": "response.json",
+          "lineNumber": 52
+        },
+        {
+          "caller": "analyze",
+          "callee": "(payload.pages ?? [])\n      .map((page) => page.markdown ?? '')\n      .join('\\n')\n      .trim",
+          "lineNumber": 55
+        },
+        {
+          "caller": "analyze",
+          "callee": "(payload.pages ?? [])\n      .map((page) => page.markdown ?? '')\n      .join",
+          "lineNumber": 55
+        },
+        {
+          "caller": "analyze",
+          "callee": "(payload.pages ?? [])\n      .map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 62
+        },
+        {
+          "caller": "analyze",
+          "callee": "scoreKeywords",
+          "lineNumber": 72
+        },
+        {
+          "caller": "analyze",
+          "callee": "Math.min",
+          "lineNumber": 73
+        },
+        {
+          "caller": "analyze",
+          "callee": "Math.min",
+          "lineNumber": 74
+        },
+        {
+          "caller": "analyze",
+          "callee": "Math.round",
+          "lineNumber": 74
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 77
+        },
+        {
+          "caller": "analyze",
+          "callee": "text.slice",
+          "lineNumber": 84
+        },
+        {
+          "caller": "analyze",
+          "callee": "this.extractFields",
+          "lineNumber": 85
+        },
+        {
+          "caller": "extractFields",
+          "callee": "normalizeText",
+          "lineNumber": 93
+        },
+        {
+          "caller": "extractFields",
+          "callee": "text.match",
+          "lineNumber": 95
+        },
+        {
+          "caller": "extractFields",
+          "callee": "text.match",
+          "lineNumber": 99
+        },
+        {
+          "caller": "extractFields",
+          "callee": "titulaire[1].trim",
+          "lineNumber": 103
+        },
+        {
+          "caller": "extractFields",
+          "callee": "normalized.match",
+          "lineNumber": 105
+        },
+        {
+          "caller": "analyze",
+          "callee": "hasValidMagicBytes",
+          "lineNumber": 126
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 130
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 136
+        },
+        {
+          "caller": "analyze",
+          "callee": "normalizeText",
+          "lineNumber": 141
+        },
+        {
+          "caller": "analyze",
+          "callee": "normalizeText",
+          "lineNumber": 142
+        },
+        {
+          "caller": "analyze",
+          "callee": "nameNorm.includes",
+          "lineNumber": 144
+        },
+        {
+          "caller": "analyze",
+          "callee": "scoreKeywords",
+          "lineNumber": 144
+        },
+        {
+          "caller": "analyze",
+          "callee": "Math.round",
+          "lineNumber": 146
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 148
+        },
+        {
+          "caller": "analyze",
+          "callee": "looksLikePdfWithPages",
+          "lineNumber": 154
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 157
+        },
+        {
+          "caller": "analyze",
+          "callee": "warnings.push",
+          "lineNumber": 160
+        },
+        {
+          "caller": "analyze",
+          "callee": "Math.min",
+          "lineNumber": 172
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray(0, 5).toString",
+          "lineNumber": 182
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray",
+          "lineNumber": 182
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "mimetype.startsWith",
+          "lineNumber": 184
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray(1, 4).toString",
+          "lineNumber": 185
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray",
+          "lineNumber": 185
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "mimetype.startsWith",
+          "lineNumber": 187
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "mimetype.startsWith",
+          "lineNumber": 190
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray(0, 4).toString",
+          "lineNumber": 191
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray",
+          "lineNumber": 191
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray(0, 2).toString",
+          "lineNumber": 194
+        },
+        {
+          "caller": "hasValidMagicBytes",
+          "callee": "buffer.subarray",
+          "lineNumber": 194
+        },
+        {
+          "caller": "looksLikePdfWithPages",
+          "callee": "buffer.subarray(0, 5).toString",
+          "lineNumber": 199
+        },
+        {
+          "caller": "looksLikePdfWithPages",
+          "callee": "buffer.subarray",
+          "lineNumber": 199
+        },
+        {
+          "caller": "looksLikePdfWithPages",
+          "callee": "/\\/Type\\s*\\/Page[^s]/.test",
+          "lineNumber": 202
+        },
+        {
+          "caller": "looksLikePdfWithPages",
+          "callee": "buffer.toString",
+          "lineNumber": 202
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "bootstrap",
+          "startLine": 9,
+          "endLine": 49,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "bootstrap",
+          "callee": "await NestFactory.create",
+          "lineNumber": 10
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.get",
+          "lineNumber": 13
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.enableCors",
+          "lineNumber": 15
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "config.get",
+          "lineNumber": 16
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.setGlobalPrefix",
+          "lineNumber": 20
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.useStaticAssets",
+          "lineNumber": 25
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.useGlobalPipes",
+          "lineNumber": 27
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "config.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new DocumentBuilder()\n      .setTitle('Assuvo API')\n      .setDescription('AI Insurance Sales & Onboarding Platform')\n      .setVersion('0.1.0')\n      .addBearerAuth()\n      .build",
+          "lineNumber": 36
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new DocumentBuilder()\n      .setTitle('Assuvo API')\n      .setDescription('AI Insurance Sales & Onboarding Platform')\n      .setVersion('0.1.0')\n      .addBearerAuth",
+          "lineNumber": 36
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new DocumentBuilder()\n      .setTitle('Assuvo API')\n      .setDescription('AI Insurance Sales & Onboarding Platform')\n      .setVersion",
+          "lineNumber": 36
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new DocumentBuilder()\n      .setTitle('Assuvo API')\n      .setDescription",
+          "lineNumber": 36
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "new DocumentBuilder()\n      .setTitle",
+          "lineNumber": 36
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "SwaggerModule.createDocument",
+          "lineNumber": 42
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "SwaggerModule.setup",
+          "lineNumber": 43
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "config.get",
+          "lineNumber": 46
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "app.listen",
+          "lineNumber": 47
+        },
+        {
+          "caller": "bootstrap",
+          "callee": "console.log",
+          "lineNumber": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/src/storage/storage.module.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "StorageModule",
+          "startLine": 8,
+          "endLine": 8,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "StorageModule",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "apps/api/src/storage/storage.service.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 44,
+      "classes": [
+        {
+          "name": "StorageService",
+          "startLine": 21,
+          "endLine": 53,
+          "methods": [
+            "constructor",
+            "save",
+            "absolutePath",
+            "uploadRoot",
+            "uploadDir"
+          ],
+          "properties": [
+            "logger"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StorageService",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "save",
+          "callee": "this.uploadDir",
+          "lineNumber": 27
+        },
+        {
+          "caller": "save",
+          "callee": "mkdir",
+          "lineNumber": 28
+        },
+        {
+          "caller": "save",
+          "callee": "extname(originalName).toLowerCase().slice",
+          "lineNumber": 30
+        },
+        {
+          "caller": "save",
+          "callee": "extname(originalName).toLowerCase",
+          "lineNumber": 30
+        },
+        {
+          "caller": "save",
+          "callee": "extname",
+          "lineNumber": 30
+        },
+        {
+          "caller": "save",
+          "callee": "randomUUID",
+          "lineNumber": 31
+        },
+        {
+          "caller": "save",
+          "callee": "writeFile",
+          "lineNumber": 32
+        },
+        {
+          "caller": "save",
+          "callee": "join",
+          "lineNumber": 32
+        },
+        {
+          "caller": "absolutePath",
+          "callee": "join",
+          "lineNumber": 38
+        },
+        {
+          "caller": "absolutePath",
+          "callee": "this.uploadDir",
+          "lineNumber": 38
+        },
+        {
+          "caller": "uploadRoot",
+          "callee": "this.uploadDir",
+          "lineNumber": 43
+        },
+        {
+          "caller": "uploadDir",
+          "callee": "this.config.get",
+          "lineNumber": 47
+        },
+        {
+          "caller": "uploadDir",
+          "callee": "configured.trim",
+          "lineNumber": 48
+        },
+        {
+          "caller": "uploadDir",
+          "callee": "resolve",
+          "lineNumber": 49
+        },
+        {
+          "caller": "uploadDir",
+          "callee": "join",
+          "lineNumber": 51
+        },
+        {
+          "caller": "uploadDir",
+          "callee": "process.cwd",
+          "lineNumber": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

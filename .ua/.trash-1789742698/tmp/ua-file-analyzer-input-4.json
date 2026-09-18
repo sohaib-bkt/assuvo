@@ -1,0 +1,283 @@
+{
+ "projectRoot": "/home/sohaibbkt/dev/assuvo",
+ "batchFiles": [
+  {
+   "path": "apps/api/src/api-keys/api-keys.module.ts",
+   "language": "typescript",
+   "sizeLines": 10,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/api-keys/api-keys.service.ts",
+   "language": "typescript",
+   "sizeLines": 61,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/app.module.ts",
+   "language": "typescript",
+   "sizeLines": 63,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/auth.controller.ts",
+   "language": "typescript",
+   "sizeLines": 45,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/auth.module.ts",
+   "language": "typescript",
+   "sizeLines": 29,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/auth.service.spec.ts",
+   "language": "typescript",
+   "sizeLines": 139,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/auth.service.ts",
+   "language": "typescript",
+   "sizeLines": 190,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/dto/login.dto.ts",
+   "language": "typescript",
+   "sizeLines": 8,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/dto/refresh.dto.ts",
+   "language": "typescript",
+   "sizeLines": 5,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/dto/register.dto.ts",
+   "language": "typescript",
+   "sizeLines": 21,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/jwt-expiry.ts",
+   "language": "typescript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/auth/strategies/jwt.strategy.ts",
+   "language": "typescript",
+   "sizeLines": 31,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/common/decorators/roles.decorator.ts",
+   "language": "typescript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/common/guards/roles.guard.ts",
+   "language": "typescript",
+   "sizeLines": 28,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/config/env.ts",
+   "language": "typescript",
+   "sizeLines": 117,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/health/health.controller.ts",
+   "language": "typescript",
+   "sizeLines": 14,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/health/health.module.ts",
+   "language": "typescript",
+   "sizeLines": 6,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "language": "typescript",
+   "sizeLines": 23,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/organizations/organizations.controller.ts",
+   "language": "typescript",
+   "sizeLines": 58,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/organizations/organizations.module.ts",
+   "language": "typescript",
+   "sizeLines": 8,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/organizations/organizations.service.ts",
+   "language": "typescript",
+   "sizeLines": 193,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/platform/dto/organization.dto.ts",
+   "language": "typescript",
+   "sizeLines": 114,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/platform/platform.controller.ts",
+   "language": "typescript",
+   "sizeLines": 56,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/platform/platform.module.ts",
+   "language": "typescript",
+   "sizeLines": 10,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/platform/platform.service.ts",
+   "language": "typescript",
+   "sizeLines": 245,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/src/public/leads/public-leads.module.ts",
+   "language": "typescript",
+   "sizeLines": 15,
+   "fileCategory": "code"
+  }
+ ],
+ "batchImportData": {
+  "apps/api/src/api-keys/api-keys.module.ts": [
+   "apps/api/src/api-keys/api-key.guard.ts",
+   "apps/api/src/api-keys/api-keys.controller.ts",
+   "apps/api/src/api-keys/api-keys.service.ts"
+  ],
+  "apps/api/src/api-keys/api-keys.service.ts": [
+   "apps/api/src/prisma/prisma.service.ts"
+  ],
+  "apps/api/src/app.module.ts": [
+   "apps/api/src/analytics/analytics.module.ts",
+   "apps/api/src/api-keys/api-keys.module.ts",
+   "apps/api/src/applications/applications.module.ts",
+   "apps/api/src/auth/auth.module.ts",
+   "apps/api/src/config/env.ts",
+   "apps/api/src/document-requirements/document-requirements.module.ts",
+   "apps/api/src/followups/followups.module.ts",
+   "apps/api/src/health/health.module.ts",
+   "apps/api/src/jobs/jobs.module.ts",
+   "apps/api/src/knowledge/knowledge.module.ts",
+   "apps/api/src/leads/leads.module.ts",
+   "apps/api/src/organizations/organizations.module.ts",
+   "apps/api/src/platform/platform.module.ts",
+   "apps/api/src/pricing/pricing.module.ts",
+   "apps/api/src/prisma/prisma.module.ts",
+   "apps/api/src/public/applications/public-applications.module.ts",
+   "apps/api/src/public/leads/public-leads.module.ts",
+   "apps/api/src/scoring/scoring.module.ts",
+   "apps/api/src/users/users.module.ts",
+   "apps/api/src/voice/voice.module.ts",
+   "apps/api/src/webhooks/outbound-webhooks.module.ts",
+   "apps/api/src/webhooks/webhooks.module.ts"
+  ],
+  "apps/api/src/auth/auth.controller.ts": [
+   "apps/api/src/auth/auth.service.ts",
+   "apps/api/src/auth/dto/login.dto.ts",
+   "apps/api/src/auth/dto/refresh.dto.ts",
+   "apps/api/src/auth/dto/register.dto.ts",
+   "apps/api/src/common/decorators/current-user.decorator.ts",
+   "apps/api/src/common/guards/jwt-auth.guard.ts",
+   "apps/api/src/common/types/authenticated-user.ts"
+  ],
+  "apps/api/src/auth/auth.module.ts": [
+   "apps/api/src/api-keys/api-keys.module.ts",
+   "apps/api/src/auth/auth.controller.ts",
+   "apps/api/src/auth/auth.service.ts",
+   "apps/api/src/auth/jwt-expiry.ts",
+   "apps/api/src/auth/strategies/jwt.strategy.ts"
+  ],
+  "apps/api/src/auth/auth.service.spec.ts": [
+   "apps/api/src/api-keys/api-keys.service.ts",
+   "apps/api/src/auth/auth.service.ts",
+   "apps/api/src/prisma/prisma.service.ts"
+  ],
+  "apps/api/src/auth/auth.service.ts": [
+   "apps/api/src/api-keys/api-keys.service.ts",
+   "apps/api/src/auth/dto/login.dto.ts",
+   "apps/api/src/auth/dto/register.dto.ts",
+   "apps/api/src/auth/jwt-expiry.ts",
+   "apps/api/src/prisma/prisma.service.ts"
+  ],
+  "apps/api/src/auth/dto/login.dto.ts": [],
+  "apps/api/src/auth/dto/refresh.dto.ts": [],
+  "apps/api/src/auth/dto/register.dto.ts": [],
+  "apps/api/src/auth/jwt-expiry.ts": [],
+  "apps/api/src/auth/strategies/jwt.strategy.ts": [
+   "apps/api/src/common/types/authenticated-user.ts"
+  ],
+  "apps/api/src/common/decorators/roles.decorator.ts": [],
+  "apps/api/src/common/guards/roles.guard.ts": [
+   "apps/api/src/common/decorators/roles.decorator.ts",
+   "apps/api/src/common/types/authenticated-user.ts"
+  ],
+  "apps/api/src/config/env.ts": [],
+  "apps/api/src/health/health.controller.ts": [
+   "apps/api/src/prisma/prisma.service.ts"
+  ],
+  "apps/api/src/health/health.module.ts": [
+   "apps/api/src/health/health.controller.ts"
+  ],
+  "apps/api/src/organizations/dto/assistant-config.dto.ts": [],
+  "apps/api/src/organizations/organizations.controller.ts": [
+   "apps/api/src/common/decorators/current-user.decorator.ts",
+   "apps/api/src/common/guards/jwt-auth.guard.ts",
+   "apps/api/src/common/types/authenticated-user.ts",
+   "apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "apps/api/src/organizations/organizations.service.ts",
+   "apps/api/src/platform/dto/organization.dto.ts"
+  ],
+  "apps/api/src/organizations/organizations.module.ts": [
+   "apps/api/src/organizations/organizations.controller.ts",
+   "apps/api/src/organizations/organizations.service.ts"
+  ],
+  "apps/api/src/organizations/organizations.service.ts": [
+   "apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "apps/api/src/platform/dto/organization.dto.ts",
+   "apps/api/src/prisma/prisma.service.ts"
+  ],
+  "apps/api/src/platform/dto/organization.dto.ts": [],
+  "apps/api/src/platform/platform.controller.ts": [
+   "apps/api/src/common/decorators/roles.decorator.ts",
+   "apps/api/src/common/guards/jwt-auth.guard.ts",
+   "apps/api/src/common/guards/roles.guard.ts",
+   "apps/api/src/platform/dto/organization.dto.ts",
+   "apps/api/src/platform/platform.service.ts"
+  ],
+  "apps/api/src/platform/platform.module.ts": [
+   "apps/api/src/api-keys/api-keys.module.ts",
+   "apps/api/src/platform/platform.controller.ts",
+   "apps/api/src/platform/platform.service.ts"
+  ],
+  "apps/api/src/platform/platform.service.ts": [
+   "apps/api/src/api-keys/api-keys.service.ts",
+   "apps/api/src/platform/dto/organization.dto.ts",
+   "apps/api/src/prisma/prisma.service.ts"
+  ],
+  "apps/api/src/public/leads/public-leads.module.ts": [
+   "apps/api/src/api-keys/api-keys.module.ts",
+   "apps/api/src/public/leads/public-leads.controller.ts",
+   "apps/api/src/public/leads/public-leads.service.ts"
+  ]
+ }
+}

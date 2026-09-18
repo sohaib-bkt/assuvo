@@ -1,0 +1,1062 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 24,
+  "filesSkipped": [
+    ".npmrc"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 24,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 19
+    }
+  },
+  "results": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "apps/api/backfill-quality.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "backfill",
+          "startLine": 12,
+          "endLine": 32,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "backfill",
+          "callee": "prisma.call.findMany",
+          "lineNumber": 13
+        },
+        {
+          "caller": "backfill",
+          "callee": "console.log",
+          "lineNumber": 22
+        },
+        {
+          "caller": "backfill",
+          "callee": "console.log",
+          "lineNumber": 25
+        },
+        {
+          "caller": "backfill",
+          "callee": "qualityService.analyzeCall",
+          "lineNumber": 26
+        },
+        {
+          "caller": "backfill",
+          "callee": "console.log",
+          "lineNumber": 27
+        },
+        {
+          "caller": "backfill",
+          "callee": "prisma.$disconnect",
+          "lineNumber": 30
+        },
+        {
+          "caller": "backfill",
+          "callee": "console.log",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/backfill-quality2.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "check",
+          "startLine": 8,
+          "endLine": 19,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "check",
+          "callee": "prisma.call.findMany",
+          "lineNumber": 9
+        },
+        {
+          "caller": "check",
+          "callee": "console.log",
+          "lineNumber": 15
+        },
+        {
+          "caller": "check",
+          "callee": "prisma.$disconnect",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 25,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/jest.config.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 13,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 92,
+      "nonEmptyLines": 73,
+      "definitions": [
+        {
+          "name": "Organization",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 14,
+          "endLine": 21
+        },
+        {
+          "name": "User",
+          "kind": "table",
+          "fields": [
+            "id",
+            "email",
+            "passwordHash",
+            "refreshTokenHash",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 24,
+          "endLine": 38
+        },
+        {
+          "name": "Lead",
+          "kind": "table",
+          "fields": [
+            "id",
+            "externalId",
+            "source",
+            "status",
+            "firstName",
+            "lastName",
+            "email",
+            "phone",
+            "metadata",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 41,
+          "endLine": 56
+        },
+        {
+          "name": "Customer",
+          "kind": "table",
+          "fields": [
+            "id",
+            "status",
+            "leadId",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 59,
+          "endLine": 68
+        },
+        {
+          "name": "User_email_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 71,
+          "endLine": 71
+        },
+        {
+          "name": "Lead_organizationId_status_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 74,
+          "endLine": 74
+        },
+        {
+          "name": "Lead_organizationId_externalId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 77,
+          "endLine": 77
+        },
+        {
+          "name": "Customer_leadId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 80,
+          "endLine": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 8
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 36,
+      "nonEmptyLines": 28,
+      "definitions": [
+        {
+          "name": "ApiKey",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "keyHash",
+            "isActive",
+            "lastUsedAt",
+            "organizationId",
+            "createdAt"
+          ],
+          "startLine": 17,
+          "endLine": 27
+        },
+        {
+          "name": "ApiKey_keyHash_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "ApiKey_organizationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 33,
+          "endLine": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 213,
+      "nonEmptyLines": 165,
+      "definitions": [
+        {
+          "name": "Client",
+          "kind": "table",
+          "fields": [
+            "id",
+            "status",
+            "firstName",
+            "lastName",
+            "email",
+            "phone",
+            "leadId",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 51,
+          "endLine": 64
+        },
+        {
+          "name": "Application",
+          "kind": "table",
+          "fields": [
+            "id",
+            "status",
+            "notes",
+            "leadId",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 67,
+          "endLine": 77
+        },
+        {
+          "name": "SecureLink",
+          "kind": "table",
+          "fields": [
+            "id",
+            "token",
+            "expiresAt",
+            "usedAt",
+            "revokedAt",
+            "applicationId",
+            "createdAt"
+          ],
+          "startLine": 80,
+          "endLine": 90
+        },
+        {
+          "name": "Call",
+          "kind": "table",
+          "fields": [
+            "id",
+            "direction",
+            "status",
+            "vapiCallId",
+            "phoneNumber",
+            "transcript",
+            "startedAt",
+            "endedAt",
+            "leadId",
+            "applicationId",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 93,
+          "endLine": 109
+        },
+        {
+          "name": "CallMessage",
+          "kind": "table",
+          "fields": [
+            "id",
+            "role",
+            "content",
+            "callId",
+            "createdAt"
+          ],
+          "startLine": 112,
+          "endLine": 120
+        },
+        {
+          "name": "Document",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "contentType",
+            "url",
+            "status",
+            "applicationId",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 123,
+          "endLine": 135
+        },
+        {
+          "name": "PricingRule",
+          "kind": "table",
+          "fields": [
+            "id",
+            "insuranceType",
+            "priceCents",
+            "currency",
+            "isActive",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 138,
+          "endLine": 149
+        },
+        {
+          "name": "Client_leadId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 152,
+          "endLine": 152
+        },
+        {
+          "name": "Application_leadId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 155,
+          "endLine": 155
+        },
+        {
+          "name": "SecureLink_token_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 158,
+          "endLine": 158
+        },
+        {
+          "name": "SecureLink_applicationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 161,
+          "endLine": 161
+        },
+        {
+          "name": "Call_organizationId_status_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 164,
+          "endLine": 164
+        },
+        {
+          "name": "Call_leadId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 167,
+          "endLine": 167
+        },
+        {
+          "name": "Document_applicationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 170,
+          "endLine": 170
+        },
+        {
+          "name": "PricingRule_organizationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 173,
+          "endLine": 173
+        },
+        {
+          "name": "PricingRule_organizationId_insuranceType_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 176,
+          "endLine": 176
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 16
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 25,
+      "nonEmptyLines": 20,
+      "definitions": [
+        {
+          "name": "DocumentRequirement",
+          "kind": "table",
+          "fields": [
+            "id",
+            "insuranceType",
+            "name",
+            "description",
+            "isActive",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 5,
+          "endLine": 16
+        },
+        {
+          "name": "DocumentRequirement_organizationId_insuranceType_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "DocumentRequirement_organizationId_insuranceType_name_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 22,
+          "endLine": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 33,
+      "nonEmptyLines": 26,
+      "definitions": [
+        {
+          "name": "AuditLog",
+          "kind": "table",
+          "fields": [
+            "id",
+            "action",
+            "entityType",
+            "entityId",
+            "userId",
+            "metadata",
+            "applicationId",
+            "organizationId",
+            "createdAt"
+          ],
+          "startLine": 9,
+          "endLine": 21
+        },
+        {
+          "name": "AuditLog_organizationId_applicationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "name": "AuditLog_entityType_entityId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 27,
+          "endLine": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 47,
+      "nonEmptyLines": 37,
+      "definitions": [
+        {
+          "name": "DocumentExtraction",
+          "kind": "table",
+          "fields": [
+            "id",
+            "provider",
+            "rawText",
+            "fields",
+            "warnings",
+            "documentId",
+            "createdAt"
+          ],
+          "startLine": 11,
+          "endLine": 21
+        },
+        {
+          "name": "DocumentVerification",
+          "kind": "table",
+          "fields": [
+            "id",
+            "status",
+            "confidenceScore",
+            "reasons",
+            "autoValidated",
+            "documentId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 24,
+          "endLine": 35
+        },
+        {
+          "name": "DocumentExtraction_documentId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "DocumentVerification_documentId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 41,
+          "endLine": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 38,
+      "nonEmptyLines": 30,
+      "definitions": [
+        {
+          "name": "ConsistencyCheck",
+          "kind": "table",
+          "fields": [
+            "id",
+            "applicationId",
+            "issues",
+            "checkedCount",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 5,
+          "endLine": 14
+        },
+        {
+          "name": "FollowUpLog",
+          "kind": "table",
+          "fields": [
+            "id",
+            "applicationId",
+            "channel",
+            "stage",
+            "message",
+            "createdAt"
+          ],
+          "startLine": 17,
+          "endLine": 26
+        },
+        {
+          "name": "ConsistencyCheck_applicationId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "FollowUpLog_applicationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 32,
+          "endLine": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 19,
+      "nonEmptyLines": 15,
+      "definitions": [
+        {
+          "name": "LeadScore",
+          "kind": "table",
+          "fields": [
+            "id",
+            "leadId",
+            "score",
+            "factors",
+            "computedAt"
+          ],
+          "startLine": 5,
+          "endLine": 13
+        },
+        {
+          "name": "LeadScore_leadId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 2
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 45,
+      "nonEmptyLines": 37,
+      "definitions": [
+        {
+          "name": "WebhookEndpoint",
+          "kind": "table",
+          "fields": [
+            "id",
+            "url",
+            "secret",
+            "events",
+            "isActive",
+            "organizationId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 5,
+          "endLine": 16
+        },
+        {
+          "name": "WebhookDelivery",
+          "kind": "table",
+          "fields": [
+            "id",
+            "endpointId",
+            "event",
+            "payload",
+            "status",
+            "attempts",
+            "responseStatus",
+            "error",
+            "deliveredAt",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 19,
+          "endLine": 33
+        },
+        {
+          "name": "WebhookEndpoint_organizationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "WebhookDelivery_endpointId_createdAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 39,
+          "endLine": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 22,
+      "nonEmptyLines": 18,
+      "definitions": [
+        {
+          "name": "CallQuality",
+          "kind": "table",
+          "fields": [
+            "id",
+            "callId",
+            "score",
+            "sentiment",
+            "criteria",
+            "needsReview",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 2,
+          "endLine": 13
+        },
+        {
+          "name": "CallQuality_callId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "CallQuality_needsReview_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 49,
+      "nonEmptyLines": 40,
+      "definitions": [
+        {
+          "name": "KnowledgeDoc",
+          "kind": "table",
+          "fields": [
+            "id",
+            "organizationId",
+            "name",
+            "sourceType",
+            "sourceUrl",
+            "mimeType",
+            "sizeBytes",
+            "status",
+            "error",
+            "chunkCount",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 2,
+          "endLine": 17
+        },
+        {
+          "name": "KnowledgeChunk",
+          "kind": "table",
+          "fields": [
+            "id",
+            "docId",
+            "organizationId",
+            "content",
+            "pineconeId",
+            "metadata",
+            "chunkIndex",
+            "createdAt"
+          ],
+          "startLine": 20,
+          "endLine": 31
+        },
+        {
+          "name": "KnowledgeDoc_organizationId_status_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "KnowledgeChunk_pineconeId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "KnowledgeChunk_organizationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 40,
+          "endLine": 40
+        },
+        {
+          "name": "KnowledgeChunk_docId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 43,
+          "endLine": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 6
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    }
+  ]
+}

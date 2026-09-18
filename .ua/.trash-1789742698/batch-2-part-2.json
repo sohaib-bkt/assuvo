@@ -1,0 +1,979 @@
+{
+  "nodes": [
+    {
+      "id": "file:apps/api/src/leads/dto/create-lead.dto.ts",
+      "type": "file",
+      "name": "create-lead.dto.ts",
+      "filePath": "apps/api/src/leads/dto/create-lead.dto.ts",
+      "summary": "Validation DTO for broker-created leads with contact identity and source fields.",
+      "tags": [
+        "validation",
+        "dto",
+        "type-definition",
+        "leads",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/leads/dto/create-lead.dto.ts:CreateLeadDto",
+      "type": "class",
+      "name": "CreateLeadDto",
+      "filePath": "apps/api/src/leads/dto/create-lead.dto.ts",
+      "lineRange": [
+        9,
+        33
+      ],
+      "summary": "DTO validating broker-created lead payloads.",
+      "tags": [
+        "dto",
+        "validation",
+        "leads"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "type": "file",
+      "name": "update-lead-status.dto.ts",
+      "filePath": "apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "summary": "Validation DTO carrying the new status for a lead status transition.",
+      "tags": [
+        "validation",
+        "dto",
+        "type-definition",
+        "leads",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/leads/dto/update-lead-status.dto.ts:UpdateLeadStatusDto",
+      "type": "class",
+      "name": "UpdateLeadStatusDto",
+      "filePath": "apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "lineRange": [
+        4,
+        7
+      ],
+      "summary": "DTO validating lead status transitions.",
+      "tags": [
+        "dto",
+        "validation",
+        "leads"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/leads/leads.controller.ts",
+      "type": "file",
+      "name": "leads.controller.ts",
+      "filePath": "apps/api/src/leads/leads.controller.ts",
+      "summary": "Broker lead endpoints for creation, listing, detail and status updates.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "leads",
+        "crud",
+        "jwt-auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/leads/leads.controller.ts:LeadsController",
+      "type": "class",
+      "name": "LeadsController",
+      "filePath": "apps/api/src/leads/leads.controller.ts",
+      "lineRange": [
+        14,
+        43
+      ],
+      "summary": "REST controller for lead creation, retrieval and status updates.",
+      "tags": [
+        "controller",
+        "api-handler",
+        "leads"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/leads/leads.module.ts",
+      "type": "file",
+      "name": "leads.module.ts",
+      "filePath": "apps/api/src/leads/leads.module.ts",
+      "summary": "NestJS module wiring the leads controller and service with outbound webhook integration.",
+      "tags": [
+        "module",
+        "dependency-injection",
+        "leads",
+        "wiring",
+        "nestjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/leads/leads.module.ts:LeadsModule",
+      "type": "class",
+      "name": "LeadsModule",
+      "filePath": "apps/api/src/leads/leads.module.ts",
+      "lineRange": [
+        12,
+        12
+      ],
+      "summary": "NestJS module composing the leads controller and service with webhook integration.",
+      "tags": [
+        "module",
+        "dependency-injection",
+        "leads"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/leads/leads.service.ts",
+      "type": "file",
+      "name": "leads.service.ts",
+      "filePath": "apps/api/src/leads/leads.service.ts",
+      "summary": "Lead persistence with org scoping plus lead-created webhook emission via OutboundWebhookService.",
+      "tags": [
+        "service",
+        "leads",
+        "prisma",
+        "webhooks",
+        "crud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:apps/api/src/leads/leads.service.ts:LeadsService",
+      "type": "class",
+      "name": "LeadsService",
+      "filePath": "apps/api/src/leads/leads.service.ts",
+      "lineRange": [
+        9,
+        56
+      ],
+      "summary": "Service persisting leads and emitting lead-created webhook events.",
+      "tags": [
+        "service",
+        "leads",
+        "webhooks"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "type": "file",
+      "name": "pricing-rule.dto.ts",
+      "filePath": "apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "summary": "Upsert and status validation DTOs for per-insurance-type pricing rules.",
+      "tags": [
+        "validation",
+        "dto",
+        "type-definition",
+        "pricing",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/pricing/dto/pricing-rule.dto.ts:UpsertPricingRuleDto",
+      "type": "class",
+      "name": "UpsertPricingRuleDto",
+      "filePath": "apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "lineRange": [
+        3,
+        12
+      ],
+      "summary": "DTO validating pricing rule upserts per insurance type.",
+      "tags": [
+        "dto",
+        "validation",
+        "pricing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/pricing/dto/pricing-rule.dto.ts:UpdatePricingRuleStatusDto",
+      "type": "class",
+      "name": "UpdatePricingRuleStatusDto",
+      "filePath": "apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "lineRange": [
+        14,
+        17
+      ],
+      "summary": "DTO validating pricing rule activation toggles.",
+      "tags": [
+        "dto",
+        "validation",
+        "pricing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/pricing/pricing.controller.ts",
+      "type": "file",
+      "name": "pricing.controller.ts",
+      "filePath": "apps/api/src/pricing/pricing.controller.ts",
+      "summary": "Pricing endpoints for listing rules, quoting, upserting and toggling rule activation.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "pricing",
+        "crud",
+        "jwt-auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/pricing/pricing.controller.ts:PricingController",
+      "type": "class",
+      "name": "PricingController",
+      "filePath": "apps/api/src/pricing/pricing.controller.ts",
+      "lineRange": [
+        12,
+        41
+      ],
+      "summary": "REST controller for pricing rules, quotes and activation.",
+      "tags": [
+        "controller",
+        "api-handler",
+        "pricing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/pricing/pricing.module.ts",
+      "type": "file",
+      "name": "pricing.module.ts",
+      "filePath": "apps/api/src/pricing/pricing.module.ts",
+      "summary": "NestJS module wiring the pricing controller and service.",
+      "tags": [
+        "module",
+        "dependency-injection",
+        "pricing",
+        "wiring",
+        "nestjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/pricing/pricing.module.ts:PricingModule",
+      "type": "class",
+      "name": "PricingModule",
+      "filePath": "apps/api/src/pricing/pricing.module.ts",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "NestJS module composing the pricing controller and service.",
+      "tags": [
+        "module",
+        "dependency-injection",
+        "pricing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/pricing/pricing.service.ts",
+      "type": "file",
+      "name": "pricing.service.ts",
+      "filePath": "apps/api/src/pricing/pricing.service.ts",
+      "summary": "Pricing rule persistence with insurance-type normalization and cents-to-quote formatting.",
+      "tags": [
+        "service",
+        "pricing",
+        "prisma",
+        "crud",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:apps/api/src/pricing/pricing.service.ts:PricingService",
+      "type": "class",
+      "name": "PricingService",
+      "filePath": "apps/api/src/pricing/pricing.service.ts",
+      "lineRange": [
+        13,
+        71
+      ],
+      "summary": "Service managing pricing rules with type normalization and quote formatting.",
+      "tags": [
+        "service",
+        "pricing",
+        "crud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:apps/api/src/users/users.controller.ts",
+      "type": "file",
+      "name": "users.controller.ts",
+      "filePath": "apps/api/src/users/users.controller.ts",
+      "summary": "Current-user profile endpoint resolving the caller via UsersService.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "users",
+        "jwt-auth",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/users/users.controller.ts:UsersController",
+      "type": "class",
+      "name": "UsersController",
+      "filePath": "apps/api/src/users/users.controller.ts",
+      "lineRange": [
+        11,
+        18
+      ],
+      "summary": "REST controller exposing the current-user profile endpoint.",
+      "tags": [
+        "controller",
+        "api-handler",
+        "users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/users/users.module.ts",
+      "type": "file",
+      "name": "users.module.ts",
+      "filePath": "apps/api/src/users/users.module.ts",
+      "summary": "NestJS module wiring the users controller and service.",
+      "tags": [
+        "module",
+        "dependency-injection",
+        "users",
+        "wiring",
+        "nestjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/users/users.module.ts:UsersModule",
+      "type": "class",
+      "name": "UsersModule",
+      "filePath": "apps/api/src/users/users.module.ts",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "NestJS module composing the users controller and service.",
+      "tags": [
+        "module",
+        "dependency-injection",
+        "users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/users/users.service.ts",
+      "type": "file",
+      "name": "users.service.ts",
+      "filePath": "apps/api/src/users/users.service.ts",
+      "summary": "User lookup by id via Prisma with related organization data.",
+      "tags": [
+        "service",
+        "users",
+        "prisma",
+        "profile",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/users/users.service.ts:UsersService",
+      "type": "class",
+      "name": "UsersService",
+      "filePath": "apps/api/src/users/users.service.ts",
+      "lineRange": [
+        5,
+        30
+      ],
+      "summary": "Service resolving user profiles by id.",
+      "tags": [
+        "service",
+        "users",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "type": "file",
+      "name": "webhook-endpoint.dto.ts",
+      "filePath": "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "summary": "Create and update validation DTOs for outbound webhook endpoints with event subscriptions.",
+      "tags": [
+        "validation",
+        "dto",
+        "type-definition",
+        "webhooks",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts:CreateWebhookEndpointDto",
+      "type": "class",
+      "name": "CreateWebhookEndpointDto",
+      "filePath": "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "lineRange": [
+        13,
+        23
+      ],
+      "summary": "DTO validating outbound webhook endpoint creation with event subscriptions.",
+      "tags": [
+        "dto",
+        "validation",
+        "webhooks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts:UpdateWebhookEndpointDto",
+      "type": "class",
+      "name": "UpdateWebhookEndpointDto",
+      "filePath": "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "lineRange": [
+        25,
+        41
+      ],
+      "summary": "DTO validating outbound webhook endpoint updates.",
+      "tags": [
+        "dto",
+        "validation",
+        "webhooks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "type": "file",
+      "name": "outbound-webhooks.controller.ts",
+      "filePath": "apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "summary": "Outbound webhook management: endpoint CRUD, delivery history and replay with secret masking and ownership checks.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "webhooks",
+        "crud",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:apps/api/src/webhooks/outbound-webhooks.controller.ts:OutboundWebhooksController",
+      "type": "class",
+      "name": "OutboundWebhooksController",
+      "filePath": "apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "lineRange": [
+        23,
+        133
+      ],
+      "summary": "REST controller managing webhook endpoints, deliveries and replay with ownership checks.",
+      "tags": [
+        "controller",
+        "api-handler",
+        "webhooks"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:apps/api/src/webhooks/webhook-events.ts",
+      "type": "file",
+      "name": "webhook-events.ts",
+      "filePath": "apps/api/src/webhooks/webhook-events.ts",
+      "summary": "Canonical outbound webhook event names and human-readable labels shared by DTOs and delivery services.",
+      "tags": [
+        "constants",
+        "webhooks",
+        "event-handler",
+        "type-definition",
+        "shared"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:apps/api/src/leads/dto/create-lead.dto.ts",
+      "target": "class:apps/api/src/leads/dto/create-lead.dto.ts:CreateLeadDto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/leads/dto/create-lead.dto.ts",
+      "target": "class:apps/api/src/leads/dto/create-lead.dto.ts:CreateLeadDto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "target": "class:apps/api/src/leads/dto/update-lead-status.dto.ts:UpdateLeadStatusDto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "target": "class:apps/api/src/leads/dto/update-lead-status.dto.ts:UpdateLeadStatusDto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "file:apps/api/src/common/types/authenticated-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "file:apps/api/src/leads/dto/create-lead.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "file:apps/api/src/leads/leads.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "class:apps/api/src/leads/leads.controller.ts:LeadsController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.controller.ts",
+      "target": "class:apps/api/src/leads/leads.controller.ts:LeadsController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.module.ts",
+      "target": "file:apps/api/src/leads/leads.controller.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.module.ts",
+      "target": "file:apps/api/src/leads/leads.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.module.ts",
+      "target": "file:apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.module.ts",
+      "target": "class:apps/api/src/leads/leads.module.ts:LeadsModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.module.ts",
+      "target": "class:apps/api/src/leads/leads.module.ts:LeadsModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.service.ts",
+      "target": "file:apps/api/src/leads/dto/create-lead.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.service.ts",
+      "target": "file:apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.service.ts",
+      "target": "file:apps/api/src/webhooks/outbound-webhook.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.service.ts",
+      "target": "class:apps/api/src/leads/leads.service.ts:LeadsService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/leads/leads.service.ts",
+      "target": "class:apps/api/src/leads/leads.service.ts:LeadsService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "target": "class:apps/api/src/pricing/dto/pricing-rule.dto.ts:UpsertPricingRuleDto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "target": "class:apps/api/src/pricing/dto/pricing-rule.dto.ts:UpsertPricingRuleDto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "target": "class:apps/api/src/pricing/dto/pricing-rule.dto.ts:UpdatePricingRuleStatusDto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "target": "class:apps/api/src/pricing/dto/pricing-rule.dto.ts:UpdatePricingRuleStatusDto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "file:apps/api/src/common/types/authenticated-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "file:apps/api/src/pricing/pricing.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "class:apps/api/src/pricing/pricing.controller.ts:PricingController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.controller.ts",
+      "target": "class:apps/api/src/pricing/pricing.controller.ts:PricingController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.module.ts",
+      "target": "file:apps/api/src/pricing/pricing.controller.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.module.ts",
+      "target": "file:apps/api/src/pricing/pricing.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.module.ts",
+      "target": "class:apps/api/src/pricing/pricing.module.ts:PricingModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.module.ts",
+      "target": "class:apps/api/src/pricing/pricing.module.ts:PricingModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.service.ts",
+      "target": "file:apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.service.ts",
+      "target": "class:apps/api/src/pricing/pricing.service.ts:PricingService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/pricing/pricing.service.ts",
+      "target": "class:apps/api/src/pricing/pricing.service.ts:PricingService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/users/users.controller.ts",
+      "target": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.controller.ts",
+      "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.controller.ts",
+      "target": "file:apps/api/src/common/types/authenticated-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.controller.ts",
+      "target": "file:apps/api/src/users/users.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.controller.ts",
+      "target": "class:apps/api/src/users/users.controller.ts:UsersController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/users/users.controller.ts",
+      "target": "class:apps/api/src/users/users.controller.ts:UsersController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/users/users.module.ts",
+      "target": "file:apps/api/src/users/users.controller.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.module.ts",
+      "target": "file:apps/api/src/users/users.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.module.ts",
+      "target": "class:apps/api/src/users/users.module.ts:UsersModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/users/users.module.ts",
+      "target": "class:apps/api/src/users/users.module.ts:UsersModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/users/users.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/users/users.service.ts",
+      "target": "class:apps/api/src/users/users.service.ts:UsersService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/users/users.service.ts",
+      "target": "class:apps/api/src/users/users.service.ts:UsersService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "target": "file:apps/api/src/webhooks/webhook-events.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "target": "class:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts:CreateWebhookEndpointDto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "target": "class:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts:CreateWebhookEndpointDto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "target": "class:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts:UpdateWebhookEndpointDto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "target": "class:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts:UpdateWebhookEndpointDto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "file:apps/api/src/common/types/authenticated-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "file:apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "file:apps/api/src/webhooks/outbound-webhook.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "class:apps/api/src/webhooks/outbound-webhooks.controller.ts:OutboundWebhooksController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "target": "class:apps/api/src/webhooks/outbound-webhooks.controller.ts:OutboundWebhooksController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

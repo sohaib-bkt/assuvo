@@ -1,0 +1,1094 @@
+{
+  "nodes": [
+    {
+      "id": "file:apps/api/src/applications/applications.module.ts",
+      "type": "file",
+      "name": "applications.module.ts",
+      "filePath": "apps/api/src/applications/applications.module.ts",
+      "summary": "NestJS module wiring the broker application lifecycle: controller, service, audit, documents, notifications, payments, scoring, and storage.",
+      "tags": [
+        "nestjs-module",
+        "application-lifecycle",
+        "dependency-wiring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/applications/applications.module.ts:ApplicationsModule",
+      "type": "class",
+      "name": "ApplicationsModule",
+      "filePath": "apps/api/src/applications/applications.module.ts",
+      "lineRange": [
+        28,
+        28
+      ],
+      "summary": "Module declaration composing the applications feature and its cross-cutting dependencies.",
+      "tags": [
+        "nestjs-module",
+        "application-lifecycle",
+        "composition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/applications/applications.service.ts",
+      "type": "file",
+      "name": "applications.service.ts",
+      "filePath": "apps/api/src/applications/applications.service.ts",
+      "summary": "Core dossier service managing secure client links, token-gated dossier access, document status, status transitions, payments, and contract delivery across the application lifecycle.",
+      "tags": [
+        "service",
+        "dossier-management",
+        "secure-links",
+        "status-workflow",
+        "payments"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:apps/api/src/applications/applications.service.ts:isPaymentStageBlocked",
+      "type": "function",
+      "name": "isPaymentStageBlocked",
+      "filePath": "apps/api/src/applications/applications.service.ts",
+      "lineRange": [
+        113,
+        128
+      ],
+      "summary": "Guards payment-stage transitions so applications cannot skip or regress past payment steps.",
+      "tags": [
+        "validation",
+        "status-workflow",
+        "payments"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:apps/api/src/applications/applications.service.ts:isStatusTransitionAllowed",
+      "type": "function",
+      "name": "isStatusTransitionAllowed",
+      "filePath": "apps/api/src/applications/applications.service.ts",
+      "lineRange": [
+        130,
+        147
+      ],
+      "summary": "Validates application status transitions using ordered comparison, payment guards, and reopen rules.",
+      "tags": [
+        "validation",
+        "status-workflow",
+        "state-machine"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/applications/applications.service.ts:ApplicationsService",
+      "type": "class",
+      "name": "ApplicationsService",
+      "filePath": "apps/api/src/applications/applications.service.ts",
+      "lineRange": [
+        211,
+        922
+      ],
+      "summary": "Central application service issuing secure links, building dossiers, reviewing documents, handling payments, and auditing every state change.",
+      "tags": [
+        "service",
+        "dossier-management",
+        "secure-links",
+        "status-workflow",
+        "audit-logging"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:apps/api/src/audit/audit.module.ts",
+      "type": "file",
+      "name": "audit.module.ts",
+      "filePath": "apps/api/src/audit/audit.module.ts",
+      "summary": "NestJS module exposing the audit logging service backed by Prisma.",
+      "tags": [
+        "nestjs-module",
+        "audit-logging",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/audit/audit.module.ts:AuditModule",
+      "type": "class",
+      "name": "AuditModule",
+      "filePath": "apps/api/src/audit/audit.module.ts",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "Module declaration providing and exporting the audit service.",
+      "tags": [
+        "nestjs-module",
+        "audit-logging",
+        "composition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/audit/audit.service.ts",
+      "type": "file",
+      "name": "audit.service.ts",
+      "filePath": "apps/api/src/audit/audit.service.ts",
+      "summary": "Append-only audit log writer with per-application history reads that fails open-safe on write errors.",
+      "tags": [
+        "service",
+        "audit-logging",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/audit/audit.service.ts:AuditService",
+      "type": "class",
+      "name": "AuditService",
+      "filePath": "apps/api/src/audit/audit.service.ts",
+      "lineRange": [
+        21,
+        50
+      ],
+      "summary": "Persists audit events for applications and lists history for organization review.",
+      "tags": [
+        "service",
+        "audit-logging",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/followups/follow-up.processor.ts",
+      "type": "file",
+      "name": "follow-up.processor.ts",
+      "filePath": "apps/api/src/followups/follow-up.processor.ts",
+      "summary": "BullMQ processor plus scheduler that periodically triggers staged application follow-up scans.",
+      "tags": [
+        "queue-processor",
+        "scheduling",
+        "follow-up",
+        "bullmq"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScanProcessor",
+      "type": "class",
+      "name": "FollowUpScanProcessor",
+      "filePath": "apps/api/src/followups/follow-up.processor.ts",
+      "lineRange": [
+        11,
+        21
+      ],
+      "summary": "Queue worker delegating each scheduled job to the follow-up scan routine.",
+      "tags": [
+        "queue-processor",
+        "follow-up",
+        "bullmq"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScheduler",
+      "type": "class",
+      "name": "FollowUpScheduler",
+      "filePath": "apps/api/src/followups/follow-up.processor.ts",
+      "lineRange": [
+        25,
+        39
+      ],
+      "summary": "Registers the recurring follow-up scan job scheduler on module init.",
+      "tags": [
+        "scheduling",
+        "follow-up",
+        "bullmq"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/followups/follow-up.service.ts",
+      "type": "file",
+      "name": "follow-up.service.ts",
+      "filePath": "apps/api/src/followups/follow-up.service.ts",
+      "summary": "Staged follow-up engine that nudges stale applications via voice calls or reminders, records follow-up logs, and refreshes lead scores.",
+      "tags": [
+        "service",
+        "follow-up",
+        "reminders",
+        "voice-calls",
+        "lead-scoring"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "type": "class",
+      "name": "FollowUpService",
+      "filePath": "apps/api/src/followups/follow-up.service.ts",
+      "lineRange": [
+        26,
+        160
+      ],
+      "summary": "Scans stale applications against follow-up stages and dispatches voice or message nudges with audit and rescoring side effects.",
+      "tags": [
+        "service",
+        "follow-up",
+        "reminders",
+        "voice-calls",
+        "audit-logging"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:apps/api/src/followups/followups.module.ts",
+      "type": "file",
+      "name": "followups.module.ts",
+      "filePath": "apps/api/src/followups/followups.module.ts",
+      "summary": "NestJS module wiring the follow-up service, scan processor, notifications, audit, voice, and Prisma dependencies.",
+      "tags": [
+        "nestjs-module",
+        "follow-up",
+        "dependency-wiring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/followups/followups.module.ts:FollowUpsModule",
+      "type": "class",
+      "name": "FollowUpsModule",
+      "filePath": "apps/api/src/followups/followups.module.ts",
+      "lineRange": [
+        25,
+        25
+      ],
+      "summary": "Module declaration composing the follow-up feature and its queue scheduling.",
+      "tags": [
+        "nestjs-module",
+        "follow-up",
+        "composition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/notifications/notifications.module.ts",
+      "type": "file",
+      "name": "notifications.module.ts",
+      "filePath": "apps/api/src/notifications/notifications.module.ts",
+      "summary": "NestJS module exposing the multi-channel notifications service with Prisma-backed organization config.",
+      "tags": [
+        "nestjs-module",
+        "notifications",
+        "dependency-wiring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/notifications/notifications.module.ts:NotificationsModule",
+      "type": "class",
+      "name": "NotificationsModule",
+      "filePath": "apps/api/src/notifications/notifications.module.ts",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "Module declaration providing and exporting the notifications service.",
+      "tags": [
+        "nestjs-module",
+        "notifications",
+        "composition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/notifications/notifications.service.ts",
+      "type": "file",
+      "name": "notifications.service.ts",
+      "filePath": "apps/api/src/notifications/notifications.service.ts",
+      "summary": "Multi-channel notification sender delivering secure links, reminders, payment links, and contracts via SMS and email with per-organization templates.",
+      "tags": [
+        "service",
+        "notifications",
+        "sms",
+        "email",
+        "templating"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:apps/api/src/notifications/notifications.service.ts:NotificationsService",
+      "type": "class",
+      "name": "NotificationsService",
+      "filePath": "apps/api/src/notifications/notifications.service.ts",
+      "lineRange": [
+        36,
+        272
+      ],
+      "summary": "Builds organization-aware messages and fans out SMS and email delivery with graceful per-channel failure handling.",
+      "tags": [
+        "service",
+        "notifications",
+        "sms",
+        "email",
+        "templating"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:apps/api/src/payments/payments.module.ts",
+      "type": "file",
+      "name": "payments.module.ts",
+      "filePath": "apps/api/src/payments/payments.module.ts",
+      "summary": "NestJS module wiring Stripe payment-link creation with audit logging and Prisma persistence.",
+      "tags": [
+        "nestjs-module",
+        "payments",
+        "stripe"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/payments/payments.module.ts:PaymentsModule",
+      "type": "class",
+      "name": "PaymentsModule",
+      "filePath": "apps/api/src/payments/payments.module.ts",
+      "lineRange": [
+        17,
+        17
+      ],
+      "summary": "Module declaration composing the payment provider, service, and audit support.",
+      "tags": [
+        "nestjs-module",
+        "payments",
+        "composition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/payments/payments.provider.ts",
+      "type": "file",
+      "name": "payments.provider.ts",
+      "filePath": "apps/api/src/payments/payments.provider.ts",
+      "summary": "Stripe payment-link provider over the Stripe REST API plus a not-configured error and injection token.",
+      "tags": [
+        "stripe",
+        "payments",
+        "provider",
+        "api-integration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:apps/api/src/payments/payments.provider.ts:PaymentsNotConfiguredError",
+      "type": "class",
+      "name": "PaymentsNotConfiguredError",
+      "filePath": "apps/api/src/payments/payments.provider.ts",
+      "lineRange": [
+        17,
+        22
+      ],
+      "summary": "Error raised when a payment link is requested without Stripe configuration.",
+      "tags": [
+        "error-handling",
+        "payments",
+        "stripe"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/payments/payments.provider.ts:StripePaymentProvider",
+      "type": "class",
+      "name": "StripePaymentProvider",
+      "filePath": "apps/api/src/payments/payments.provider.ts",
+      "lineRange": [
+        36,
+        72
+      ],
+      "summary": "Creates Stripe payment links via direct REST calls with error surfacing from Stripe responses.",
+      "tags": [
+        "stripe",
+        "payments",
+        "provider",
+        "api-integration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:apps/api/src/payments/payments.service.ts",
+      "type": "file",
+      "name": "payments.service.ts",
+      "filePath": "apps/api/src/payments/payments.service.ts",
+      "summary": "Payment orchestration resolving per-organization Stripe keys with global fallback and delegating link creation to the provider.",
+      "tags": [
+        "service",
+        "payments",
+        "stripe",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/payments/payments.service.ts:PaymentsService",
+      "type": "class",
+      "name": "PaymentsService",
+      "filePath": "apps/api/src/payments/payments.service.ts",
+      "lineRange": [
+        13,
+        55
+      ],
+      "summary": "Resolves the effective Stripe secret key per organization and delegates payment-link creation to the injected provider.",
+      "tags": [
+        "service",
+        "payments",
+        "stripe",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/prisma/prisma.module.ts",
+      "type": "file",
+      "name": "prisma.module.ts",
+      "filePath": "apps/api/src/prisma/prisma.module.ts",
+      "summary": "Global NestJS module providing the shared PrismaService database client.",
+      "tags": [
+        "nestjs-module",
+        "prisma",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/prisma/prisma.module.ts:PrismaModule",
+      "type": "class",
+      "name": "PrismaModule",
+      "filePath": "apps/api/src/prisma/prisma.module.ts",
+      "lineRange": [
+        9,
+        9
+      ],
+      "summary": "Global module declaration exporting the singleton Prisma client.",
+      "tags": [
+        "nestjs-module",
+        "prisma",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "file",
+      "name": "prisma.service.ts",
+      "filePath": "apps/api/src/prisma/prisma.service.ts",
+      "summary": "Prisma client singleton managing connection lifecycle with a startup database liveness check.",
+      "tags": [
+        "prisma",
+        "database",
+        "singleton",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+      "type": "class",
+      "name": "PrismaService",
+      "filePath": "apps/api/src/prisma/prisma.service.ts",
+      "lineRange": [
+        7,
+        23
+      ],
+      "summary": "Extends the Prisma client with connect, disconnect, and raw-query health verification hooks.",
+      "tags": [
+        "prisma",
+        "database",
+        "singleton",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "class:apps/api/src/applications/applications.module.ts:ApplicationsModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "class:apps/api/src/applications/applications.module.ts:ApplicationsModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "function:apps/api/src/applications/applications.service.ts:isPaymentStageBlocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "function:apps/api/src/applications/applications.service.ts:isStatusTransitionAllowed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "class:apps/api/src/applications/applications.service.ts:ApplicationsService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "class:apps/api/src/applications/applications.service.ts:ApplicationsService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.module.ts",
+      "target": "class:apps/api/src/audit/audit.module.ts:AuditModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.module.ts",
+      "target": "class:apps/api/src/audit/audit.module.ts:AuditModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.service.ts",
+      "target": "class:apps/api/src/audit/audit.service.ts:AuditService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.service.ts",
+      "target": "class:apps/api/src/audit/audit.service.ts:AuditService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.processor.ts",
+      "target": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScanProcessor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.processor.ts",
+      "target": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScheduler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.processor.ts",
+      "target": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScanProcessor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.processor.ts",
+      "target": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScheduler",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "class:apps/api/src/followups/followups.module.ts:FollowUpsModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "class:apps/api/src/followups/followups.module.ts:FollowUpsModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.module.ts",
+      "target": "class:apps/api/src/notifications/notifications.module.ts:NotificationsModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.module.ts",
+      "target": "class:apps/api/src/notifications/notifications.module.ts:NotificationsModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.service.ts",
+      "target": "class:apps/api/src/notifications/notifications.service.ts:NotificationsService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.service.ts",
+      "target": "class:apps/api/src/notifications/notifications.service.ts:NotificationsService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.module.ts",
+      "target": "class:apps/api/src/payments/payments.module.ts:PaymentsModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.module.ts",
+      "target": "class:apps/api/src/payments/payments.module.ts:PaymentsModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.provider.ts",
+      "target": "class:apps/api/src/payments/payments.provider.ts:PaymentsNotConfiguredError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.provider.ts",
+      "target": "class:apps/api/src/payments/payments.provider.ts:StripePaymentProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.provider.ts",
+      "target": "class:apps/api/src/payments/payments.provider.ts:PaymentsNotConfiguredError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.provider.ts",
+      "target": "class:apps/api/src/payments/payments.provider.ts:StripePaymentProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.service.ts",
+      "target": "class:apps/api/src/payments/payments.service.ts:PaymentsService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.service.ts",
+      "target": "class:apps/api/src/payments/payments.service.ts:PaymentsService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/prisma/prisma.module.ts",
+      "target": "class:apps/api/src/prisma/prisma.module.ts:PrismaModule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/prisma/prisma.module.ts",
+      "target": "class:apps/api/src/prisma/prisma.module.ts:PrismaModule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/prisma/prisma.service.ts",
+      "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:apps/api/src/prisma/prisma.service.ts",
+      "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/applications/applications.controller.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/applications/applications.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/audit/audit.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/documents/documents.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/notifications/notifications.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/payments/payments.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/prisma/prisma.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/scoring/scoring.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/storage/storage.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.module.ts",
+      "target": "file:apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/audit/audit.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/documents/document-ocr.processor.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/notifications/notifications.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/payments/payments.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/scoring/lead-score.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/storage/storage.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/applications/applications.service.ts",
+      "target": "file:apps/api/src/webhooks/outbound-webhook.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.module.ts",
+      "target": "file:apps/api/src/audit/audit.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.module.ts",
+      "target": "file:apps/api/src/prisma/prisma.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/audit/audit.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.processor.ts",
+      "target": "file:apps/api/src/followups/follow-up.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "file:apps/api/src/audit/audit.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "file:apps/api/src/notifications/notifications.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "file:apps/api/src/scoring/lead-score.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/follow-up.service.ts",
+      "target": "file:apps/api/src/voice/voice.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "file:apps/api/src/audit/audit.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "file:apps/api/src/followups/follow-up.processor.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "file:apps/api/src/followups/follow-up.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "file:apps/api/src/notifications/notifications.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "file:apps/api/src/prisma/prisma.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/followups/followups.module.ts",
+      "target": "file:apps/api/src/voice/voice.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.module.ts",
+      "target": "file:apps/api/src/notifications/notifications.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.module.ts",
+      "target": "file:apps/api/src/prisma/prisma.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/notifications/notifications.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.module.ts",
+      "target": "file:apps/api/src/audit/audit.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.module.ts",
+      "target": "file:apps/api/src/payments/payments.provider.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.module.ts",
+      "target": "file:apps/api/src/payments/payments.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.module.ts",
+      "target": "file:apps/api/src/prisma/prisma.module.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.service.ts",
+      "target": "file:apps/api/src/payments/payments.provider.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/payments/payments.service.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:apps/api/src/prisma/prisma.module.ts",
+      "target": "file:apps/api/src/prisma/prisma.service.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:apps/api/src/followups/follow-up.processor.ts:FollowUpScanProcessor",
+      "target": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "target": "class:apps/api/src/notifications/notifications.service.ts:NotificationsService",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "target": "file:apps/api/src/voice/voice.service.ts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:apps/api/src/followups/follow-up.service.ts:FollowUpService",
+      "target": "file:apps/api/src/scoring/lead-score.service.ts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:apps/api/src/applications/applications.service.ts:ApplicationsService",
+      "target": "class:apps/api/src/notifications/notifications.service.ts:NotificationsService",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:apps/api/src/payments/payments.service.ts:PaymentsService",
+      "target": "class:apps/api/src/payments/payments.provider.ts:StripePaymentProvider",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,1425 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "language": "yaml",
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".npmrc",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/api/.env.example",
+      "language": "config",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "apps/api/backfill-quality.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/backfill-quality2.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/jest.config.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/nest-cli.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/prisma.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260818113127_init/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260818162517_api_keys_and_lead_source/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260819000000_sprint1_v2/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821124010_sprint3_document_requirements/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821124211_document_requirement_name/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821155238_sprint5_payments_audit/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821172021_sprint6_document_ocr/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821174857_document_original_name/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821220709_sprint7_consistency_followups/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260821221008_audit_consistency_followup/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260822132415_sprint8_scoring_summaries/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260822195308_sprint9_outbound_webhooks/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260823212508_sprint11_call_quality/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260824152930_sprint10_knowledge_base_pinecone/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260829151402_add_payment_rejected_audit/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260829182243_add_org_stripe_config/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260829234116_add_org_notification_config/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20260906162544_per_org_vapi_key/migration.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/migrations/migration_lock.toml",
+      "language": "toml",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/client.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/default.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/default.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/edge.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/edge.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/index.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/index.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+      "language": "wasm",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/client.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/schema.prisma",
+      "language": "prisma",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "language": "prisma",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/seed.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/client.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/default.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/default.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/edge.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/edge.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/index.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/index.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+      "language": "wasm",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/client.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/runtime/wasm-compiler-edge.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/schema.prisma",
+      "language": "prisma",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/analytics/analytics.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/analytics/analytics.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/analytics/analytics.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/api-keys/api-key.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/api-keys/api-keys.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/api-keys/api-keys.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/api-keys/api-keys.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/api-keys/dto/create-api-key.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/app.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/applications/applications.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/applications/applications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/applications/applications.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/applications/dto/review-document.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/applications/dto/update-application-status.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/audit/audit.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/audit/audit.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/auth.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/auth.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/auth.service.spec.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/auth.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/dto/login.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/dto/refresh.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/dto/register.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/jwt-expiry.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/auth/strategies/jwt.strategy.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/common/decorators/current-org.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/common/decorators/current-user.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/common/decorators/roles.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/common/guards/jwt-auth.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/common/guards/roles.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/common/types/authenticated-user.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/config/env.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/document-requirements/document-requirements.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/document-requirements/document-requirements.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/document-requirements/document-requirements.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/document-requirements/dto/document-requirement.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/consistency.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/document-ocr.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/document-verification.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/documents.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/ocr/ocr.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/ocr/ocr.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/documents/ocr/ocr.providers.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/followups/follow-up.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/followups/follow-up.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/followups/followups.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/health/health.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/health/health.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/jobs/jobs.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/jobs/leads.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge-ingestion.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge-query.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/knowledge/knowledge.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/leads/dto/create-lead.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/leads/dto/update-lead-status.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/leads/leads.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/leads/leads.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/leads/leads.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/notifications/notifications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/notifications/notifications.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/organizations/dto/assistant-config.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/organizations/organizations.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/organizations/organizations.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/organizations/organizations.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/payments/payments.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/payments/payments.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/payments/payments.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/platform/dto/organization.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/platform/platform.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/platform/platform.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/platform/platform.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/pricing/dto/pricing-rule.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/pricing/pricing.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/pricing/pricing.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/pricing/pricing.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/prisma/prisma.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/prisma/prisma.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/applications/public-applications.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/applications/public-applications.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/leads/decorators/current-api-key.decorator.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/leads/dto/intake-lead.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.service.spec.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/public/leads/public-leads.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/call-quality.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/call-summary.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/lead-score.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/scoring/scoring.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/storage/storage.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/storage/storage.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/users/users.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/users/users.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/users/users.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.provider.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.service.spec.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/voice/voice.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/dto/webhook-endpoint.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/dto/webhook-lead.dto.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhook.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhooks.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/outbound-webhooks.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/stripe-webhook.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/vapi-webhook.guard.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/webhook-delivery.processor.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/webhook-events.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/webhooks.controller.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/webhooks.module.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/src/webhooks/webhooks.service.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/api/tsconfig.build.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/api/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/src/generated/prisma/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/client.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/default.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/default.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/edge.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/edge.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/index.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/index.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/src/generated/prisma/query_compiler_fast_bg.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/query_compiler_fast_bg.wasm",
+      "language": "wasm",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/query_compiler_fast_bg.wasm-base64.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/client.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/client.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/index-browser.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/index-browser.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/runtime/wasm-compiler-edge.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/schema.prisma",
+      "language": "prisma",
+      "fileCategory": "data"
+    },
+    {
+      "path": "apps/src/generated/prisma/wasm-edge-light-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/src/generated/prisma/wasm-worker-loader.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/web/CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/web/README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "apps/web/components.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/web/eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "apps/web/postcss.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/(auth)/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/(auth)/login/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/(auth)/register/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/client/[token]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/admin/organizations/[id]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/analytics/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/applications/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/assistants/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/integrations/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/dashboard/pricing/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/globals.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "apps/web/src/app/layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/app/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/auth/require-auth.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/admin-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/analytics-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/applications-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/assistants-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/integrations-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/leads-table.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/page-header.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/pricing-panel.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/dashboard/sidebar.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/providers.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/badge.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/button.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/card.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/input.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/label.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/progress.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/separator.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/skeleton.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/sonner.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/tabs.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/components/ui/textarea.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/lib/api.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/lib/auth-context.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/lib/types.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/src/lib/utils.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "docs/api.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/architecture.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/developer-guide.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-09-06-per-org-vapi.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-09-06-per-org-vapi-design.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/test.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "handoff.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "infrastructure/docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/config/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/config/tsconfig.base.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/types/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/types/src/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/types/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/ui/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/ui/src/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/ui/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/validation/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "packages/validation/src/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "packages/validation/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "language": "yaml",
+      "fileCategory": "config"
+    },
+    {
+      "path": "turbo.json",
+      "language": "json",
+      "fileCategory": "config"
+    }
+  ]
+}

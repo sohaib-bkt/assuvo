@@ -1,0 +1,186 @@
+{
+ "projectRoot": "/home/sohaibbkt/dev/assuvo",
+ "batchFiles": [
+  {
+   "path": "apps/api/prisma/migrations/migration_lock.toml",
+   "language": "toml",
+   "sizeLines": 3,
+   "fileCategory": "config"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/client.d.ts",
+   "language": "typescript",
+   "sizeLines": 0,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/client.js",
+   "language": "javascript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/default.d.ts",
+   "language": "typescript",
+   "sizeLines": 0,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/default.js",
+   "language": "javascript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/edge.d.ts",
+   "language": "typescript",
+   "sizeLines": 0,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/index-browser.js",
+   "language": "javascript",
+   "sizeLines": 580,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/package.json",
+   "language": "json",
+   "sizeLines": 138,
+   "fileCategory": "config"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "language": "wasm",
+   "sizeLines": 26288,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts",
+   "language": "typescript",
+   "sizeLines": 3433,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts",
+   "language": "typescript",
+   "sizeLines": 90,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js",
+   "language": "javascript",
+   "sizeLines": 6,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/schema.prisma",
+   "language": "prisma",
+   "sizeLines": 512,
+   "fileCategory": "data"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs",
+   "language": "javascript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs",
+   "language": "javascript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/schema.prisma",
+   "language": "prisma",
+   "sizeLines": 524,
+   "fileCategory": "data"
+  },
+  {
+   "path": "apps/api/prisma/seed.ts",
+   "language": "typescript",
+   "sizeLines": 170,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/client.d.ts",
+   "language": "typescript",
+   "sizeLines": 0,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/client.js",
+   "language": "javascript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/default.d.ts",
+   "language": "typescript",
+   "sizeLines": 0,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/default.js",
+   "language": "javascript",
+   "sizeLines": 4,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/edge.d.ts",
+   "language": "typescript",
+   "sizeLines": 0,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/index-browser.js",
+   "language": "javascript",
+   "sizeLines": 580,
+   "fileCategory": "code"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/package.json",
+   "language": "json",
+   "sizeLines": 138,
+   "fileCategory": "config"
+  },
+  {
+   "path": "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm",
+   "language": "wasm",
+   "sizeLines": 26288,
+   "fileCategory": "code"
+  }
+ ],
+ "batchImportData": {
+  "apps/api/prisma/migrations/migration_lock.toml": [],
+  "apps/api/prisma/prisma/src/generated/prisma/client.d.ts": [],
+  "apps/api/prisma/prisma/src/generated/prisma/client.js": [],
+  "apps/api/prisma/prisma/src/generated/prisma/default.d.ts": [],
+  "apps/api/prisma/prisma/src/generated/prisma/default.js": [],
+  "apps/api/prisma/prisma/src/generated/prisma/edge.d.ts": [],
+  "apps/api/prisma/prisma/src/generated/prisma/index-browser.js": [
+   "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js"
+  ],
+  "apps/api/prisma/prisma/src/generated/prisma/package.json": [],
+  "apps/api/prisma/prisma/src/generated/prisma/query_compiler_fast_bg.wasm": [],
+  "apps/api/prisma/prisma/src/generated/prisma/runtime/client.d.ts": [],
+  "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.d.ts": [],
+  "apps/api/prisma/prisma/src/generated/prisma/runtime/index-browser.js": [],
+  "apps/api/prisma/prisma/src/generated/prisma/schema.prisma": [],
+  "apps/api/prisma/prisma/src/generated/prisma/wasm-edge-light-loader.mjs": [],
+  "apps/api/prisma/prisma/src/generated/prisma/wasm-worker-loader.mjs": [],
+  "apps/api/prisma/schema.prisma": [],
+  "apps/api/prisma/seed.ts": [],
+  "apps/api/prisma/src/generated/prisma/client.d.ts": [],
+  "apps/api/prisma/src/generated/prisma/client.js": [],
+  "apps/api/prisma/src/generated/prisma/default.d.ts": [],
+  "apps/api/prisma/src/generated/prisma/default.js": [],
+  "apps/api/prisma/src/generated/prisma/edge.d.ts": [],
+  "apps/api/prisma/src/generated/prisma/index-browser.js": [
+   "apps/api/prisma/src/generated/prisma/runtime/index-browser.js"
+  ],
+  "apps/api/prisma/src/generated/prisma/package.json": [],
+  "apps/api/prisma/src/generated/prisma/query_compiler_fast_bg.wasm": []
+ }
+}

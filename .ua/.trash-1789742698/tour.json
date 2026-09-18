@@ -1,0 +1,103 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Assuvo is an AI insurance sales and onboarding platform that takes a prospect from lead to issued policy automatically — voice AI calls, document verification, payments and follow-ups included. The README maps the pnpm/Turborepo monorepo (Next.js dashboard, NestJS API, shared packages) and how to run it locally. The architecture doc then sketches how the web app, API, Postgres/Redis, Vapi voice and Stripe pieces interact, giving you a roadmap for the rest of this tour.",
+    "nodeIds": [
+      "document:README.md",
+      "document:docs/architecture.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "API Entry Point",
+    "description": "Every backend request starts here: main.ts bootstraps the NestJS application with CORS, global validation pipes, static upload serving and Swagger docs. It loads the root AppModule, which composes some twenty feature modules (leads, applications, voice, webhooks, documents, payments) plus global environment validation. Read these two files first and you get a bird's-eye view of the entire backend's runtime structure.",
+    "nodeIds": [
+      "file:apps/api/src/main.ts",
+      "file:apps/api/src/app.module.ts"
+    ],
+    "languageLesson": "NestJS organizes code into modules (@Module) that bundle controllers and providers, with dependency injection wiring services together. main.ts creates the app from AppModule and applies global pipes/guards; each feature module owns one domain slice."
+  },
+  {
+    "order": 3,
+    "title": "Shared Type Contracts",
+    "description": "Before diving into features, learn the vocabulary: packages/types defines the shared domain types for auth, leads, calls, documents, pricing and webhooks used across API and web. On the API side, the authenticated-user type formalizes the JWT payload every guarded route relies on. These contracts are the glue between the frontend in Step 9 and the backend services in Steps 5-8.",
+    "nodeIds": [
+      "file:packages/types/src/index.ts",
+      "file:apps/api/src/common/types/authenticated-user.ts"
+    ],
+    "languageLesson": "TypeScript discriminated unions and shared interfaces let the monorepo enforce its lead-to-policy data contract at compile time — a DTO shape change breaks the build instead of failing at runtime."
+  },
+  {
+    "order": 4,
+    "title": "Database Data Model",
+    "description": "The Prisma schema is the canonical data model: 23 models covering organizations, users, leads, clients, applications, secure links, calls, documents, pricing and audit logs. PrismaService wraps the generated client as a singleton with connection lifecycle and a startup liveness check, and it is the most-depended-upon file in the backend (fan-in of 34). Almost every service from here on is org-scoped persistence against these tables.",
+    "nodeIds": [
+      "schema:apps/api/prisma/schema.prisma",
+      "file:apps/api/src/prisma/prisma.service.ts"
+    ],
+    "languageLesson": "Prisma models map 1:1 to Postgres tables via migrations; the generated client gives type-safe queries. Singleton service pattern keeps one connection pool per API instance."
+  },
+  {
+    "order": 5,
+    "title": "Lead Intake Pipeline",
+    "description": "The lead-to-policy journey starts with intake: the public lead service persists inbound prospects and enqueues async follow-up without blocking the response. The broker-facing leads service adds org scoping and emits a lead-created event to outbound webhooks. A BullMQ worker then picks up each new lead and triggers an outbound Vapi AI voice call — the automation that makes Assuvo more than a CRUD app.",
+    "nodeIds": [
+      "file:apps/api/src/public/leads/public-leads.service.ts",
+      "file:apps/api/src/leads/leads.service.ts",
+      "file:apps/api/src/jobs/leads.processor.ts"
+    ],
+    "languageLesson": "BullMQ (backed by Redis) separates request handling from slow work: processors run jobs like voice calls asynchronously with retries, so API responses stay fast."
+  },
+  {
+    "order": 6,
+    "title": "Voice and Webhooks",
+    "description": "Voice is the product's core loop: the webhooks controller handles inbound lead intake, Vapi call events, and voice-agent tool calls for quotes and secure links. The voice module wires the Vapi service, provider, scoring and outbound webhooks together. Building on the intake pipeline from Step 5, this is where AI phone conversations convert leads into applications.",
+    "nodeIds": [
+      "file:apps/api/src/webhooks/webhooks.controller.ts",
+      "file:apps/api/src/voice/voice.module.ts"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Applications and Documents",
+    "description": "Once a lead engages, the applications service manages the insurance dossier: secure single-use client links, token-gated access, document status tracking and status transitions. Uploaded documents flow through the verification pipeline — magic-byte security scan, OCR field extraction, confidence scoring and cross-checks against lead data. The public client portal page is the other half of this step: policyholders review their dossier and upload documents through the secure link.",
+    "nodeIds": [
+      "file:apps/api/src/applications/applications.service.ts",
+      "file:apps/api/src/documents/document-verification.service.ts",
+      "file:apps/web/src/app/client/[token]/page.tsx"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Auth and Organizations",
+    "description": "Everything is multi-tenant: the auth service handles registration (creating the organization plus first user and API key), bcrypt login, and refresh-token rotation, while guards and decorators enforce JWT auth and org scoping on every route. Broker API keys offer a second integration path for server-to-server lead intake. Understand this layer and you understand why every query you saw in Steps 5-7 is filtered by organization.",
+    "nodeIds": [
+      "file:apps/api/src/auth/auth.service.ts",
+      "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+      "file:apps/api/src/organizations/organizations.service.ts"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Broker Dashboard Frontend",
+    "description": "Brokers live in the Next.js dashboard: the main dashboard page combines stats, the leads table and role-based admin panels, with route wrappers gating each section behind authentication. The auth context provides login/register/session state, and the central API client handles JWT storage and multipart uploads. It consumes the type contracts from Step 3 and the endpoints from Steps 5-8 — the full lead-to-policy workflow rendered as UI.",
+    "nodeIds": [
+      "file:apps/web/src/app/dashboard/page.tsx",
+      "file:apps/web/src/lib/auth-context.tsx",
+      "file:apps/web/src/lib/api.ts"
+    ],
+    "languageLesson": "Next.js App Router maps folders to routes (page.tsx = route UI); client components use React context for session state and TanStack Query for server data, keeping auth and fetching logic out of the pages."
+  },
+  {
+    "order": 10,
+    "title": "Deployment and Delivery",
+    "description": "The multi-stage API Dockerfile compiles TypeScript in a builder stage and ships only runtime artifacts in a minimal production image that runs Prisma migrations on startup. Docker Compose provisions the Postgres 17 and Redis 7 containers the API, BullMQ workers and Prisma layer all depend on. The GitHub Actions CI pipeline lints, typechecks, builds and tests the whole Turborepo on every push to main — the capstone that takes code from this tour to production.",
+    "nodeIds": [
+      "service:apps/api/Dockerfile",
+      "service:infrastructure/docker-compose.yml",
+      "pipeline:.github/workflows/ci.yml"
+    ],
+    "languageLesson": "Multi-stage Docker builds separate build-time dependencies from the runtime image to cut size; depends_on with healthchecks orders Postgres/Redis before the API, and CI matrix steps (lint, typecheck, build, test) fail fast before deploy."
+  }
+]

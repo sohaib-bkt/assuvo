@@ -1,0 +1,7 @@
+{
+  "projectRoot": "/home/sohaibbkt/dev/assuvo",
+  "batchFiles": [
+    {"path": "apps/api/Dockerfile", "language": "dockerfile", "sizeLines": 31, "fileCategory": "infra"}
+  ],
+  "batchImportData": {"apps/api/Dockerfile": []}
+}

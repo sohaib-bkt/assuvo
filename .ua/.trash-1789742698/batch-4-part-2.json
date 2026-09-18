@@ -1,0 +1,980 @@
+{
+ "nodes": [
+  {
+   "id": "file:apps/api/src/common/guards/roles.guard.ts",
+   "type": "file",
+   "name": "roles.guard.ts",
+   "filePath": "apps/api/src/common/guards/roles.guard.ts",
+   "summary": "Guard enforcing required roles from metadata against the authenticated user's role.",
+   "tags": [
+    "authorization",
+    "guard",
+    "middleware"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/config/env.ts",
+   "type": "file",
+   "name": "env.ts",
+   "filePath": "apps/api/src/config/env.ts",
+   "summary": "Declares and validates all API environment variables (database, Redis, JWT, integrations) via class-validator.",
+   "tags": [
+    "configuration",
+    "validation",
+    "environment"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "class-validator decorators with defaults; validateSync throws on missing secrets at boot."
+  },
+  {
+   "id": "file:apps/api/src/health/health.controller.ts",
+   "type": "file",
+   "name": "health.controller.ts",
+   "filePath": "apps/api/src/health/health.controller.ts",
+   "summary": "Liveness endpoint running a raw Prisma query to verify database connectivity.",
+   "tags": [
+    "health-check",
+    "monitoring",
+    "api-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/health/health.module.ts",
+   "type": "file",
+   "name": "health.module.ts",
+   "filePath": "apps/api/src/health/health.module.ts",
+   "summary": "Registers the health controller for liveness probes.",
+   "tags": [
+    "health-check",
+    "nestjs-module",
+    "monitoring"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "type": "file",
+   "name": "assistant-config.dto.ts",
+   "filePath": "apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "summary": "DTO for updating an organization's voice assistant configuration (Twilio and Vapi fields).",
+   "tags": [
+    "validation",
+    "dto",
+    "voice-assistant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/organizations/organizations.controller.ts",
+   "type": "file",
+   "name": "organizations.controller.ts",
+   "filePath": "apps/api/src/organizations/organizations.controller.ts",
+   "summary": "Organization-scoped endpoints for profile, assistant config, voice status, and Stripe settings.",
+   "tags": [
+    "api-handler",
+    "organization",
+    "controller"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/organizations/organizations.module.ts",
+   "type": "file",
+   "name": "organizations.module.ts",
+   "filePath": "apps/api/src/organizations/organizations.module.ts",
+   "summary": "Wires the organizations controller and service.",
+   "tags": [
+    "nestjs-module",
+    "organization",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/organizations/organizations.service.ts",
+   "type": "file",
+   "name": "organizations.service.ts",
+   "filePath": "apps/api/src/organizations/organizations.service.ts",
+   "summary": "Manages own-organization profile, assistant config, voice verification, and Stripe settings with masked secrets.",
+   "tags": [
+    "organization",
+    "service",
+    "configuration"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "type": "file",
+   "name": "organization.dto.ts",
+   "filePath": "apps/api/src/platform/dto/organization.dto.ts",
+   "summary": "Super-admin DTOs for creating organizations and updating active, voice, Stripe, and config state.",
+   "tags": [
+    "validation",
+    "dto",
+    "organization",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/platform/platform.controller.ts",
+   "type": "file",
+   "name": "platform.controller.ts",
+   "filePath": "apps/api/src/platform/platform.controller.ts",
+   "summary": "Super-admin REST endpoints for listing and creating organizations and managing their integrations.",
+   "tags": [
+    "api-handler",
+    "admin",
+    "organization"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:apps/api/src/platform/platform.module.ts",
+   "type": "file",
+   "name": "platform.module.ts",
+   "filePath": "apps/api/src/platform/platform.module.ts",
+   "summary": "Wires the platform admin controller and service with API key support.",
+   "tags": [
+    "nestjs-module",
+    "admin",
+    "organization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:apps/api/src/platform/platform.service.ts",
+   "type": "file",
+   "name": "platform.service.ts",
+   "filePath": "apps/api/src/platform/platform.service.ts",
+   "summary": "Super-admin operations: organization listing with masked admin summaries, creation with owner user and API key, activation, and voice/Stripe updates.",
+   "tags": [
+    "admin",
+    "organization",
+    "service",
+    "provisioning"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "type": "file",
+   "name": "public-leads.module.ts",
+   "filePath": "apps/api/src/public/leads/public-leads.module.ts",
+   "summary": "Wires the public lead-intake controller and service behind API key authentication.",
+   "tags": [
+    "nestjs-module",
+    "lead-intake",
+    "api-key"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/common/guards/roles.guard.ts:RolesGuard",
+   "type": "class",
+   "name": "RolesGuard",
+   "filePath": "apps/api/src/common/guards/roles.guard.ts",
+   "lineRange": [
+    8,
+    29
+   ],
+   "summary": "Route guard allowing access only when the user holds a required role.",
+   "tags": [
+    "authorization",
+    "guard",
+    "middleware"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/config/env.ts:EnvironmentVariables",
+   "type": "class",
+   "name": "EnvironmentVariables",
+   "filePath": "apps/api/src/config/env.ts",
+   "lineRange": [
+    10,
+    106
+   ],
+   "summary": "Typed declaration of every required environment variable with validation rules.",
+   "tags": [
+    "configuration",
+    "validation",
+    "environment"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:apps/api/src/config/env.ts:validateEnv",
+   "type": "function",
+   "name": "validateEnv",
+   "filePath": "apps/api/src/config/env.ts",
+   "lineRange": [
+    108,
+    118
+   ],
+   "summary": "Validates raw config into EnvironmentVariables, throwing on violations.",
+   "tags": [
+    "configuration",
+    "validation",
+    "environment"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/health/health.controller.ts:HealthController",
+   "type": "class",
+   "name": "HealthController",
+   "filePath": "apps/api/src/health/health.controller.ts",
+   "lineRange": [
+    7,
+    15
+   ],
+   "summary": "Controller exposing the database-backed liveness check.",
+   "tags": [
+    "health-check",
+    "monitoring",
+    "api-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/health/health.module.ts:HealthModule",
+   "type": "class",
+   "name": "HealthModule",
+   "filePath": "apps/api/src/health/health.module.ts",
+   "lineRange": [
+    7,
+    7
+   ],
+   "summary": "Module registering the health controller.",
+   "tags": [
+    "health-check",
+    "nestjs-module",
+    "monitoring"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/organizations/dto/assistant-config.dto.ts:UpdateAssistantConfigDto",
+   "type": "class",
+   "name": "UpdateAssistantConfigDto",
+   "filePath": "apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "lineRange": [
+    4,
+    23
+   ],
+   "summary": "Validated fields for updating voice assistant configuration.",
+   "tags": [
+    "validation",
+    "dto",
+    "voice-assistant"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/organizations/organizations.controller.ts:OrganizationsController",
+   "type": "class",
+   "name": "OrganizationsController",
+   "filePath": "apps/api/src/organizations/organizations.controller.ts",
+   "lineRange": [
+    13,
+    59
+   ],
+   "summary": "Self-service organization endpoints for config, voice, and Stripe settings.",
+   "tags": [
+    "api-handler",
+    "organization",
+    "controller"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/organizations/organizations.module.ts:OrganizationsModule",
+   "type": "class",
+   "name": "OrganizationsModule",
+   "filePath": "apps/api/src/organizations/organizations.module.ts",
+   "lineRange": [
+    9,
+    9
+   ],
+   "summary": "Module bundling the organizations controller and service.",
+   "tags": [
+    "nestjs-module",
+    "organization",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/organizations/organizations.service.ts:OrganizationsService",
+   "type": "class",
+   "name": "OrganizationsService",
+   "filePath": "apps/api/src/organizations/organizations.service.ts",
+   "lineRange": [
+    7,
+    194
+   ],
+   "summary": "Business logic for organization profile, assistant, voice, and Stripe management.",
+   "tags": [
+    "organization",
+    "service",
+    "configuration"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:apps/api/src/platform/dto/organization.dto.ts:CreateOrganizationDto",
+   "type": "class",
+   "name": "CreateOrganizationDto",
+   "filePath": "apps/api/src/platform/dto/organization.dto.ts",
+   "lineRange": [
+    3,
+    54
+   ],
+   "summary": "Admin payload for provisioning a new organization with owner and plan.",
+   "tags": [
+    "validation",
+    "dto",
+    "organization",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationActiveDto",
+   "type": "class",
+   "name": "UpdateOrganizationActiveDto",
+   "filePath": "apps/api/src/platform/dto/organization.dto.ts",
+   "lineRange": [
+    56,
+    59
+   ],
+   "summary": "Admin payload toggling an organization's active flag.",
+   "tags": [
+    "validation",
+    "dto",
+    "organization",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationVoiceDto",
+   "type": "class",
+   "name": "UpdateOrganizationVoiceDto",
+   "filePath": "apps/api/src/platform/dto/organization.dto.ts",
+   "lineRange": [
+    61,
+    70
+   ],
+   "summary": "Admin payload updating an organization's voice provider settings.",
+   "tags": [
+    "validation",
+    "dto",
+    "organization",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationStripeDto",
+   "type": "class",
+   "name": "UpdateOrganizationStripeDto",
+   "filePath": "apps/api/src/platform/dto/organization.dto.ts",
+   "lineRange": [
+    72,
+    80
+   ],
+   "summary": "Admin payload updating an organization's Stripe credentials.",
+   "tags": [
+    "validation",
+    "dto",
+    "organization",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationConfigDto",
+   "type": "class",
+   "name": "UpdateOrganizationConfigDto",
+   "filePath": "apps/api/src/platform/dto/organization.dto.ts",
+   "lineRange": [
+    82,
+    115
+   ],
+   "summary": "Admin payload updating general organization configuration.",
+   "tags": [
+    "validation",
+    "dto",
+    "organization",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/platform.controller.ts:PlatformOrganizationsController",
+   "type": "class",
+   "name": "PlatformOrganizationsController",
+   "filePath": "apps/api/src/platform/platform.controller.ts",
+   "lineRange": [
+    20,
+    57
+   ],
+   "summary": "Super-admin HTTP layer for organization lifecycle and integration management.",
+   "tags": [
+    "api-handler",
+    "admin",
+    "organization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/platform.module.ts:PlatformModule",
+   "type": "class",
+   "name": "PlatformModule",
+   "filePath": "apps/api/src/platform/platform.module.ts",
+   "lineRange": [
+    11,
+    11
+   ],
+   "summary": "Module bundling the platform admin controller and service.",
+   "tags": [
+    "nestjs-module",
+    "admin",
+    "organization"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:apps/api/src/platform/platform.service.ts:PlatformService",
+   "type": "class",
+   "name": "PlatformService",
+   "filePath": "apps/api/src/platform/platform.service.ts",
+   "lineRange": [
+    15,
+    246
+   ],
+   "summary": "Super-admin business logic for listing, provisioning, and configuring organizations.",
+   "tags": [
+    "admin",
+    "organization",
+    "service",
+    "provisioning"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:apps/api/src/public/leads/public-leads.module.ts:PublicLeadsModule",
+   "type": "class",
+   "name": "PublicLeadsModule",
+   "filePath": "apps/api/src/public/leads/public-leads.module.ts",
+   "lineRange": [
+    16,
+    16
+   ],
+   "summary": "Module exposing public lead intake behind API key auth.",
+   "tags": [
+    "nestjs-module",
+    "lead-intake",
+    "api-key"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:apps/api/src/common/guards/roles.guard.ts",
+   "target": "file:apps/api/src/common/decorators/roles.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/common/guards/roles.guard.ts",
+   "target": "file:apps/api/src/common/types/authenticated-user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/health/health.controller.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/health/health.module.ts",
+   "target": "file:apps/api/src/health/health.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "file:apps/api/src/common/decorators/current-user.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "file:apps/api/src/common/types/authenticated-user.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "file:apps/api/src/organizations/organizations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.module.ts",
+   "target": "file:apps/api/src/organizations/organizations.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.module.ts",
+   "target": "file:apps/api/src/organizations/organizations.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.service.ts",
+   "target": "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.service.ts",
+   "target": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "file:apps/api/src/common/decorators/roles.decorator.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "file:apps/api/src/common/guards/jwt-auth.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "file:apps/api/src/common/guards/roles.guard.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "file:apps/api/src/platform/platform.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.module.ts",
+   "target": "file:apps/api/src/platform/platform.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.module.ts",
+   "target": "file:apps/api/src/platform/platform.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.service.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.service.ts",
+   "target": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.service.ts",
+   "target": "file:apps/api/src/prisma/prisma.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "target": "file:apps/api/src/api-keys/api-keys.module.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.controller.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "target": "file:apps/api/src/public/leads/public-leads.service.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:apps/api/src/common/guards/roles.guard.ts",
+   "target": "class:apps/api/src/common/guards/roles.guard.ts:RolesGuard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/common/guards/roles.guard.ts",
+   "target": "class:apps/api/src/common/guards/roles.guard.ts:RolesGuard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/config/env.ts",
+   "target": "class:apps/api/src/config/env.ts:EnvironmentVariables",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/config/env.ts",
+   "target": "function:apps/api/src/config/env.ts:validateEnv",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/config/env.ts",
+   "target": "function:apps/api/src/config/env.ts:validateEnv",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/health/health.controller.ts",
+   "target": "class:apps/api/src/health/health.controller.ts:HealthController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/health/health.controller.ts",
+   "target": "class:apps/api/src/health/health.controller.ts:HealthController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/health/health.module.ts",
+   "target": "class:apps/api/src/health/health.module.ts:HealthModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/health/health.module.ts",
+   "target": "class:apps/api/src/health/health.module.ts:HealthModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "target": "class:apps/api/src/organizations/dto/assistant-config.dto.ts:UpdateAssistantConfigDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/organizations/dto/assistant-config.dto.ts",
+   "target": "class:apps/api/src/organizations/dto/assistant-config.dto.ts:UpdateAssistantConfigDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "class:apps/api/src/organizations/organizations.controller.ts:OrganizationsController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.controller.ts",
+   "target": "class:apps/api/src/organizations/organizations.controller.ts:OrganizationsController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.module.ts",
+   "target": "class:apps/api/src/organizations/organizations.module.ts:OrganizationsModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.module.ts",
+   "target": "class:apps/api/src/organizations/organizations.module.ts:OrganizationsModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.service.ts",
+   "target": "class:apps/api/src/organizations/organizations.service.ts:OrganizationsService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/organizations/organizations.service.ts",
+   "target": "class:apps/api/src/organizations/organizations.service.ts:OrganizationsService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:CreateOrganizationDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:CreateOrganizationDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationActiveDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationActiveDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationVoiceDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationVoiceDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationStripeDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationStripeDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationConfigDto",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/dto/organization.dto.ts",
+   "target": "class:apps/api/src/platform/dto/organization.dto.ts:UpdateOrganizationConfigDto",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "class:apps/api/src/platform/platform.controller.ts:PlatformOrganizationsController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.controller.ts",
+   "target": "class:apps/api/src/platform/platform.controller.ts:PlatformOrganizationsController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.module.ts",
+   "target": "class:apps/api/src/platform/platform.module.ts:PlatformModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.module.ts",
+   "target": "class:apps/api/src/platform/platform.module.ts:PlatformModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.service.ts",
+   "target": "class:apps/api/src/platform/platform.service.ts:PlatformService",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/platform/platform.service.ts",
+   "target": "class:apps/api/src/platform/platform.service.ts:PlatformService",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.module.ts:PublicLeadsModule",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:apps/api/src/public/leads/public-leads.module.ts",
+   "target": "class:apps/api/src/public/leads/public-leads.module.ts:PublicLeadsModule",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/organizations/organizations.controller.ts:OrganizationsController",
+   "target": "class:apps/api/src/organizations/organizations.service.ts:OrganizationsService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/organizations/organizations.service.ts:OrganizationsService",
+   "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/platform/platform.controller.ts:PlatformOrganizationsController",
+   "target": "class:apps/api/src/platform/platform.service.ts:PlatformService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/platform/platform.service.ts:PlatformService",
+   "target": "class:apps/api/src/api-keys/api-keys.service.ts:ApiKeysService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/platform/platform.service.ts:PlatformService",
+   "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:apps/api/src/health/health.controller.ts:HealthController",
+   "target": "class:apps/api/src/prisma/prisma.service.ts:PrismaService",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

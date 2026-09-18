@@ -1,0 +1,473 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "docs/api.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 95,
+      "nonEmptyLines": 66,
+      "sections": [
+        {
+          "heading": "Assuvo — API Reference (Sprint 1)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Auth",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "POST /auth/register",
+          "level": 3,
+          "line": 10
+        },
+        {
+          "heading": "POST /auth/login",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "POST /auth/refresh",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "POST /auth/logout (auth)",
+          "level": 3,
+          "line": 46
+        },
+        {
+          "heading": "Users",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "GET /users/me (auth)",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "Leads",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "POST /leads",
+          "level": 3,
+          "line": 67
+        },
+        {
+          "heading": "PATCH /leads/:id/status",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "Health",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "GET /health",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "Enums",
+          "level": 2,
+          "line": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 14
+      }
+    },
+    {
+      "path": "docs/architecture.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 73,
+      "nonEmptyLines": 57,
+      "sections": [
+        {
+          "heading": "Assuvo — Architecture",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Stack",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Monorepo layout (pnpm workspaces + Turborepo)",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "System overview",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Deployments",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "Data model (Sprint 1)",
+          "level": 2,
+          "line": 51
+        },
+        {
+          "heading": "Environment variables",
+          "level": 2,
+          "line": 60
+        },
+        {
+          "heading": "Local development",
+          "level": 2,
+          "line": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/developer-guide.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 608,
+      "nonEmptyLines": 451,
+      "sections": [
+        {
+          "heading": "Assuvo — Developer Guide From Zero",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. The Big Picture",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "2. Technology Map (What Is What)",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "3. Basics You Need First",
+          "level": 2,
+          "line": 74
+        },
+        {
+          "heading": "3.1 What is a web server?",
+          "level": 3,
+          "line": 76
+        },
+        {
+          "heading": "3.2 What is an API?",
+          "level": 3,
+          "line": 88
+        },
+        {
+          "heading": "3.3 What is an ORM?",
+          "level": 3,
+          "line": 94
+        },
+        {
+          "heading": "4. Frontend: Next.js",
+          "level": 2,
+          "line": 107
+        },
+        {
+          "heading": "4.1 What Next.js does",
+          "level": 3,
+          "line": 109
+        },
+        {
+          "heading": "4.2 App Router structure (`src/app/`)",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "4.3 The important frontend files in this project",
+          "level": 3,
+          "line": 139
+        },
+        {
+          "heading": "4.4 How the login flow works",
+          "level": 3,
+          "line": 151
+        },
+        {
+          "heading": "4.5 React essentials",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "5. Backend: NestJS",
+          "level": 2,
+          "line": 172
+        },
+        {
+          "heading": "5.1 What NestJS does",
+          "level": 3,
+          "line": 174
+        },
+        {
+          "heading": "5.2 The API folders AND their roles",
+          "level": 3,
+          "line": 188
+        },
+        {
+          "heading": "5.3 How a request travels through NestJS",
+          "level": 3,
+          "line": 207
+        },
+        {
+          "heading": "5.4 DTOs and validation",
+          "level": 3,
+          "line": 230
+        },
+        {
+          "heading": "6. Database: PostgreSQL + Prisma",
+          "level": 2,
+          "line": 251
+        },
+        {
+          "heading": "6.1 PostgreSQL",
+          "level": 3,
+          "line": 253
+        },
+        {
+          "heading": "6.2 Prisma — the ORM",
+          "level": 3,
+          "line": 262
+        },
+        {
+          "heading": "6.3 The current data model",
+          "level": 3,
+          "line": 303
+        },
+        {
+          "heading": "6.4 Seed",
+          "level": 3,
+          "line": 313
+        },
+        {
+          "heading": "7. Redis + BullMQ (queues)",
+          "level": 2,
+          "line": 320
+        },
+        {
+          "heading": "7.1 Redis",
+          "level": 3,
+          "line": 322
+        },
+        {
+          "heading": "7.2 BullMQ",
+          "level": 3,
+          "line": 334
+        },
+        {
+          "heading": "8. Authentication (JWT + bcrypt)",
+          "level": 2,
+          "line": 353
+        },
+        {
+          "heading": "8.1 Concepts",
+          "level": 3,
+          "line": 355
+        },
+        {
+          "heading": "8.2 Flow in this project",
+          "level": 3,
+          "line": 365
+        },
+        {
+          "heading": "9. Styling: Tailwind CSS + shadcn/ui",
+          "level": 2,
+          "line": 376
+        },
+        {
+          "heading": "10. Data Fetching: TanStack Query",
+          "level": 2,
+          "line": 389
+        },
+        {
+          "heading": "11. The Monorepo: pnpm workspaces + Turborepo",
+          "level": 2,
+          "line": 405
+        },
+        {
+          "heading": "11.1 pnpm workspaces",
+          "level": 3,
+          "line": 407
+        },
+        {
+          "heading": "11.2 The shared packages",
+          "level": 3,
+          "line": 420
+        },
+        {
+          "heading": "11.3 Turborepo",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "12. Environment Variables",
+          "level": 2,
+          "line": 454
+        },
+        {
+          "heading": "13. Docker",
+          "level": 2,
+          "line": 469
+        },
+        {
+          "heading": "13.1 What Docker is",
+          "level": 3,
+          "line": 471
+        },
+        {
+          "heading": "13.2 docker-compose",
+          "level": 3,
+          "line": 478
+        },
+        {
+          "heading": "13.3 Dockerfiles for deployment",
+          "level": 3,
+          "line": 502
+        },
+        {
+          "heading": "14. Deployment: Vercel + Railway + GitHub Actions",
+          "level": 2,
+          "line": 518
+        },
+        {
+          "heading": "14.1 The split",
+          "level": 3,
+          "line": 520
+        },
+        {
+          "heading": "14.2 GitHub Actions (CI/CD)",
+          "level": 3,
+          "line": 533
+        },
+        {
+          "heading": "15. Walking Through a Real Request (end to end)",
+          "level": 2,
+          "line": 546
+        },
+        {
+          "heading": "16. Common Commands (cheatsheet)",
+          "level": 2,
+          "line": 574
+        },
+        {
+          "heading": "17. Glossary (quick)",
+          "level": 2,
+          "line": 596
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 46
+      }
+    },
+    {
+      "path": "docs/test.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 128,
+      "nonEmptyLines": 96,
+      "sections": [
+        {
+          "heading": "Assuvo — Guide de test (Sprints 1 & 2)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0. Pré-requis (une fois)",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "1. Lancer",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "2. Comptes de test (créés par le seed)",
+          "level": 2,
+          "line": 26
+        },
+        {
+          "heading": "3. Tests automatisés",
+          "level": 2,
+          "line": 37
+        },
+        {
+          "heading": "4. Test du parcours complet (bout en bout)",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "Résultats attendus",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "5. Vérifier la base directement (Call créé, isolation)",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "6. Test dans le navigateur",
+          "level": 2,
+          "line": 109
+        },
+        {
+          "heading": "7. Ce qui ne peut PAS être testé sans credentials externes",
+          "level": 2,
+          "line": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    }
+  ]
+}
