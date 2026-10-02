@@ -104,7 +104,7 @@ const p = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.e
 EOF
 npx ts-node .tmp/q.ts
 rm -rf .tmp
-```
+``` 
 
 ## 6. Test dans le navigateur
  
