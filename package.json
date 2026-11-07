@@ -1,5 +1,6 @@
 {
   "name": "assuvo",
+  "description": "AI-powered insurance sales & onboarding platform — from lead to issued policy, automatically.",
   "private": true,
   "version": "0.1.0",
   "packageManager": "pnpm@11.22.0",
